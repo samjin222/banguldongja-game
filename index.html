@@ -564,6 +564,25 @@
   .boom-line{font-family:Hahmlet,serif;font-size:19px;line-height:1.5;color:#ffe9c2;margin:4px 0 16px;overflow-wrap:anywhere}
   .boom-actions{display:flex;flex-direction:column;gap:8px}
 
+  /* ===== 글로벌 TOP 10 랭킹 (rk-) ===== */
+  .rk-tabs{display:flex;gap:8px;margin:10px 0 12px}
+  .rk-tab{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(11,19,39,.7);color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .rk-tab.on{background:rgba(232,193,104,.18);border-color:rgba(232,193,104,.65);color:#ffe9a8}
+  .rk-form{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .rk-form .input{flex:1;min-width:0;margin:0}
+  .rk-submit{flex:0 0 auto;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:linear-gradient(180deg,#ffe083,#d9a841);color:#1a1305;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .rk-submit:disabled{opacity:.5;cursor:default}
+  .rk-list{display:flex;flex-direction:column;gap:7px}
+  .rk-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(11,19,39,.62);border:1px solid var(--line-soft)}
+  .rk-row.me{border-color:rgba(255,224,131,.72);background:rgba(232,193,104,.11)}
+  .rk-rank{flex:0 0 28px;text-align:center;font-size:15px;font-weight:800;color:#ffe9a8}
+  .rk-main{flex:1;min-width:0}
+  .rk-name{font-size:14px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rk-sub{font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rk-val{flex:0 0 auto;text-align:right;font-size:13.5px;font-weight:800;color:#ffe9a8;white-space:nowrap}
+  .rk-msg{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 4px;line-height:1.5}
+  .rk-notice{font-size:12px;color:#ffdca0;background:rgba(232,193,104,.1);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.45}
+
   /* ===== v2 신규: 상평통보 YES / NO ===== */
   .cn-scene{position:relative;perspective:960px;height:304px;padding-bottom:30px;display:flex;align-items:center;justify-content:center;margin:0 0 6px;overflow:hidden;border-radius:16px;background:radial-gradient(120% 70% at 50% 88%, rgba(28,42,76,.62), rgba(8,13,27,0) 70%)}
   /* 회전 멈춘 뒤 오른쪽 상단에 뜨는 '앞' / '뒤' 한 글자 배지 */
@@ -810,7 +829,7 @@
 
     <button class="pick-card" data-go="tile">
       <span class="ico"><img class="ico-img" src="tile-stack.png" alt=""></span>
-      <span><b>기왓장 깨기</b><small>10초 안에 폰 흔들어 50장 도전!</small></span>
+      <span><b>기왓장 깨기</b><small>10초 안에 폰 흔들어 80장 도전!</small></span>
       <span class="arrow">›</span>
     </button>
 
@@ -1298,7 +1317,7 @@
       <ul class="rw-rules">
         <li><span>매일 첫 출석 도장</span><b>+2</b></li>
         <li><span>미니게임 플레이<small>게임당 하루 최대 3회</small></span><b>+1</b></li>
-        <li><span>기왓장 격파 보너스<small>7장 이상 +1 · 12장 이상 +2 · 20장 +3</small></span><b>+1~3</b></li>
+        <li><span>기왓장 격파 보너스<small>25장 이상 +1 · 50장 이상 +2 · 80장 +3</small></span><b>+1~3</b></li>
         <li><span>7칸 스탬프 완성</span><b>+10</b></li>
         <li><span>연속 3일 · 7일 출석</span><b>+3 · +7</b></li>
       </ul>
@@ -1310,13 +1329,28 @@
       <p class="rw-title-now">지금 칭호: <b id="rw-title-now">방울 입문자</b></p>
       <div class="rw-badges" id="rw-badges"></div>
     </div>
+
+    <div class="panel" id="rk-panel">
+      <div class="label">🏆 글로벌 TOP 10 랭킹 <span class="hint" id="rk-state">대기</span></div>
+      <div class="rk-notice hide" id="rk-notice">Supabase 연결 전이에요! SQL 설정 후 주소·키만 넣어 주면 실시간 글로벌 TOP 10이 바로 켜져요. (지금은 내 기록 미리보기)</div>
+      <div class="rk-form">
+        <input id="rk-nick" class="input" maxlength="12" placeholder="랭킹용 닉네임 (최대 12자)" autocomplete="off" aria-label="랭킹 닉네임">
+        <button type="button" class="rk-submit" id="rk-save">올리기</button>
+      </div>
+      <div class="rk-tabs">
+        <button type="button" class="rk-tab on" data-rk="points" id="rk-tab-pts">방울 포인트 TOP 10</button>
+        <button type="button" class="rk-tab" data-rk="tile" id="rk-tab-tile">기왓장 80장 TOP 10</button>
+      </div>
+      <div class="rk-list" id="rk-list"></div>
+      <div class="rk-msg hide" id="rk-msg"></div>
+    </div>
   </section>
 
   <!-- 기왓장 깨기 -->
   <section id="scr-tile" class="screen hide">
     <div class="head-row">
       <button class="back" data-go="home" aria-label="뒤로">←</button>
-      <h2>기왓장 깨기 · 50장 도전</h2>
+      <h2>기왓장 깨기 · 80장 도전</h2>
     </div>
 
     <div class="panel">
@@ -1348,6 +1382,7 @@
       <div class="tl-res-actions">
         <button class="btn-gold small" id="tl-again" type="button">다시 깨기!</button>
         <button class="btn-small" id="tl-share-btn" type="button" style="width:100%">공유 문구 보기</button>
+        <button class="btn-small" id="tl-go-rk" type="button" style="width:100%">🏆 내 기록 랭킹에 올리기</button>
       </div>
       <div class="share-box hide" id="tl-share-box">
         <div class="share-cap">아래 문구를 길게 눌러 복사해요</div>
@@ -4856,9 +4891,9 @@
       var tot = rewNum('bd_tile_total') + tiles;
       save('bd_tile_total', String(tot));
       if (tiles > rewNum('bd_tile_best')) save('bd_tile_best', String(tiles));
-      if (tiles >= 15) rewAddPts(1, out);
-      if (tiles >= 30) rewAddPts(1, out);
+      if (tiles >= 25) rewAddPts(1, out);
       if (tiles >= 50) rewAddPts(1, out);
+      if (tiles >= 80) rewAddPts(1, out);
       if (tiles >= 10) rewUnlock('tile10', out);
       if (tot >= 50) rewUnlock('tile50', out);
     }
@@ -5013,17 +5048,17 @@
   function tlNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
   function tileTier(tiles){
-    if (tiles <= 5) return '입문자 · 손풀기 완료!';
-    if (tiles <= 14) return '동네 주먹 · 오, 기세 좋은데요?';
-    if (tiles <= 24) return '유단자 · 제법 매운 손맛!';
-    if (tiles <= 36) return '청기와 격파왕 · 벽 조심하세요!';
-    if (tiles <= 49) return '철권 고수 · 기왓장 공장 비상!';
-    return '전설의 신권 · 50장 올킬!!';
+    if (tiles <= 10) return '입문자 · 손풀기 완료!';
+    if (tiles <= 24) return '동네 주먹 · 오, 기세 좋은데요?';
+    if (tiles <= 40) return '유단자 · 제법 매운 손맛!';
+    if (tiles <= 59) return '청기와 격파왕 · 벽 조심하세요!';
+    if (tiles <= 79) return '철권 고수 · 기왓장 공장 비상!';
+    return '전설의 신권 · 80장 올킬!!';
   }
 
   function tileShareText(tiles, tier, sec, shakes, taps, best, bestShakes, bestTaps, total){
     return [
-      '기왓장 깨기(50장 도전) — 방울 결정소',
+      '기왓장 깨기(80장 도전) — 방울 결정소',
       '콰광! 기왓장 ' + tiles + '장 격파! (' + sec + '초)',
       '흔들기 ' + shakes + '회 · 연타 ' + taps + '회',
       tier,
@@ -5267,7 +5302,7 @@
     var now = tlNow();
     if (now - tileState.lastShakeAt < 110) return;
     tileState.lastShakeAt = now;
-    var add = Math.min(5.5, 1.1 + (mag - 4) * 0.36);
+    var add = Math.min(4.2, 0.9 + (mag - 4) * 0.28);
     tileAddPower(add, true);
   }
 
@@ -5276,7 +5311,7 @@
     var now = tlNow();
     if (now - tileState.lastTapAt < 45) return;
     tileState.lastTapAt = now;
-    tileAddPower(3.0, false);
+    tileAddPower(2.0, false);
   }
 
   function tileSmashVisual(tiles){
@@ -5336,7 +5371,7 @@
     var shakes = tileState.shakes || 0;
     var taps = tileState.taps || 0;
     var power = Math.max(0, Math.min(100, tileState.power));
-    var tiles = Math.max(1, Math.min(50, Math.round(power / 2)));
+    var tiles = Math.max(1, Math.min(80, Math.round(power * 0.8)));
     var prevBest = rewNum('bd_tile_best');
     if (shakes > rewNum('bd_tile_best_shakes')) save('bd_tile_best_shakes', String(shakes));
     if (taps > rewNum('bd_tile_best_taps')) save('bd_tile_best_taps', String(taps));
@@ -5346,7 +5381,7 @@
     $('tl-status').textContent = '콰광!!';
     rewTrack('tile', { tiles: tiles });
     tileSmashSound(tiles);
-    if (tiles >= 50) { try { fanfare(); } catch(e){} }
+    if (tiles >= 80) { try { fanfare(); } catch(e){} }
     tileSmashVisual(tiles);
     if (tileState.resTimer) clearTimeout(tileState.resTimer);
     tileState.resTimer = setTimeout(function(){
@@ -5364,7 +5399,7 @@
     var bestShakes = rewNum('bd_tile_best_shakes');
     var bestTaps = rewNum('bd_tile_best_taps');
     var total = rewNum('bd_tile_total');
-    $('tl-res-tiles').textContent = tiles + ' / 50장 격파!';
+    $('tl-res-tiles').textContent = tiles + ' / 80장 격파!';
     $('tl-res-tier').textContent = tier;
     $('tl-res-run').textContent = secStr + '초 동안 · 흔들기 ' + shakes + '회 · 연타 ' + taps + '회';
     $('tl-res-rec').textContent = '최고: ' + best + '장(' + bestSec + '초) · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장';
@@ -5375,7 +5410,7 @@
     res.classList.remove('hide');
     res.classList.remove('tl-pop'); void res.offsetWidth; res.classList.add('tl-pop');
     $('tl-start').classList.add('hide');
-    $('tl-status').textContent = tiles >= 50 ? '전설의 신권!! 기왓장 50장 올킬!' : '콰광! ' + tiles + '장 격파!';
+    $('tl-status').textContent = tiles >= 80 ? '전설의 신권!! 기왓장 80장 올킬!' : '콰광! ' + tiles + '장 격파!';
   }
 
   function initTileUI(){
@@ -5406,6 +5441,154 @@
   $('rw-newboard').addEventListener('click', rewNewBoard);
   $('roll-party').disabled = state.names.length < 2;
 })();
+
+  /* ===== 글로벌 TOP 10 랭킹 (Supabase REST 연동) ===== */
+  // 방울동자 Supabase 프로젝트의 Project URL과 anon public key를 넣으면 실시간 연동됩니다.
+  var RK_SB_URL = 'https://uqsoadahgbnbbrocenkm.supabase.co';
+  var RK_SB_KEY = 'sb_publishable_N0jzMXQgOx88FUhTgzdTPg_tT485Ghx';
+  var rkState = { tab:'points', inited:false, busy:false };
+
+  function rkConfigured(){
+    return !!(RK_SB_URL && RK_SB_KEY && location.protocol.startsWith('http'));
+  }
+  function rkDeviceId(){
+    var id = load('bd_rk_id', '');
+    if (id && id.length >= 8) return id;
+    var r = 'bd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    save('bd_rk_id', r);
+    return r;
+  }
+  function rkMyPayload(nick){
+    var bestSec = parseFloat(load('bd_tile_best_sec', ''));
+    return {
+      device_id: rkDeviceId(),
+      nickname: (nick || load('bd_rk_nick', '') || '익명 동자').slice(0, 12),
+      title: (typeof rewTitleName === 'function' ? rewTitleName() : '방울 입문자').slice(0, 24),
+      points: Math.min(100000, Math.max(0, rewNum('bd_rew_pts'))),
+      tile_best: Math.min(80, Math.max(0, rewNum('bd_tile_best'))),
+      tile_sec: (isFinite(bestSec) && bestSec >= 0.1 && bestSec <= 60) ? Number(bestSec.toFixed(1)) : null,
+      tile_shakes: Math.min(500, Math.max(0, rewNum('bd_tile_best_shakes'))),
+      tile_taps: Math.min(500, Math.max(0, rewNum('bd_tile_best_taps'))),
+      updated_at: new Date().toISOString()
+    };
+  }
+  function rkMedal(i){
+    if (i === 0) return '🥇';
+    if (i === 1) return '🥈';
+    if (i === 2) return '🥉';
+    return String(i + 1);
+  }
+  function rkRenderRows(rows){
+    var list = $('rk-list'), msg = $('rk-msg');
+    if (!list) return;
+    list.innerHTML = '';
+    var myId = rkDeviceId();
+    if (!rows || !rows.length) {
+      msg.textContent = '아직 등록된 기록이 없어요. 첫 1위가 되어 보세요!';
+      msg.classList.remove('hide');
+      return;
+    }
+    msg.classList.add('hide');
+    rows.forEach(function(r, i){
+      var row = el('div', 'rk-row' + (r.device_id === myId ? ' me' : ''));
+      row.appendChild(el('div', 'rk-rank', rkMedal(i)));
+      var main = el('div', 'rk-main');
+      var nm = (r.nickname || '익명') + (r.device_id === myId ? ' (나)' : '');
+      main.appendChild(el('div', 'rk-name', nm));
+      var sub = (r.title || '방울 입문자');
+      if (rkState.tab === 'tile') {
+        var sc = (r.tile_sec != null) ? (Number(r.tile_sec).toFixed(1) + '초 · ') : '';
+        sub += ' · ' + sc + '흔들기 ' + (r.tile_shakes || 0) + ' / 연타 ' + (r.tile_taps || 0);
+      }
+      main.appendChild(el('div', 'rk-sub', sub));
+      row.appendChild(main);
+      var valText = (rkState.tab === 'tile') ? ((r.tile_best || 0) + '장') : ((r.points || 0) + '개');
+      row.appendChild(el('div', 'rk-val', valText));
+      list.appendChild(row);
+    });
+  }
+  function rkLoad(){
+    var st = $('rk-state'), nt = $('rk-notice');
+    if (!st || !nt) return;
+    if (!rkConfigured()) {
+      st.textContent = '미연결 · 미리보기';
+      nt.classList.remove('hide');
+      rkRenderRows([rkMyPayload($('rk-nick') ? $('rk-nick').value.trim() : '')]);
+      return;
+    }
+    nt.classList.add('hide');
+    st.textContent = '불러오는 중…';
+    var order = (rkState.tab === 'tile')
+      ? 'tile_best.desc,tile_sec.asc.nullslast,updated_at.asc'
+      : 'points.desc,updated_at.asc';
+    var url = RK_SB_URL.replace(/\/$/, '') + '/rest/v1/decision_scores?select=device_id,nickname,title,points,tile_best,tile_sec,tile_shakes,tile_taps&order=' + order + '&limit=10';
+    fetch(url, { headers: { apikey: RK_SB_KEY, Authorization: 'Bearer ' + RK_SB_KEY } })
+      .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function(data){ st.textContent = '실시간'; rkRenderRows(data); })
+      .catch(function(){ st.textContent = '오프라인'; rkRenderRows([rkMyPayload()]); });
+  }
+  function rkUpload(){
+    if (rkState.busy) return;
+    var inp = $('rk-nick');
+    var nick = (inp ? inp.value.trim() : '').slice(0, 12);
+    if (!nick) { toast('랭킹용 닉네임을 먼저 적어 주세요!'); if (inp) inp.focus(); return; }
+    save('bd_rk_nick', nick);
+    if (!rkConfigured()) {
+      toast('닉네임을 저장했어요! Supabase 연결 후 글로벌 랭킹에 올라가요.');
+      rkLoad();
+      return;
+    }
+    rkState.busy = true;
+    var btn = $('rk-save');
+    if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
+    var payload = rkMyPayload(nick);
+    var url = RK_SB_URL.replace(/\/$/, '') + '/rest/v1/decision_scores?on_conflict=device_id';
+    fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: RK_SB_KEY,
+        Authorization: 'Bearer ' + RK_SB_KEY,
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify(payload)
+    })
+      .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); toast('🏆 랭킹에 내 기록을 올렸어요!'); rkLoad(); })
+      .catch(function(){ toast('랭킹 등록에 실패했어요. 잠시 후 다시 눌러 주세요.'); })
+      .finally(function(){ rkState.busy = false; if (btn) { btn.disabled = false; btn.textContent = '올리기'; } });
+  }
+  function initRankingUI(){
+    if (rkState.inited) return;
+    rkState.inited = true;
+    var inp = $('rk-nick');
+    if (inp) inp.value = load('bd_rk_nick', '');
+    var btn = $('rk-save');
+    if (btn) btn.addEventListener('click', rkUpload);
+    ['rk-tab-pts', 'rk-tab-tile'].forEach(function(id){
+      var t = $(id);
+      if (!t) return;
+      t.addEventListener('click', function(){
+        rkState.tab = t.getAttribute('data-rk');
+        $('rk-tab-pts').classList.toggle('on', rkState.tab === 'points');
+        $('rk-tab-tile').classList.toggle('on', rkState.tab === 'tile');
+        rkLoad();
+      });
+    });
+    var jump = $('tl-go-rk');
+    if (jump) jump.addEventListener('click', function(){
+      if (typeof showScreen === 'function') showScreen('rewards'); setTimeout(rkLoad, 60);
+      setTimeout(function(){
+        var p = $('rk-panel');
+        if (p && p.scrollIntoView) p.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 120);
+    });
+  }
+  try {
+    initRankingUI();
+    var rwBtn = $('rew-bar');
+    if (rwBtn) rwBtn.addEventListener('click', function(){ setTimeout(rkLoad, 60); });
+  } catch(e){}
+
 </script>
 
 <script>
