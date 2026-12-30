@@ -691,6 +691,8 @@
   .rw-rules li b{flex:none;color:var(--gold-l);font-size:14px;font-variant-numeric:tabular-nums}
   .rw-title-now{margin:0 0 10px;font-size:13px;color:var(--muted)}
   .rw-title-now b{color:var(--gold-l)}
+  .rw-badge-img{width:30px;height:30px;object-fit:contain;display:block}
+  .rw-badge.locked .rw-badge-img{filter:grayscale(1) opacity(.45)}
   .rw-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .rw-badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:98px;background:rgba(11,19,39,.75);border:1px solid var(--line-soft);border-radius:14px;padding:10px 11px;color:var(--ink);font:inherit;cursor:pointer}
   .rw-badge .rw-badge-emoji{font-size:22px;line-height:1;filter:grayscale(1);opacity:.45}
@@ -4810,13 +4812,13 @@
   var RW_BADGES = [
     { id:'first_checkin', emoji:'🌱', title:'첫 발을 뗀 동자', cond:'첫 출석 도장 찍기' },
     { id:'streak3',       emoji:'🔥', title:'작심삼일 탈출', cond:'연속 3일 출석' },
-    { id:'seven_done',    emoji:'🔔', title:'칠성방울 마스터', cond:'7칸 스탬프 1회 완성' },
+    { id:'seven_done',    emoji:'🔔', img:'bangul-icon.png', title:'칠성방울 마스터', cond:'7칸 스탬프 1회 완성' },
     { id:'explorer5',     emoji:'🧭', title:'결정 장애 정복자', cond:'서로 다른 게임 5종 플레이' },
-    { id:'coin10',        emoji:'🪙', title:'엽전의 신', cond:'상평통보 10회 던지기' },
+    { id:'coin10',        emoji:'🪙', img:'coin-front.png', title:'엽전의 신', cond:'상평통보 10회 던지기' },
     { id:'cookie3',       emoji:'🥠', title:'쿠키 감별사', cond:'포춘쿠키 3일 깨기' },
     { id:'lotto5',        emoji:'🎯', title:'황금손', cond:'로또 역대 5개 이상 일치' },
     { id:'tile10',        emoji:'👊', title:'파워 손목', cond:'한 방에 기왓장 10장 이상 격파' },
-    { id:'tile50',        emoji:'🧱', title:'기왓장 장인', cond:'기왓장 누적 50장 격파' },
+    { id:'tile50',        emoji:'🧱', img:'tile-stack.png', title:'기왓장 장인', cond:'기왓장 누적 50장 격파' },
     { id:'rich50',        emoji:'💰', title:'방울 부자', cond:'방울 누적 50개 이상 모으기' }
   ];
 
@@ -5036,7 +5038,17 @@
       var card = el('button', 'rw-badge ' + (owned ? 'owned' : 'locked') + (eq ? ' equipped' : ''));
       card.type = 'button';
       if (!owned) card.disabled = true;
-      card.appendChild(el('span', 'rw-badge-emoji', b.emoji));
+      var emWrap = el('span', 'rw-badge-emoji');
+      if (b.img) {
+        var bImg = document.createElement('img');
+        bImg.className = 'rw-badge-img';
+        bImg.src = b.img;
+        bImg.alt = '';
+        emWrap.appendChild(bImg);
+      } else {
+        emWrap.textContent = b.emoji;
+      }
+      card.appendChild(emWrap);
       card.appendChild(el('span', 'rw-badge-title', b.title));
       card.appendChild(el('span', 'rw-badge-cond', owned ? (eq ? '장착 중 ✓' : '눌러서 칭호 장착') : ('🔒 ' + b.cond)));
       if (owned) card.addEventListener('click', function(){ rewEquip(b.id); });
@@ -5428,7 +5440,6 @@
   $('rw-checkin').addEventListener('click', rewCheckin);
   $('rw-newboard').addEventListener('click', rewNewBoard);
   $('roll-party').disabled = state.names.length < 2;
-})();
 
   /* ===== 글로벌 TOP 10 랭킹 (Supabase REST 연동) ===== */
   // 방울동자 Supabase 프로젝트의 Project URL과 anon public key를 넣으면 실시간 연동됩니다.
@@ -5571,11 +5582,10 @@
       }, 120);
     });
   }
-  try {
-    initRankingUI();
-    var rwBtn = $('rew-bar');
-    if (rwBtn) rwBtn.addEventListener('click', function(){ setTimeout(rkLoad, 60); });
-  } catch(e){}
+  initRankingUI();
+  var rwBtn = $('rew-bar');
+  if (rwBtn) rwBtn.addEventListener('click', function(){ setTimeout(rkLoad, 60); });
+})();
 
 </script>
 
