@@ -1584,6 +1584,7 @@
 
   function playRoll(data){
     clearTimers();
+    if (typeof soloRollSound === 'function') soloRollSound();
     $('o-label').textContent = data.label;
     var big = $('o-big');
     big.classList.add('rolling');
@@ -2390,67 +2391,77 @@
     }, 4000);
   }
 
-  // 로또 추첨 로딩 소리 (4초) — 참고 음원(784Hz 전기벨 '띠리리링') 계열의 맥박 톤
+  // 참고 음원(784Hz 전기벨 '띠리리링') 계열의 맥박 톤 공용 생성기
+  // level: 원본 대비 음량 배율 (1 = 참고 음원과 같은 크기)
+  function playBellPulse(ctx, dur, level){
+    try {
+      var t0 = ctx.currentTime;
+      var DUR = dur;
+      var LV = (typeof level === 'number') ? level : 1;
+
+      // 즉시 시작(8ms 어택) → 유지 → 끝에서 페이드아웃
+      var out = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t0);
+      out.gain.linearRampToValueAtTime(LV, t0 + 0.008);
+      out.gain.setValueAtTime(LV, t0 + DUR - 0.2);
+      out.gain.exponentialRampToValueAtTime(0.0001, t0 + DUR - 0.01);
+      out.connect(ctx.destination);
+
+      // 16Hz 맥박 트레몰로 (+ 느린 4.2Hz·2.5Hz 일렁임)
+      var trem = ctx.createGain();
+      trem.gain.value = 1;
+      trem.connect(out);
+      [[16, 0.22], [4.2, 0.10], [2.5, 0.05]].forEach(function(m){
+        var lfo = ctx.createOscillator(), lg = ctx.createGain();
+        lfo.type = 'sine'; lfo.frequency.value = m[0];
+        lg.gain.value = m[1];
+        lfo.connect(lg); lg.connect(trem.gain);
+        lfo.start(t0); lfo.stop(t0 + DUR + 0.05);
+      });
+
+      // 기본음 784Hz(G5) + 참고음의 배음 배치 (1x·4x·3x 순으로 강함)
+      var partials = [
+        [1, 0.107], [2, 0.0026], [3, 0.010], [4, 0.044],
+        [5, 0.0016], [7, 0.0004], [10, 0.0011]
+      ];
+      partials.forEach(function(p){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 784 * p[0];
+        g.gain.value = p[1];
+        o.connect(g); g.connect(trem);
+        // 비브라토: 16Hz ±10센트 + 5.5Hz ±3센트
+        var v1 = ctx.createOscillator(), v1g = ctx.createGain();
+        v1.type = 'sine'; v1.frequency.value = 16; v1g.gain.value = 10;
+        v1.connect(v1g); v1g.connect(o.detune);
+        var v2 = ctx.createOscillator(), v2g = ctx.createGain();
+        v2.type = 'sine'; v2.frequency.value = 5.5; v2g.gain.value = 3;
+        v2.connect(v2g); v2g.connect(o.detune);
+        [o, v1, v2].forEach(function(n){ n.start(t0); n.stop(t0 + DUR + 0.05); });
+      });
+
+      // 아주 약한 공기/기계 숨소리 (참고음의 7~8kHz 텍스처)
+      var sr = ctx.sampleRate || 44100;
+      var nb = ctx.createBuffer(1, Math.floor(sr * DUR), sr);
+      var nd = nb.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      var nsrc = ctx.createBufferSource(); nsrc.buffer = nb;
+      var nflt = ctx.createBiquadFilter(); nflt.type = 'bandpass'; nflt.frequency.value = 7600; nflt.Q.value = 2.2;
+      var ng = ctx.createGain(); ng.gain.value = 0.004;
+      nsrc.connect(nflt); nflt.connect(ng); ng.connect(trem);
+      nsrc.start(t0); nsrc.stop(t0 + DUR);
+
+    } catch(e){}
+  }
+
+  // 로또 추첨 로딩 소리 (4초) — 참고 음원 계열, 음량은 조금 낮춰서
   function lottoRollSound(){
-    withAudio(function(ctx){
-      try {
-        var t0 = ctx.currentTime;
-        var DUR = 4.0;
+    withAudio(function(ctx){ playBellPulse(ctx, 4.0, 0.5); });
+  }
 
-        // 즉시 시작(8ms 어택) → 4초 유지 → 끝에서 페이드아웃
-        var out = ctx.createGain();
-        out.gain.setValueAtTime(0.0001, t0);
-        out.gain.linearRampToValueAtTime(1, t0 + 0.008);
-        out.gain.setValueAtTime(1, t0 + DUR - 0.2);
-        out.gain.exponentialRampToValueAtTime(0.0001, t0 + DUR - 0.01);
-        out.connect(ctx.destination);
-
-        // 16Hz 맥박 트레몰로 (+ 느린 4.2Hz·2.5Hz 일렁임)
-        var trem = ctx.createGain();
-        trem.gain.value = 1;
-        trem.connect(out);
-        [[16, 0.22], [4.2, 0.10], [2.5, 0.05]].forEach(function(m){
-          var lfo = ctx.createOscillator(), lg = ctx.createGain();
-          lfo.type = 'sine'; lfo.frequency.value = m[0];
-          lg.gain.value = m[1];
-          lfo.connect(lg); lg.connect(trem.gain);
-          lfo.start(t0); lfo.stop(t0 + DUR + 0.05);
-        });
-
-        // 기본음 784Hz(G5) + 참고음의 배음 배치 (1x·4x·3x 순으로 강함)
-        var partials = [
-          [1, 0.107], [2, 0.0026], [3, 0.010], [4, 0.044],
-          [5, 0.0016], [7, 0.0004], [10, 0.0011]
-        ];
-        partials.forEach(function(p){
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = 'sine';
-          o.frequency.value = 784 * p[0];
-          g.gain.value = p[1];
-          o.connect(g); g.connect(trem);
-          // 비브라토: 16Hz ±10센트 + 5.5Hz ±3센트
-          var v1 = ctx.createOscillator(), v1g = ctx.createGain();
-          v1.type = 'sine'; v1.frequency.value = 16; v1g.gain.value = 10;
-          v1.connect(v1g); v1g.connect(o.detune);
-          var v2 = ctx.createOscillator(), v2g = ctx.createGain();
-          v2.type = 'sine'; v2.frequency.value = 5.5; v2g.gain.value = 3;
-          v2.connect(v2g); v2g.connect(o.detune);
-          [o, v1, v2].forEach(function(n){ n.start(t0); n.stop(t0 + DUR + 0.05); });
-        });
-
-        // 아주 약한 공기/기계 숨소리 (참고음의 7~8kHz 텍스처)
-        var sr = ctx.sampleRate || 44100;
-        var nb = ctx.createBuffer(1, Math.floor(sr * DUR), sr);
-        var nd = nb.getChannelData(0);
-        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-        var nsrc = ctx.createBufferSource(); nsrc.buffer = nb;
-        var nflt = ctx.createBiquadFilter(); nflt.type = 'bandpass'; nflt.frequency.value = 7600; nflt.Q.value = 2.2;
-        var ng = ctx.createGain(); ng.gain.value = 0.004;
-        nsrc.connect(nflt); nflt.connect(ng); ng.connect(trem);
-        nsrc.start(t0); nsrc.stop(t0 + DUR);
-
-      } catch(e){}
-    });
+  // 갈팡질팡·밥값 로딩 소리 (1.5초) — 같은 계열의 은은한 '띠리리링'
+  function soloRollSound(){
+    withAudio(function(ctx){ playBellPulse(ctx, 1.5, 0.45); });
   }
 
   function sparkleSound(){

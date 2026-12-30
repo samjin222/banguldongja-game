@@ -1,4 +1,4 @@
-const CACHE = 'bangul-decision-v1';
+const CACHE = 'bangul-decision-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
   const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+
+  // 페이지(HTML)는 항상 네트워크 우선 → 업데이트하면 바로 새 화면
   if (isHtml) {
     e.respondWith(
       fetch(req).then((res) => {
@@ -44,13 +49,18 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
+
+  // 이미지·소리·데이터는 캐시 먼저 쓰되, 뒤에서 새 파일을 받아 두는 stale-while-revalidate
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.status === 200) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
-      }
-      return res;
-    }))
+    caches.match(req).then((hit) => {
+      const fresh = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || fresh;
+    })
   );
 });
