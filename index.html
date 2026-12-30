@@ -633,6 +633,99 @@
   .cn-big.no{background:linear-gradient(180deg,#e6edfb,#a9b9d6 60%,#7384a4);-webkit-background-clip:text;background-clip:text}
   .cn-qecho{display:inline-block;max-width:100%;font-size:12.5px;color:var(--gold-l);background:rgba(232,193,104,.12);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:10px;overflow-wrap:anywhere}
   .cn-line{font-size:15px;line-height:1.55;color:#d6dff3;margin:0 0 12px;overflow-wrap:anywhere}
+
+  /* ===== v2.6 신규: 내 방울함 (rw-) · 기왓장 깨기 (tl-) ===== */
+  .toast{white-space:normal;max-width:calc(100vw - 28px);text-align:center;line-height:1.4}
+
+  /* 내 방울함 요약 바 */
+  .rw-bar{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;background:linear-gradient(135deg,rgba(232,193,104,.18),rgba(17,26,48,.92) 62%);border:1px solid var(--line);border-radius:16px;padding:9px 12px;margin:0 0 14px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .rw-bar:active{transform:scale(.985)}
+  .rw-bar-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(232,193,104,.16);border:1px solid var(--line);font-size:19px}
+  .rw-bar-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .rw-bar-main b{font-family:Hahmlet,serif;font-size:15.5px;color:var(--gold-l);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rw-bar-main small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rw-bar-pts{flex:none;font-size:12px;color:var(--muted);display:flex;align-items:baseline;gap:2px}
+  .rw-bar-pts b{font-family:Hahmlet,serif;font-size:20px;color:var(--gold-l);line-height:1}
+  .rw-bar-arrow{flex:none;color:var(--gold);font-size:20px;line-height:1}
+
+  /* 칠성방울 7칸 스탬프 */
+  .rw-stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:2px 0 12px}
+  .rw-stamp{height:56px;border-radius:13px;background:rgba(11,19,39,.9);border:1.5px dashed rgba(148,162,192,.32);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#44557a;transition:background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease}
+  .rw-stamp-day{font-size:9.5px;letter-spacing:-.04em;color:#6f7fa2;line-height:1}
+  .rw-stamp-bell{width:18px;height:18px;display:block}
+  .rw-stamp-bell svg{width:100%;height:100%;display:block;fill:currentColor}
+  .rw-stamp.on{background:radial-gradient(circle at 50% 35%, rgba(255,230,150,.34), rgba(232,193,104,.10) 70%);border:1.5px solid var(--gold);color:var(--gold-l);box-shadow:0 0 14px rgba(246,223,159,.55), inset 0 0 10px rgba(232,193,104,.25)}
+  .rw-stamp.on .rw-stamp-day{color:var(--gold-l)}
+  @keyframes rwStampPop{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+  .rw-stamp.pop{animation:rwStampPop .38s cubic-bezier(.25,1.5,.4,1)}
+  .rw-stat-row{display:flex;gap:8px;margin-bottom:10px}
+  .rw-stat{flex:1;text-align:center;background:#0b1327;border:1px solid var(--line-soft);border-radius:12px;padding:8px 6px;font-size:13px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .rw-banner{background:linear-gradient(135deg,rgba(232,193,104,.24),rgba(232,193,104,.08));border:1px solid var(--gold);border-radius:14px;padding:11px 12px;margin-bottom:10px;text-align:center}
+  .rw-banner-title{font-family:Hahmlet,serif;font-size:15.5px;color:var(--gold-l);font-weight:700;margin-bottom:8px;line-height:1.35}
+  .rw-banner .rw-newboard{width:100%;background:rgba(232,193,104,.2);border:1px solid var(--gold);color:var(--gold-l);min-height:46px}
+  .rw-pts-wrap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:linear-gradient(160deg,#1a2748,#0d152a);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:11px}
+  .rw-pts-label{font-size:13px;color:var(--muted)}
+  .rw-pts-big{font-family:Hahmlet,serif;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff3c9,#e8c168 60%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rw-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .rw-rules li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(11,19,39,.6);border:1px solid var(--line-soft);border-radius:11px;padding:8px 11px;font-size:13.5px;color:#c8d3ea}
+  .rw-rules li small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .rw-rules li b{flex:none;color:var(--gold-l);font-size:14px;font-variant-numeric:tabular-nums}
+  .rw-title-now{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  .rw-title-now b{color:var(--gold-l)}
+  .rw-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rw-badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:98px;background:rgba(11,19,39,.75);border:1px solid var(--line-soft);border-radius:14px;padding:10px 11px;color:var(--ink);font:inherit;cursor:pointer}
+  .rw-badge .rw-badge-emoji{font-size:22px;line-height:1;filter:grayscale(1);opacity:.45}
+  .rw-badge .rw-badge-title{font-size:13.5px;line-height:1.25;color:var(--muted);font-weight:700}
+  .rw-badge .rw-badge-cond{font-size:11px;line-height:1.3;color:#6f7ea0}
+  .rw-badge.locked{opacity:.72;cursor:default}
+  .rw-badge.owned{background:linear-gradient(150deg,rgba(232,193,104,.22),rgba(17,26,48,.9));border-color:rgba(232,193,104,.6);box-shadow:0 0 14px rgba(232,193,104,.14)}
+  .rw-badge.owned .rw-badge-emoji{filter:none;opacity:1}
+  .rw-badge.owned .rw-badge-title{color:var(--gold-l)}
+  .rw-badge.owned .rw-badge-cond{color:#d8c48c}
+  .rw-badge.equipped{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,193,104,.35), 0 0 18px rgba(232,193,104,.3)}
+  .rw-badge:active{transform:scale(.97)}
+
+  /* 기왓장 깨기 */
+  .tl-stage{position:relative;height:236px;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:radial-gradient(120% 82% at 50% 100%, rgba(44,66,110,.6), rgba(8,13,27,0) 72%), #0b1327;border:1px solid var(--line-soft)}
+  .tl-glow{position:absolute;left:50%;bottom:8px;width:280px;height:240px;margin-left:-140px;background:radial-gradient(closest-side, rgba(255,214,110,.55), rgba(255,190,70,.22) 45%, transparent 76%);opacity:.12;pointer-events:none;transition:opacity .12s linear}
+  .tl-stack{position:relative;width:238px;height:204px;z-index:2}
+  .tl-stack.jit{animation:tlJit .14s linear}
+  @keyframes tlJit{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-.6deg)}60%{transform:translateX(3px) rotate(.6deg)}100%{transform:translateX(0) rotate(0)}}
+  .tl-tile{position:absolute;left:50%;height:27px;transform:translateX(-50%)}
+  .tl-tile svg{width:100%;height:100%;display:block;overflow:visible}
+  .tl-tile .tl-shape{fill:#203155;stroke:#4d6aa0;stroke-width:1.2}
+  .tl-tile .tl-hi{fill:none;stroke:rgba(186,212,255,.42);stroke-width:1.4;stroke-linecap:round}
+  .tl-tile.cap .tl-shape{fill:#2a3e6b}
+  .tl-tile.broken{animation:tlTileBreak .42s ease-out forwards}
+  @keyframes tlTileBreak{0%{opacity:1}35%{opacity:1;transform:translateX(-50%) translateY(-4px) rotate(-1.5deg)}100%{opacity:0;transform:translateX(-50%) translateY(14px) rotate(2deg) scale(.92)}}
+  .tl-shard{position:absolute;width:20px;height:11px;border-radius:2px;background:linear-gradient(155deg,#4f6d9f,#203155 70%);border-top:1px solid rgba(186,212,255,.5);box-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;z-index:3;animation:tlShardFly .9s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes tlShardFly{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot));opacity:0}}
+  .tl-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(closest-side at 50% 62%, rgba(255,248,214,.96), rgba(255,200,80,.45) 46%, transparent 74%)}
+  .tl-flash.on{animation:tlFlash .5s ease-out forwards}
+  @keyframes tlFlash{0%{opacity:.95}100%{opacity:0}}
+  .tl-stage.smash{animation:tlStageShake .42s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes tlStageShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-5px,3px) rotate(-.6deg)}30%{transform:translate(4px,-3px) rotate(.5deg)}45%{transform:translate(-3px,2px)}60%{transform:translate(2px,-1px)}75%{transform:translate(-1px,0)}}
+  .tl-gauge{margin-top:12px}
+  .tl-gbar{height:16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line-soft);overflow:hidden}
+  .tl-gfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b07f2a,#e8c168 55%,#fff0b8);box-shadow:0 0 14px rgba(255,214,110,.55);transition:width .08s linear}
+  .tl-gmeta{display:flex;justify-content:space-between;margin-top:5px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl-gmeta #tl-pct{color:var(--gold-l);font-weight:800;font-size:15px}
+  .tl-gmeta #tl-timer{color:var(--ink);font-weight:700}
+  .tl-status{margin-top:9px;text-align:center;font-size:14px;color:var(--gold-l);font-weight:700;min-height:21px;line-height:1.4}
+  .tl-count{margin-top:3px;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl-controls{display:flex;flex-direction:column;gap:8px}
+  .tl-tap-btn{width:100%;min-height:84px;border-radius:18px;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe083,#e2b34f 55%,#c89632);color:#1a1305;font:inherit;font-size:21px;font-weight:900;letter-spacing:-.01em;box-shadow:0 10px 26px rgba(232,193,104,.32), inset 0 1px 0 rgba(255,255,255,.55);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .tl-tap-btn:active{transform:scale(.965);filter:brightness(1.08)}
+  .tl-smash{min-height:54px;font-weight:800;font-size:17px;border-color:rgba(255,138,107,.6);color:#ffd9cc;background:rgba(255,138,107,.14)}
+  .tl-smash:disabled{opacity:.4}
+  .tl-sensor-note{margin:10px 0 0;font-size:12.5px;color:#9fb0d2;text-align:center;line-height:1.45}
+  .tl-res{margin-top:12px;text-align:center}
+  .tl-res-big{font-family:Hahmlet,serif;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px;background:linear-gradient(180deg,#fff3c9,#e8c168 60%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tl-res-tier{font-size:15.5px;font-weight:700;color:var(--gold-l);margin-bottom:6px;line-height:1.4}
+  .tl-res-rec{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .tl-res .share-box{margin:0 0 10px}
+  .tl-res-actions{display:flex;flex-direction:column;gap:8px}
+  .tl-pop{animation:pop .24s ease-out}
 </style>
   <meta name="color-scheme" content="only dark">
   <meta name="theme-color" content="#0b1327">
@@ -657,6 +750,9 @@
   <!-- 홈 -->
   <section id="scr-home" class="screen">
     <div class="strip" id="today-strip"></div>
+
+    <!-- 내 방울함 요약 바 -->
+    <button class="rw-bar" id="rew-bar" type="button" data-go="rewards" aria-label="내 방울함 열기"></button>
 
     <button class="pick-card" data-go="lotto">
       <span class="ico">🎱</span>
@@ -709,6 +805,12 @@
     <button class="pick-card" data-go="bomb">
       <span class="ico">💣</span>
       <span><b>방울 시한폭탄</b><small>언제 터질지 모르는 모임 폭탄 게임</small></span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="pick-card" data-go="tile">
+      <span class="ico"><img class="ico-img" src="tile-stack.png" alt=""></span>
+      <span><b>기왓장 깨기</b><small>10초 안에 폰 흔들어 50장 도전!</small></span>
       <span class="arrow">›</span>
     </button>
 
@@ -1168,6 +1270,91 @@
 
     <p class="disclaimer">재미로 던지는 엽전이에요 · 진짜 결정은 내가 해요!</p>
   </section>
+
+  <!-- 내 방울함 -->
+  <section id="scr-rewards" class="screen hide">
+    <div class="head-row">
+      <button class="back" data-go="home" aria-label="뒤로">←</button>
+      <h2>내 방울함</h2>
+    </div>
+
+    <div class="panel">
+      <div class="label">칠성방울 7칸 스탬프 <span class="hint">하루 1칸씩!</span></div>
+      <div class="rw-stamps" id="rw-stamps"></div>
+      <div class="rw-stat-row">
+        <span class="rw-stat" id="rw-streak">연속 0일 출석</span>
+        <span class="rw-stat" id="rw-cycles">완성 0회</span>
+      </div>
+      <div class="rw-banner hide" id="rw-banner">
+        <div class="rw-banner-title">🎉 칠성방울 7칸 완성! 보너스 +10 방울</div>
+        <button class="btn-small rw-newboard" id="rw-newboard" type="button">새 스탬프판 시작</button>
+      </div>
+      <button class="btn-gold" id="rw-checkin" type="button">오늘 출석 도장 찍기!</button>
+    </div>
+
+    <div class="panel">
+      <div class="label">방울 포인트 지갑</div>
+      <div class="rw-pts-wrap"><span class="rw-pts-label">내 방울</span><span class="rw-pts-big" id="rw-pts-big">0개</span></div>
+      <ul class="rw-rules">
+        <li><span>매일 첫 출석 도장</span><b>+2</b></li>
+        <li><span>미니게임 플레이<small>게임당 하루 최대 3회</small></span><b>+1</b></li>
+        <li><span>기왓장 격파 보너스<small>7장 이상 +1 · 12장 이상 +2 · 20장 +3</small></span><b>+1~3</b></li>
+        <li><span>7칸 스탬프 완성</span><b>+10</b></li>
+        <li><span>연속 3일 · 7일 출석</span><b>+3 · +7</b></li>
+      </ul>
+      <p class="note">나중에 방울동자 유료 오픈 시 할인 쿠폰 교환 기능과 연결될 예정이에요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="label">동자 칭호 · 뱃지 수집함 <span class="hint" id="rw-badge-count">0/10</span></div>
+      <p class="rw-title-now">지금 칭호: <b id="rw-title-now">방울 입문자</b></p>
+      <div class="rw-badges" id="rw-badges"></div>
+    </div>
+  </section>
+
+  <!-- 기왓장 깨기 -->
+  <section id="scr-tile" class="screen hide">
+    <div class="head-row">
+      <button class="back" data-go="home" aria-label="뒤로">←</button>
+      <h2>기왓장 깨기 · 50장 도전</h2>
+    </div>
+
+    <div class="panel">
+      <div class="tl-stage" id="tl-stage">
+        <div class="tl-glow" id="tl-glow" aria-hidden="true"></div>
+        <div class="tl-stack" id="tl-stack" aria-hidden="true"></div>
+        <div class="tl-flash" id="tl-flash" aria-hidden="true"></div>
+      </div>
+      <div class="tl-gauge">
+        <div class="tl-gbar"><div class="tl-gfill" id="tl-gfill"></div></div>
+        <div class="tl-gmeta"><span id="tl-pct">0%</span><span id="tl-timer">10.0초</span></div>
+      </div>
+      <div class="tl-status" id="tl-status">버튼을 누르고 10초 안에 폰을 흔들어 기를 모아 보세요!</div>
+      <div class="tl-count" id="tl-count">흔들기 0회 · 연타 0회</div>
+    </div>
+
+    <div class="tl-controls">
+      <button class="btn-gold" id="tl-start" type="button">기 모으기 시작! (10초)</button>
+      <button class="tl-tap-btn hide" id="tl-tap" type="button">손으로 연타! (기 모으기)</button>
+      <button class="btn-ghost tl-smash hide" id="tl-smash" type="button" disabled>지금 격파!</button>
+    </div>
+    <p class="tl-sensor-note hide" id="tl-sensor-note">흔들기 센서를 못 쓰는 기기예요. 아래 버튼 연타로 기를 모아 보세요!</p>
+
+    <div class="panel tl-res hide" id="tl-res">
+      <div class="tl-res-big" id="tl-res-tiles">0장 격파!</div>
+      <div class="tl-res-tier" id="tl-res-tier"></div>
+      <div class="tl-res-rec" id="tl-res-run" style="color:#ffe9a8;font-weight:700;margin-top:4px"></div>
+      <div class="tl-res-rec" id="tl-res-rec"></div>
+      <div class="tl-res-actions">
+        <button class="btn-gold small" id="tl-again" type="button">다시 깨기!</button>
+        <button class="btn-small" id="tl-share-btn" type="button" style="width:100%">공유 문구 보기</button>
+      </div>
+      <div class="share-box hide" id="tl-share-box">
+        <div class="share-cap">아래 문구를 길게 눌러 복사해요</div>
+        <div class="share-text" id="tl-share-text"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- 시한폭탄 폭발 -->
@@ -1329,7 +1516,7 @@
   }
 
   function showScreen(name){
-    ['home','solo','party','dutch','lotto','ladder','cookie','wheel','bomb','coin'].forEach(function(n){
+    ['home','solo','party','dutch','lotto','ladder','cookie','wheel','bomb','coin','rewards','tile'].forEach(function(n){
       $('scr-' + n).classList.toggle('hide', n !== name);
     });
     window.scrollTo(0, 0);
@@ -1489,6 +1676,7 @@
     data.pool = state.opts;
     data.reRoll = pureRoll;
     openOverlay(data);
+    rewTrack('solo');
   }
 
   // ---------- 밥값 내기 ----------
@@ -1571,6 +1759,7 @@
       };
     }
     openOverlay(rollParty());
+    rewTrack('party');
   }
 
   // ---------- 결과 오버레이 ----------
@@ -1729,6 +1918,9 @@
       if (name === 'wheel') { initWheelUI(); }
       if (name === 'bomb') { initBombUI(); }
       if (name === 'coin') { initCoinUI(); }
+      if (name === 'rewards') { rewRenderScreen(); }
+      if (name === 'tile') { initTileUI(); }
+      if (name !== 'tile') { tileLeave(); }
       if (name !== 'cookie') { cancelCookieCrack(); }
       if (name !== 'coin') { cancelCoinFlip(); }
       if (name !== 'bomb') {
@@ -2395,6 +2587,7 @@
         if (topMatch.hit === 6) { fanfare(); showJackpotBurst(topMatch); }
         else { sparkleSound(); toast('✨ 역대 5개 일치! (' + topMatch.draw + '회) 대박 감각!'); }
       }
+      rewTrack('lotto', { hit: topMatch ? topMatch.hit : 0 });
     }, 4000);
   }
 
@@ -2937,6 +3130,7 @@
         renderLadderSummary();
         drawLadderCanvas(null, 1);
         chime();
+        rewTrack('ladder');
       }
     }
     ladState.animId = requestAnimationFrame(step);
@@ -3643,6 +3837,7 @@
       stage.classList.remove('cracking', 'step2', 'step3', 'step4');
       stage.classList.add('cracked');
       renderCookieResult(COOKIES[next], true);
+      if (!isTest) rewTrack('cookie');
     }, 5000));
   }
 
@@ -4038,6 +4233,7 @@
     $('wh-share-box').classList.add('hide');
     $('wh-share-btn').textContent = '공유 문구 보기';
     chime();
+    rewTrack('wheel');
   }
 
   function spinWheel(){
@@ -4302,6 +4498,7 @@
     $('bm-toggle').disabled = false;
     $('bm-reset').classList.add('hide');
     bombSetStatus('💥 터졌어요! 벌칙 담당을 정해 주세요!', false);
+    rewTrack('bomb');
   }
 
   function bombReset(){
@@ -4404,6 +4601,7 @@
     res.classList.remove('hide');
     res.classList.remove('ck-pop'); void res.offsetWidth; res.classList.add('ck-pop');
     chime();
+    rewTrack('coin');
   }
 
   function stopBellAudio(){
@@ -4566,8 +4764,646 @@
     });
   }
 
+
+  // ================= v2.6 신규: 내 방울함 (rw-) =================
+
+  var RW_BADGES = [
+    { id:'first_checkin', emoji:'🌱', title:'첫 발을 뗀 동자', cond:'첫 출석 도장 찍기' },
+    { id:'streak3',       emoji:'🔥', title:'작심삼일 탈출', cond:'연속 3일 출석' },
+    { id:'seven_done',    emoji:'🔔', title:'칠성방울 마스터', cond:'7칸 스탬프 1회 완성' },
+    { id:'explorer5',     emoji:'🧭', title:'결정 장애 정복자', cond:'서로 다른 게임 5종 플레이' },
+    { id:'coin10',        emoji:'🪙', title:'엽전의 신', cond:'상평통보 10회 던지기' },
+    { id:'cookie3',       emoji:'🥠', title:'쿠키 감별사', cond:'포춘쿠키 3일 깨기' },
+    { id:'lotto5',        emoji:'🎯', title:'황금손', cond:'로또 역대 5개 이상 일치' },
+    { id:'tile10',        emoji:'👊', title:'파워 손목', cond:'한 방에 기왓장 10장 이상 격파' },
+    { id:'tile50',        emoji:'🧱', title:'기왓장 장인', cond:'기왓장 누적 50장 격파' },
+    { id:'rich50',        emoji:'💰', title:'방울 부자', cond:'방울 누적 50개 이상 모으기' }
+  ];
+
+  function rewNum(k){ var v = parseInt(load(k, '0'), 10); return isNaN(v) ? 0 : v; }
+  function rewArr(k){ try { var a = JSON.parse(load(k, '[]')); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function rewObj(k){ try { var o = JSON.parse(load(k, '{}')); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } }
+  function rewBadgeDef(id){ return RW_BADGES.filter(function(b){ return b.id === id; })[0] || null; }
+  function rewBadgeNames(ids){
+    return ids.map(function(id){ var b = rewBadgeDef(id); return b ? b.title : id; }).join(', ');
+  }
+  function rewTitleName(){
+    var b = rewBadgeDef(load('bd_rew_title', ''));
+    return b ? (b.emoji + ' ' + b.title) : '방울 입문자';
+  }
+  function rewUnlock(id, out){
+    var list = rewArr('bd_rew_badges');
+    if (list.indexOf(id) >= 0) return false;
+    list.push(id);
+    save('bd_rew_badges', JSON.stringify(list));
+    if (out && out.badges) out.badges.push(id);
+    return true;
+  }
+  function rewAddPts(n, out){
+    n = Math.round(n || 0);
+    if (!n) return;
+    var p = Math.max(0, rewNum('bd_rew_pts') + n);
+    save('bd_rew_pts', String(p));
+    if (out) out.pts += n;
+    if (p >= 50) rewUnlock('rich50', out);
+  }
+  function rewToastRewards(out, lead){
+    var msgs = [];
+    if (out.pts) msgs.push('🔔 방울 +' + out.pts + ' (총 ' + rewNum('bd_rew_pts') + '개)');
+    if (out.badges.length) msgs.push('🏅 새 칭호: ' + rewBadgeNames(out.badges));
+    if (!msgs.length) return;
+    var first = lead || msgs[0];
+    var rest = lead ? msgs : msgs.slice(1);
+    toast(first);
+    if (rest.length) setTimeout(function(){ toast(rest.join(' · ')); }, 1900);
+  }
+
+  // 게임 완료 지점에서 호출하는 공용 적립 훅
+  function rewTrack(gameId, opts){
+    opts = opts || {};
+    var today = todayKeyKST();
+    var out = { pts:0, badges:[] };
+
+    if (load('bd_rew_daily_date', '') !== today) {
+      save('bd_rew_daily_date', today);
+      save('bd_rew_daily_games', '{}');
+    }
+    var dg = rewObj('bd_rew_daily_games');
+    var cnt = parseInt(dg[gameId] || 0, 10) || 0;
+    if (cnt < 3) { dg[gameId] = cnt + 1; rewAddPts(1, out); }
+    save('bd_rew_daily_games', JSON.stringify(dg));
+
+    var ps = rewArr('bd_rew_played_set');
+    if (ps.indexOf(gameId) < 0) { ps.push(gameId); save('bd_rew_played_set', JSON.stringify(ps)); }
+    if (ps.length >= 5) rewUnlock('explorer5', out);
+
+    if (gameId === 'coin') {
+      var cc = rewNum('bd_rew_coin_cnt') + 1;
+      save('bd_rew_coin_cnt', String(cc));
+      if (cc >= 10) rewUnlock('coin10', out);
+    }
+    if (gameId === 'cookie') {
+      if (load('bd_rew_cookie_last', '') !== today) {
+        save('bd_rew_cookie_last', today);
+        var cd = rewNum('bd_rew_cookie_days') + 1;
+        save('bd_rew_cookie_days', String(cd));
+        if (cd >= 3) rewUnlock('cookie3', out);
+      }
+    }
+    if (gameId === 'lotto' && opts.hit >= 5) rewUnlock('lotto5', out);
+    if (gameId === 'tile') {
+      var tiles = Math.max(0, parseInt(opts.tiles, 10) || 0);
+      var tot = rewNum('bd_tile_total') + tiles;
+      save('bd_tile_total', String(tot));
+      if (tiles > rewNum('bd_tile_best')) save('bd_tile_best', String(tiles));
+      if (tiles >= 15) rewAddPts(1, out);
+      if (tiles >= 30) rewAddPts(1, out);
+      if (tiles >= 50) rewAddPts(1, out);
+      if (tiles >= 10) rewUnlock('tile10', out);
+      if (tot >= 50) rewUnlock('tile50', out);
+    }
+
+    rewToastRewards(out);
+    rewRenderBar();
+    if (!$('scr-rewards').classList.contains('hide')) rewRenderScreen();
+    return out;
+  }
+
+  function rewCheckin(){
+    var today = todayKeyKST();
+    if (load('bd_rew_last_date', '') === today) { toast('오늘은 이미 출석 도장을 찍었어요!'); return; }
+    var stamps = rewNum('bd_rew_stamps');
+    if (stamps >= 7) { toast('새 스탬프판을 먼저 시작해 주세요!'); return; }
+
+    var t = kstNow();
+    var todayJ = jdn(t.y, t.m, t.d);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(load('bd_rew_last_date', ''));
+    var cont = !!m && jdn(+m[1], +m[2], +m[3]) === todayJ - 1;
+    var streak = cont ? rewNum('bd_rew_streak') + 1 : 1;
+    save('bd_rew_streak', String(streak));
+    save('bd_rew_last_date', today);
+    stamps += 1;
+    save('bd_rew_stamps', String(stamps));
+
+    var out = { pts:0, badges:[] };
+    rewAddPts(2, out);
+    rewUnlock('first_checkin', out);
+    if (streak >= 3) rewUnlock('streak3', out);
+    if (streak === 3) rewAddPts(3, out);
+    if (streak === 7) rewAddPts(7, out);
+
+    var cycleDone = false;
+    if (stamps >= 7) {
+      cycleDone = true;
+      rewAddPts(10, out);
+      save('bd_rew_cycles', String(rewNum('bd_rew_cycles') + 1));
+      rewUnlock('seven_done', out);
+      try { fanfare(); } catch(e){}
+    } else {
+      try { chime(); } catch(e){}
+    }
+
+    rewRenderBar();
+    rewRenderScreen();
+    var stEls = $('rw-stamps').children;
+    if (stEls[stamps - 1]) {
+      stEls[stamps - 1].classList.remove('pop');
+      void stEls[stamps - 1].offsetWidth;
+      stEls[stamps - 1].classList.add('pop');
+    }
+    if (cycleDone) {
+      toast('🎉 칠성방울 7칸 완성! 보너스 +10 방울 (총 ' + rewNum('bd_rew_pts') + '개)');
+      if (out.badges.length) setTimeout(function(){ toast('🏅 새 칭호: ' + rewBadgeNames(out.badges)); }, 1900);
+    } else {
+      rewToastRewards(out, '✅ 오늘 출석 도장!');
+    }
+  }
+
+  function rewNewBoard(){
+    if (rewNum('bd_rew_stamps') < 7) return;
+    save('bd_rew_stamps', '0');
+    rewRenderScreen();
+    rewRenderBar();
+    chime();
+    toast('새 칠성방울 스탬프판을 펼쳤어요!');
+  }
+
+  function rewEquip(id){
+    if (rewArr('bd_rew_badges').indexOf(id) < 0) return;
+    save('bd_rew_title', id);
+    rewRenderScreen();
+    rewRenderBar();
+    var b = rewBadgeDef(id);
+    toast('🏅 칭호 장착: ' + (b ? b.emoji + ' ' + b.title : id));
+  }
+
+  function rewRenderBar(){
+    var bar = $('rew-bar');
+    if (!bar) return;
+    var pts = rewNum('bd_rew_pts');
+    var stamps = Math.max(0, Math.min(7, rewNum('bd_rew_stamps')));
+    var streak = rewNum('bd_rew_streak');
+    bar.innerHTML = ''
+      + '<span class="rw-bar-ico" aria-hidden="true">🔔</span>'
+      + '<span class="rw-bar-main"><b>' + rewTitleName() + '</b><small>연속 ' + streak + '일 출석 · 칠성방울 ' + stamps + '/7</small></span>'
+      + '<span class="rw-bar-pts"><b>' + pts + '</b>개</span>'
+      + '<span class="rw-bar-arrow" aria-hidden="true">›</span>';
+  }
+
+  function rewRenderScreen(){
+    var today = todayKeyKST();
+    var stamps = Math.max(0, Math.min(7, rewNum('bd_rew_stamps')));
+    var streak = rewNum('bd_rew_streak');
+    var cycles = rewNum('bd_rew_cycles');
+    var pts = rewNum('bd_rew_pts');
+    var doneToday = load('bd_rew_last_date', '') === today;
+
+    var box = $('rw-stamps');
+    box.innerHTML = '';
+    for (var i = 0; i < 7; i++) {
+      var s = el('div', 'rw-stamp' + (i < stamps ? ' on' : ''));
+      s.appendChild(el('span', 'rw-stamp-day', (i + 1) + '일차'));
+      var bl = el('span', 'rw-stamp-bell');
+      bl.innerHTML = BELL_SVG;
+      s.appendChild(bl);
+      box.appendChild(s);
+    }
+    $('rw-streak').textContent = '연속 ' + streak + '일 출석';
+    $('rw-cycles').textContent = '완성 ' + cycles + '회';
+
+    var btn = $('rw-checkin');
+    var banner = $('rw-banner');
+    if (stamps >= 7) {
+      btn.disabled = true;
+      btn.textContent = '칠성방울 7칸 완성! 🎉';
+      banner.classList.remove('hide');
+    } else {
+      banner.classList.add('hide');
+      btn.disabled = doneToday;
+      btn.textContent = doneToday ? '오늘 출석 완료 ✓' : '오늘 출석 도장 찍기!';
+    }
+    $('rw-pts-big').textContent = pts + '개';
+
+    var list = rewArr('bd_rew_badges');
+    var cur = load('bd_rew_title', '');
+    $('rw-title-now').textContent = rewTitleName();
+    $('rw-badge-count').textContent = list.length + '/' + RW_BADGES.length;
+    var grid = $('rw-badges');
+    grid.innerHTML = '';
+    RW_BADGES.forEach(function(b){
+      var owned = list.indexOf(b.id) >= 0;
+      var eq = owned && cur === b.id;
+      var card = el('button', 'rw-badge ' + (owned ? 'owned' : 'locked') + (eq ? ' equipped' : ''));
+      card.type = 'button';
+      if (!owned) card.disabled = true;
+      card.appendChild(el('span', 'rw-badge-emoji', b.emoji));
+      card.appendChild(el('span', 'rw-badge-title', b.title));
+      card.appendChild(el('span', 'rw-badge-cond', owned ? (eq ? '장착 중 ✓' : '눌러서 칭호 장착') : ('🔒 ' + b.cond)));
+      if (owned) card.addEventListener('click', function(){ rewEquip(b.id); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ================= v2.6 신규: 기왓장 깨기 (tl-) =================
+
+  var TL_DUR = 10000;
+  var TL_TILES = 12;
+  var tileState = { inited:false, phase:'idle', power:0, shakes:0, taps:0, endAt:0, raf:0, noteTimer:0, resTimer:0, prev:null, lastShakeAt:0, lastTapAt:0, motionBound:false, motionSeen:false };
+
+  function tlNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function tileTier(tiles){
+    if (tiles <= 5) return '입문자 · 손풀기 완료!';
+    if (tiles <= 14) return '동네 주먹 · 오, 기세 좋은데요?';
+    if (tiles <= 24) return '유단자 · 제법 매운 손맛!';
+    if (tiles <= 36) return '청기와 격파왕 · 벽 조심하세요!';
+    if (tiles <= 49) return '철권 고수 · 기왓장 공장 비상!';
+    return '전설의 신권 · 50장 올킬!!';
+  }
+
+  function tileShareText(tiles, tier, sec, shakes, taps, best, bestShakes, bestTaps, total){
+    return [
+      '기왓장 깨기(50장 도전) — 방울 결정소',
+      '콰광! 기왓장 ' + tiles + '장 격파! (' + sec + '초)',
+      '흔들기 ' + shakes + '회 · 연타 ' + taps + '회',
+      tier,
+      '최고: ' + best + '장 · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장',
+      '— 방울 결정소'
+    ].join('\n');
+  }
+
+  // 기 모으는 중 은은하게 올라가는 틱/휘슬
+  function tileChargeTick(power){
+    withAudio(function(ctx){
+      try {
+        var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        var f = 240 + power * 5.2;
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.exponentialRampToValueAtTime(f * 1.25, t + 0.06);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.045 + power * 0.0004, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.09);
+      } catch(e){}
+    });
+  }
+
+  // 콰광! 기왓장 격파음 — 노이즈 파열 + 낮은 묵직한 펀치 + (많이 깰수록) 상승 차임
+  function tileSmashSound(tiles){
+    withAudio(function(ctx){
+      var strength = Math.max(0, Math.min(1, tiles / 20));
+      var n = 3 + Math.round(strength * 5);
+      for (var i = 0; i < n; i++) {
+        noiseBurst(ctx, {
+          dur: 0.10 + Math.random() * 0.12,
+          vol: 0.13 + 0.15 * strength,
+          freq: 1200 + Math.random() * 3000,
+          q: 0.75,
+          decay: 1.5,
+          delay: i * 0.06 + Math.random() * 0.025
+        });
+      }
+      try {
+        var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(165 - 35 * strength, t);
+        o.frequency.exponentialRampToValueAtTime(40, t + 0.24);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.26 + 0.2 * strength, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.34);
+      } catch(e){}
+      if (tiles >= 10) {
+        var notes = tiles >= 20 ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function(f, idx){
+          try {
+            var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+            o2.type = 'triangle';
+            o2.frequency.value = f;
+            var t0 = ctx.currentTime + 0.18 + idx * 0.085;
+            g2.gain.setValueAtTime(0.0001, t0);
+            g2.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02);
+            g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
+            o2.connect(g2); g2.connect(ctx.destination);
+            o2.start(t0); o2.stop(t0 + 0.56);
+          } catch(e){}
+        });
+      }
+    });
+  }
+
+  function tileBuildStack(){
+    var stack = $('tl-stack');
+    stack.innerHTML = '';
+    for (var i = 0; i < TL_TILES; i++) {
+      var d = el('div', 'tl-tile' + (i === TL_TILES - 1 ? ' cap' : ''));
+      d.style.width = (100 - i * 2.1).toFixed(1) + '%';
+      d.style.bottom = (i * 15) + 'px';
+      d.innerHTML = '<svg viewBox="0 0 240 28" aria-hidden="true">'
+        + '<path class="tl-shape" d="M3 21 Q120 3 237 21 L237 28 Q120 10 3 28 Z"/>'
+        + '<path class="tl-hi" d="M8 20.2 Q120 4.2 232 20.2"/>'
+        + '</svg>';
+      stack.appendChild(d);
+    }
+  }
+
+  function tileResetStage(){
+    var st = $('tl-stage');
+    st.classList.remove('smash');
+    $('tl-flash').classList.remove('on');
+    var tiles = st.querySelectorAll('.tl-tile');
+    for (var i = 0; i < tiles.length; i++) tiles[i].classList.remove('broken');
+    var sh = st.querySelectorAll('.tl-shard');
+    for (var k = 0; k < sh.length; k++) if (sh[k].parentNode) sh[k].parentNode.removeChild(sh[k]);
+  }
+
+  function updateTileUI(){
+    var p = Math.max(0, Math.min(100, tileState.power));
+    $('tl-gfill').style.width = p.toFixed(1) + '%';
+    $('tl-pct').textContent = Math.round(p) + '%';
+    $('tl-count').textContent = '흔들기 ' + tileState.shakes + '회 · 연타 ' + tileState.taps + '회';
+    var g = p / 100;
+    $('tl-glow').style.opacity = (0.12 + 0.78 * g).toFixed(2);
+    $('tl-stack').style.filter = p > 0
+      ? 'drop-shadow(0 0 ' + (1.5 + 13 * g).toFixed(1) + 'px rgba(255,214,110,' + (0.12 + 0.68 * g).toFixed(2) + '))'
+      : '';
+    var sb = $('tl-smash');
+    if (sb) sb.disabled = !(p > 0);
+  }
+
+  function stopTileCharging(){
+    if (tileState.raf) { cancelAnimationFrame(tileState.raf); tileState.raf = 0; }
+    if (tileState.noteTimer) { clearTimeout(tileState.noteTimer); tileState.noteTimer = 0; }
+    if (tileState.motionBound) {
+      window.removeEventListener('devicemotion', onTileMotion);
+      tileState.motionBound = false;
+    }
+    var st = $('tl-stage');
+    if (st) st.classList.remove('charging');
+  }
+
+  function tileIdle(msg){
+    stopTileCharging();
+    tileState.phase = 'idle';
+    tileState.power = 0; tileState.shakes = 0; tileState.taps = 0;
+    $('tl-tap').classList.add('hide');
+    $('tl-smash').classList.add('hide');
+    $('tl-start').classList.remove('hide');
+    $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
+    $('tl-status').textContent = msg;
+    tileResetStage();
+    updateTileUI();
+  }
+
+  function tileLeave(){
+    if (tileState.phase === 'charging') {
+      tileIdle('기 모으기가 멈췄어요. 다시 시작해 보세요!');
+      $('tl-res').classList.add('hide');
+    }
+  }
+
+  function tileBegin(sensorOk){
+    if (tileState.resTimer) { clearTimeout(tileState.resTimer); tileState.resTimer = 0; }
+    tileResetStage();
+    tileState.phase = 'charging';
+    tileState.power = 0; tileState.shakes = 0; tileState.taps = 0;
+    tileState.prev = null; tileState.lastShakeAt = 0; tileState.lastTapAt = 0;
+    tileState.motionSeen = false;
+    tileState.endAt = tlNow() + TL_DUR;
+    if (sensorOk) {
+      window.addEventListener('devicemotion', onTileMotion);
+      tileState.motionBound = true;
+    }
+    $('tl-sensor-note').classList.toggle('hide', !!sensorOk);
+    $('tl-res').classList.add('hide');
+    $('tl-start').classList.add('hide');
+    $('tl-tap').classList.remove('hide');
+    $('tl-smash').classList.remove('hide');
+    $('tl-status').textContent = '기 모으는 중… 흔들어라!';
+    $('tl-stage').classList.add('charging');
+    $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
+    updateTileUI();
+    tileState.raf = requestAnimationFrame(tileTick);
+    if (sensorOk) {
+      if (tileState.noteTimer) clearTimeout(tileState.noteTimer);
+      tileState.noteTimer = setTimeout(function(){
+        if (tileState.phase === 'charging' && !tileState.motionSeen) $('tl-sensor-note').classList.remove('hide');
+      }, 2600);
+    }
+  }
+
+  function tileStart(){
+    if (tileState.phase === 'charging' || tileState.phase === 'smash') return;
+    var DME = (typeof DeviceMotionEvent !== 'undefined') ? DeviceMotionEvent : null;
+    if (DME && typeof DME.requestPermission === 'function') {
+      var pr = null;
+      try { pr = DME.requestPermission(); } catch(e){ pr = null; }
+      if (pr && typeof pr.then === 'function') {
+        pr.then(function(res){ tileBegin(res === 'granted'); }, function(){ tileBegin(false); });
+        return;
+      }
+      tileBegin(false);
+      return;
+    }
+    tileBegin(!!DME);
+  }
+
+  function tileTick(ts){
+    if (tileState.phase !== 'charging') return;
+    var remain = tileState.endAt - ts;
+    if (remain <= 0) {
+      $('tl-timer').textContent = '0.0초';
+      if (tileState.power <= 0) {
+        tileIdle('시간이 다 됐어요! 기가 하나도 안 모였어요. 다시 시작해 보세요.');
+      } else {
+        tileFinish();
+      }
+      return;
+    }
+    $('tl-timer').textContent = (remain / 1000).toFixed(1) + '초';
+    tileState.raf = requestAnimationFrame(tileTick);
+  }
+
+  function tileAddPower(add, isShake){
+    if (tileState.phase !== 'charging') return;
+    tileState.power = Math.min(100, tileState.power + add);
+    if (isShake) tileState.shakes++; else tileState.taps++;
+    tileChargeTick(tileState.power);
+    updateTileUI();
+    var stack = $('tl-stack');
+    stack.classList.remove('jit');
+    void stack.offsetWidth;
+    stack.classList.add('jit');
+    if (tileState.power >= 100) {
+      $('tl-status').textContent = '기 100% MAX! 이제 지금 격파!!';
+    } else if (tileState.power >= 60) {
+      $('tl-status').textContent = '기가 확확 차오른다! 한 번 더!!';
+    } else if (tileState.power >= 25) {
+      $('tl-status').textContent = '기 모으는 중… 흔들어라!';
+    }
+  }
+
+  function onTileMotion(ev){
+    if (tileState.phase !== 'charging') return;
+    var a = ev.accelerationIncludingGravity;
+    if (!a || (a.x == null && a.y == null && a.z == null)) a = ev.acceleration;
+    if (!a) return;
+    if (!tileState.motionSeen) {
+      tileState.motionSeen = true;
+      $('tl-sensor-note').classList.add('hide');
+    }
+    var x = a.x || 0, y = a.y || 0, z = a.z || 0;
+    var prev = tileState.prev;
+    tileState.prev = { x:x, y:y, z:z };
+    if (!prev) return;
+    var dx = x - prev.x, dy = y - prev.y, dz = z - prev.z;
+    var mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (mag < 4) return;
+    var now = tlNow();
+    if (now - tileState.lastShakeAt < 110) return;
+    tileState.lastShakeAt = now;
+    var add = Math.min(5.5, 1.1 + (mag - 4) * 0.36);
+    tileAddPower(add, true);
+  }
+
+  function tileTap(){
+    if (tileState.phase !== 'charging') return;
+    var now = tlNow();
+    if (now - tileState.lastTapAt < 45) return;
+    tileState.lastTapAt = now;
+    tileAddPower(3.0, false);
+  }
+
+  function tileSmashVisual(tiles){
+    var stage = $('tl-stage');
+    var stack = $('tl-stack');
+    stage.classList.remove('smash'); void stage.offsetWidth; stage.classList.add('smash');
+    var flash = $('tl-flash');
+    flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+    setTimeout(function(){ stage.classList.remove('smash'); }, 480);
+    var tileEls = stack.querySelectorAll('.tl-tile');
+    var brk = Math.min(tiles, tileEls.length);
+    var sr = stage.getBoundingClientRect();
+    function spawnShard(cx, cy, scale){
+      var sh = document.createElement('span');
+      sh.className = 'tl-shard';
+      sh.style.left = cx.toFixed(1) + 'px';
+      sh.style.top = cy.toFixed(1) + 'px';
+      sh.style.width = (14 + Math.random() * 12).toFixed(0) + 'px';
+      sh.style.height = (8 + Math.random() * 6).toFixed(0) + 'px';
+      var dx = (Math.random() * 2 - 1) * (110 + 90 * scale);
+      var dy = -(30 + Math.random() * (90 + 90 * scale));
+      var rot = (Math.random() * 2 - 1) * 620;
+      sh.style.setProperty('--dx', dx.toFixed(0) + 'px');
+      sh.style.setProperty('--dy', dy.toFixed(0) + 'px');
+      sh.style.setProperty('--rot', rot.toFixed(0) + 'deg');
+      sh.style.animationDelay = (Math.random() * 0.07).toFixed(2) + 's';
+      stage.appendChild(sh);
+      setTimeout(function(){ if (sh.parentNode) sh.parentNode.removeChild(sh); }, 1250);
+    }
+    for (var i = 0; i < brk; i++) {
+      var t = tileEls[tileEls.length - 1 - i]; // 위에서부터 부서짐
+      t.classList.add('broken');
+      var r = t.getBoundingClientRect();
+      var cy = r.top - sr.top + r.height / 2;
+      var cx0 = r.left - sr.left + r.width / 2;
+      var half = r.width / 2;
+      spawnShard(cx0 - half * 0.55, cy, 1);
+      spawnShard(cx0 + (Math.random() * 2 - 1) * half * 0.25, cy, 1);
+      spawnShard(cx0 + half * 0.55, cy, 1);
+    }
+    var extra = tiles - brk;
+    var er = stack.getBoundingClientRect();
+    for (var e = 0; e < extra; e++) {
+      var ex = er.left - sr.left + er.width * (0.25 + Math.random() * 0.5);
+      var ey = er.top - sr.top + er.height * (0.35 + Math.random() * 0.5);
+      spawnShard(ex, ey, 1.3);
+    }
+  }
+
+  function tileFinish(){
+    if (tileState.phase !== 'charging') return;
+    tileState.phase = 'smash';
+    stopTileCharging();
+    var remainMs = Math.max(0, tileState.endAt - tlNow());
+    var elapsedSec = Math.max(0.1, Math.min(TL_DUR / 1000, (TL_DUR - remainMs) / 1000));
+    var secStr = elapsedSec.toFixed(1);
+    var shakes = tileState.shakes || 0;
+    var taps = tileState.taps || 0;
+    var power = Math.max(0, Math.min(100, tileState.power));
+    var tiles = Math.max(1, Math.min(50, Math.round(power / 2)));
+    var prevBest = rewNum('bd_tile_best');
+    if (shakes > rewNum('bd_tile_best_shakes')) save('bd_tile_best_shakes', String(shakes));
+    if (taps > rewNum('bd_tile_best_taps')) save('bd_tile_best_taps', String(taps));
+    if (tiles > prevBest) save('bd_tile_best_sec', secStr);
+    $('tl-tap').classList.add('hide');
+    $('tl-smash').classList.add('hide');
+    $('tl-status').textContent = '콰광!!';
+    rewTrack('tile', { tiles: tiles });
+    tileSmashSound(tiles);
+    if (tiles >= 50) { try { fanfare(); } catch(e){} }
+    tileSmashVisual(tiles);
+    if (tileState.resTimer) clearTimeout(tileState.resTimer);
+    tileState.resTimer = setTimeout(function(){
+      tileState.resTimer = 0;
+      if (tileState.phase !== 'smash') return;
+      tileState.phase = 'result';
+      tileShowResult(tiles, secStr, shakes, taps);
+    }, 560);
+  }
+
+  function tileShowResult(tiles, secStr, shakes, taps){
+    var tier = tileTier(tiles);
+    var best = rewNum('bd_tile_best');
+    var bestSec = load('bd_tile_best_sec', '') || secStr;
+    var bestShakes = rewNum('bd_tile_best_shakes');
+    var bestTaps = rewNum('bd_tile_best_taps');
+    var total = rewNum('bd_tile_total');
+    $('tl-res-tiles').textContent = tiles + ' / 50장 격파!';
+    $('tl-res-tier').textContent = tier;
+    $('tl-res-run').textContent = secStr + '초 동안 · 흔들기 ' + shakes + '회 · 연타 ' + taps + '회';
+    $('tl-res-rec').textContent = '최고: ' + best + '장(' + bestSec + '초) · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장';
+    $('tl-share-text').textContent = tileShareText(tiles, tier, secStr, shakes, taps, best, bestShakes, bestTaps, total);
+    $('tl-share-box').classList.add('hide');
+    $('tl-share-btn').textContent = '공유 문구 보기';
+    var res = $('tl-res');
+    res.classList.remove('hide');
+    res.classList.remove('tl-pop'); void res.offsetWidth; res.classList.add('tl-pop');
+    $('tl-start').classList.add('hide');
+    $('tl-status').textContent = tiles >= 50 ? '전설의 신권!! 기왓장 50장 올킬!' : '콰광! ' + tiles + '장 격파!';
+  }
+
+  function initTileUI(){
+    if (tileState.inited) return;
+    tileState.inited = true;
+    tileBuildStack();
+    $('tl-start').addEventListener('click', tileStart);
+    $('tl-tap').addEventListener('click', tileTap);
+    $('tl-smash').addEventListener('click', function(){ tileFinish(); });
+    $('tl-again').addEventListener('click', tileStart);
+    $('tl-share-btn').addEventListener('click', function(){
+      var bx = $('tl-share-box');
+      bx.classList.toggle('hide');
+      $('tl-share-btn').textContent = bx.classList.contains('hide') ? '공유 문구 보기' : '공유 문구를 열었어요';
+      if (!bx.classList.contains('hide')) selectText($('tl-share-text'));
+    });
+    $('tl-res').classList.add('hide');
+    $('tl-tap').classList.add('hide');
+    $('tl-smash').classList.add('hide');
+    $('tl-start').classList.remove('hide');
+    updateTileUI();
+  }
+
   // 초기
   renderStrip();
+  rewRenderBar();
+  $('rw-checkin').addEventListener('click', rewCheckin);
+  $('rw-newboard').addEventListener('click', rewNewBoard);
   $('roll-party').disabled = state.names.length < 2;
 })();
 </script>
