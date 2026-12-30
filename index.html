@@ -565,7 +565,12 @@
   .boom-actions{display:flex;flex-direction:column;gap:8px}
 
   /* ===== v2 신규: 상평통보 YES / NO ===== */
-  .cn-scene{position:relative;perspective:960px;height:286px;display:flex;align-items:center;justify-content:center;margin:0 0 6px;overflow:hidden;border-radius:16px;background:radial-gradient(120% 70% at 50% 88%, rgba(28,42,76,.62), rgba(8,13,27,0) 70%)}
+  .cn-scene{position:relative;perspective:960px;height:304px;padding-bottom:30px;display:flex;align-items:center;justify-content:center;margin:0 0 6px;overflow:hidden;border-radius:16px;background:radial-gradient(120% 70% at 50% 88%, rgba(28,42,76,.62), rgba(8,13,27,0) 70%)}
+  /* 회전 멈춘 뒤 오른쪽 상단에 뜨는 '앞' / '뒤' 한 글자 배지 */
+  .cn-side{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-size:22px;font-weight:800;letter-spacing:-.02em;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s ease, transform .35s cubic-bezier(.25,1.4,.4,1)}
+  .cn-side.show{opacity:1;transform:scale(1)}
+  .cn-side.is-front{background:linear-gradient(180deg,rgba(255,224,131,.28),rgba(200,150,50,.22));border:1.5px solid rgba(255,224,131,.82);color:#ffe9a8;box-shadow:0 4px 16px rgba(232,193,104,.35)}
+  .cn-side.is-back{background:linear-gradient(180deg,rgba(169,185,214,.24),rgba(70,88,124,.28));border:1.5px solid rgba(169,185,214,.72);color:#e2ecff;box-shadow:0 4px 16px rgba(120,150,210,.28)}
   /* 흐르는 구름·안개 (신선/서기 느낌) */
   .cn-mist{position:absolute;left:-20%;right:-20%;bottom:-6px;height:112px;pointer-events:none;z-index:1;transition:opacity .7s ease, filter .7s ease}
   .cn-mist-back{opacity:.82;animation:cnMistL 14s ease-in-out infinite alternate;
@@ -574,7 +579,7 @@
       radial-gradient(44% 56% at 52% 84%, rgba(206,216,240,.20), transparent 74%),
       radial-gradient(50% 58% at 80% 74%, rgba(160,188,236,.20), transparent 72%);
     filter:blur(6px)}
-  .cn-mist-front{height:84px;bottom:-10px;opacity:.76;z-index:3;animation:cnMistR 11s ease-in-out infinite alternate;
+  .cn-mist-front{height:84px;bottom:-10px;opacity:.76;z-index:1;animation:cnMistR 11s ease-in-out infinite alternate;
     background:
       radial-gradient(36% 64% at 18% 82%, rgba(215,226,248,.22), transparent 70%),
       radial-gradient(42% 68% at 50% 90%, rgba(235,232,218,.18), transparent 72%),
@@ -595,7 +600,7 @@
   @keyframes cnMistL{from{transform:translateX(-5%) translateY(2px)}to{transform:translateX(5%) translateY(-4px)}}
   @keyframes cnMistR{from{transform:translateX(5%) translateY(-2px)}to{transform:translateX(-5%) translateY(3px)}}
   /* 동전 아래 선명한 2겹 부양 파동 고리 (안개 위로 올려 확실히 보이게!) */
-  .cn-float-ring,.cn-float-ring2{position:absolute;left:50%;bottom:20px;width:168px;height:34px;margin-left:-84px;border-radius:50%;pointer-events:none;z-index:4}
+  .cn-float-ring,.cn-float-ring2{position:absolute;left:50%;bottom:22px;width:168px;height:34px;margin-left:-84px;border-radius:50%;pointer-events:none;z-index:2}
   .cn-float-ring{border:2.5px solid rgba(255,232,140,.86);box-shadow:0 0 18px rgba(255,210,80,.62), 0 0 6px rgba(255,244,196,.72), inset 0 0 12px rgba(255,224,116,.38);animation:cnRingWave 2.6s ease-out infinite}
   .cn-float-ring2{border:2px solid rgba(255,240,176,.74);box-shadow:0 0 14px rgba(255,205,72,.48), inset 0 0 8px rgba(255,232,140,.25);animation:cnRingWave 2.6s ease-out 1.3s infinite}
   .cn-scene.spinning .cn-float-ring,.cn-scene.spinning .cn-float-ring2{animation-duration:1.3s}
@@ -609,7 +614,7 @@
   @keyframes cnAuraSpin{to{transform:rotate(360deg)}}
   @keyframes cnAuraPulse{0%,100%{transform:scale(.93);opacity:.82}50%{transform:scale(1.09);opacity:1}}
   .cn-shadow{position:absolute;left:50%;bottom:16px;width:146px;height:22px;margin-left:-73px;border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.64), transparent);filter:blur(2.5px);will-change:transform,opacity;z-index:1}
-  .cn-tilt{position:relative;width:184px;height:184px;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(0deg);will-change:transform;z-index:2}
+  .cn-tilt{position:relative;width:184px;height:184px;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(0deg);will-change:transform;z-index:3}
   .cn-coin{position:absolute;inset:0;transform-style:preserve-3d}
   .cn-coin.land{animation:cnBounce .55s cubic-bezier(.3,1.55,.5,1)}
   @keyframes cnBounce{0%{transform:translateY(-14px) scale(1.02)}48%{transform:translateY(4px) scale(.985)}78%{transform:translateY(-2px) scale(1.005)}100%{transform:translateY(0) scale(1)}}
@@ -620,8 +625,8 @@
   .cn-front{transform:translateZ(6.5px)}
   .cn-back{transform:rotateY(180deg) translateZ(6.5px)}
   .cn-edge{pointer-events:none}
-  .cn-badge{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 10px;padding:4px 14px;border-radius:999px;background:#2a1c04;border:1px solid rgba(255,233,168,.5);font-size:12.5px;font-weight:700;color:#ffe9a8}
-  .cn-badge-wrap{text-align:center;min-height:28px;margin-bottom:4px}
+  .cn-badge{display:inline-flex;align-items:center;justify-content:center;margin:2px auto 12px;padding:8px 18px;border-radius:999px;background:#2a1c04;border:1.5px solid rgba(255,233,168,.62);font-size:15px;font-weight:800;letter-spacing:-.01em;color:#ffe9a8}
+  .cn-badge-wrap{text-align:center;min-height:40px;margin-bottom:4px}
   .cn-res{text-align:center}
   .cn-veil{font-size:12.5px;color:var(--muted)}
   .cn-big{font-family:Hahmlet,serif;font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:2px 0 8px;background:linear-gradient(180deg,#fff3c9,#e8c168 60%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -629,6 +634,7 @@
   .cn-qecho{display:inline-block;max-width:100%;font-size:12.5px;color:var(--gold-l);background:rgba(232,193,104,.12);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:10px;overflow-wrap:anywhere}
   .cn-line{font-size:15px;line-height:1.55;color:#d6dff3;margin:0 0 12px;overflow-wrap:anywhere}
 </style>
+  <meta name="color-scheme" content="only dark">
   <meta name="theme-color" content="#0b1327">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1124,6 +1130,7 @@
 
     <div class="panel">
       <div class="cn-scene" id="cn-scene">
+        <div class="cn-side" id="cn-side-stamp" aria-live="polite"></div>
         <div class="cn-aura" id="cn-aura" aria-hidden="true"></div>
         <div class="cn-mist cn-mist-back" aria-hidden="true"></div>
         <div class="cn-float-ring" aria-hidden="true"></div>
@@ -1142,7 +1149,7 @@
         </div>
         <div class="cn-mist cn-mist-front" aria-hidden="true"></div>
       </div>
-      <div class="cn-badge-wrap"><span class="cn-badge" id="cn-badge">앞면 常平通寶(해라!) · 뒷면(참아라!)</span></div>
+      <div class="cn-badge-wrap"><span class="cn-badge" id="cn-badge">앞면 해라 GO! · 뒷면 참아라 NO!</span></div>
       <audio id="cn-bell-audio" src="chilseong-bell.mp3" preload="auto"></audio>
       <button class="btn-gold" id="cn-flip" type="button">상평통보 던지기!</button>
     </div>
@@ -4428,6 +4435,8 @@
     if (aura) aura.classList.remove('on', 'cool');
     var scene = $('cn-scene');
     if (scene) { scene.classList.remove('gold-cloud'); scene.classList.add('spinning'); }
+    var sideSt = $('cn-side-stamp');
+    if (sideSt) { sideSt.className = 'cn-side'; sideSt.textContent = ''; }
     var badge = $('cn-badge');
     if (badge) badge.textContent = '앞면인가… 뒷면인가… 두구두구…';
     var q = $('cn-q').value.trim();
@@ -4511,7 +4520,12 @@
           scene.classList.toggle('gold-cloud', !!yes);
         }
         if (!usingBell) soundCoinLand();
-        if (badge) badge.textContent = yes ? '앞면 · 常平通寶 (해라!)' : '뒷면 · 忍待 (참아라!)';
+        var sideSt2 = $('cn-side-stamp');
+        if (sideSt2) {
+          sideSt2.textContent = yes ? '앞' : '뒤';
+          sideSt2.className = 'cn-side show ' + (yes ? 'is-front' : 'is-back');
+        }
+        if (badge) badge.textContent = yes ? '앞면 · 해라 GO! (常平通寶)' : '뒷면 · 참아라 NO! (忍待)';
         setTimeout(function(){ coinFinish(yes, q); }, 260);
       }
     }
