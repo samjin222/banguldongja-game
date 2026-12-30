@@ -2320,7 +2320,7 @@
     var bTimers = [];
     for (var bi = 0; bi < 7; bi++) {
       (function(idx){
-        bTimers.push(setTimeout(function(){ if (bChildren[idx]) bChildren[idx].classList.add('lit'); }, 60 + idx * 170));
+        bTimers.push(setTimeout(function(){ if (bChildren[idx]) bChildren[idx].classList.add('lit'); }, 60 + idx * 500));
       })(bi);
     }
     var rollIv = setInterval(function(){
@@ -2387,87 +2387,68 @@
         if (topMatch.hit === 6) { fanfare(); showJackpotBurst(topMatch); }
         else { sparkleSound(); toast('✨ 역대 5개 일치! (' + topMatch.draw + '회) 대박 감각!'); }
       }
-    }, 1500);
+    }, 4000);
   }
 
-  // 로또 추첨기 '가라락 톡톡 + 모터 웅웅 + 긴장 고조' (1.5초 로딩 전용)
+  // 로또 추첨 로딩 소리 (4초) — 참고 음원(784Hz 전기벨 '띠리리링') 계열의 맥박 톤
   function lottoRollSound(){
     withAudio(function(ctx){
       try {
         var t0 = ctx.currentTime;
-        var DUR = 1.5;
+        var DUR = 4.0;
 
-        // 1) 추첨기 드럼 모터 '웅~'
-        var hum = ctx.createOscillator(), humFlt = ctx.createBiquadFilter(), humG = ctx.createGain();
-        hum.type = 'sawtooth';
-        hum.frequency.setValueAtTime(46, t0);
-        hum.frequency.linearRampToValueAtTime(88, t0 + DUR);
-        humFlt.type = 'lowpass';
-        humFlt.frequency.setValueAtTime(150, t0);
-        humFlt.frequency.linearRampToValueAtTime(260, t0 + DUR);
-        humFlt.Q.value = 1.4;
-        humG.gain.setValueAtTime(0.0001, t0);
-        humG.gain.exponentialRampToValueAtTime(0.075, t0 + 0.16);
-        humG.gain.linearRampToValueAtTime(0.11, t0 + DUR - 0.12);
-        humG.gain.exponentialRampToValueAtTime(0.0001, t0 + DUR + 0.06);
-        hum.connect(humFlt); humFlt.connect(humG); humG.connect(ctx.destination);
-        hum.start(t0); hum.stop(t0 + DUR + 0.1);
+        // 즉시 시작(8ms 어택) → 4초 유지 → 끝에서 페이드아웃
+        var out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, t0);
+        out.gain.linearRampToValueAtTime(1, t0 + 0.008);
+        out.gain.setValueAtTime(1, t0 + DUR - 0.2);
+        out.gain.exponentialRampToValueAtTime(0.0001, t0 + DUR - 0.01);
+        out.connect(ctx.destination);
 
-        // 2) 공들이 드럼 속에서 뒤섞이는 '톡톡 가라락'
-        function ballClack(at, freq, vol){
-          var sr = ctx.sampleRate || 44100;
-          var dur = 0.034;
-          var len = Math.max(1, Math.floor(sr * dur));
-          var buf = ctx.createBuffer(1, len, sr);
-          var d = buf.getChannelData(0);
-          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
-          var src = ctx.createBufferSource(); src.buffer = buf;
-          var flt = ctx.createBiquadFilter();
-          flt.type = 'bandpass'; flt.frequency.value = freq; flt.Q.value = 3.2;
-          var g = ctx.createGain(); g.gain.setValueAtTime(vol, at);
-          src.connect(flt); flt.connect(g); g.connect(ctx.destination);
-          src.start(at, 0, dur + 0.02);
-
-          var o = ctx.createOscillator(), g2 = ctx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(300 + Math.random() * 180, at);
-          o.frequency.exponentialRampToValueAtTime(110, at + 0.045);
-          g2.gain.setValueAtTime(0.0001, at);
-          g2.gain.exponentialRampToValueAtTime(vol * 0.78, at + 0.004);
-          g2.gain.exponentialRampToValueAtTime(0.0001, at + 0.055);
-          o.connect(g2); g2.connect(ctx.destination);
-          o.start(at); o.stop(at + 0.06);
-        }
-
-        var hits = 36;
-        for (var i = 0; i < hits; i++) {
-          var p = i / (hits - 1);
-          var at = t0 + Math.pow(p, 0.82) * (DUR - 0.14) + (Math.random() - 0.5) * 0.018;
-          ballClack(at, 1500 + Math.random() * 2300, 0.07 + p * 0.085 + Math.random() * 0.02);
-        }
-
-        // 3) 마지막 고조: 숨죽이는 상승 휘슬 + 영롱한 예고 핑
-        var wh = ctx.createOscillator(), whFlt = ctx.createBiquadFilter(), whG = ctx.createGain();
-        wh.type = 'triangle';
-        wh.frequency.setValueAtTime(260, t0 + DUR - 0.62);
-        wh.frequency.exponentialRampToValueAtTime(1180, t0 + DUR - 0.03);
-        whFlt.type = 'bandpass'; whFlt.frequency.value = 900; whFlt.Q.value = 1.8;
-        whG.gain.setValueAtTime(0.0001, t0 + DUR - 0.62);
-        whG.gain.exponentialRampToValueAtTime(0.045, t0 + DUR - 0.08);
-        whG.gain.exponentialRampToValueAtTime(0.0001, t0 + DUR + 0.02);
-        wh.connect(whFlt); whFlt.connect(whG); whG.connect(ctx.destination);
-        wh.start(t0 + DUR - 0.62); wh.stop(t0 + DUR + 0.05);
-
-        [[1318.5, 0.085], [1976, 0.055]].forEach(function(nf){
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          var tp = t0 + DUR - 0.1;
-          o.type = 'sine'; o.frequency.value = nf[0];
-          g.gain.setValueAtTime(0.0001, tp);
-          g.gain.exponentialRampToValueAtTime(nf[1], tp + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.0001, tp + 0.28);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(tp); o.stop(tp + 0.3);
+        // 16Hz 맥박 트레몰로 (+ 느린 4.2Hz·2.5Hz 일렁임)
+        var trem = ctx.createGain();
+        trem.gain.value = 1;
+        trem.connect(out);
+        [[16, 0.22], [4.2, 0.10], [2.5, 0.05]].forEach(function(m){
+          var lfo = ctx.createOscillator(), lg = ctx.createGain();
+          lfo.type = 'sine'; lfo.frequency.value = m[0];
+          lg.gain.value = m[1];
+          lfo.connect(lg); lg.connect(trem.gain);
+          lfo.start(t0); lfo.stop(t0 + DUR + 0.05);
         });
+
+        // 기본음 784Hz(G5) + 참고음의 배음 배치 (1x·4x·3x 순으로 강함)
+        var partials = [
+          [1, 0.107], [2, 0.0026], [3, 0.010], [4, 0.044],
+          [5, 0.0016], [7, 0.0004], [10, 0.0011]
+        ];
+        partials.forEach(function(p){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.value = 784 * p[0];
+          g.gain.value = p[1];
+          o.connect(g); g.connect(trem);
+          // 비브라토: 16Hz ±10센트 + 5.5Hz ±3센트
+          var v1 = ctx.createOscillator(), v1g = ctx.createGain();
+          v1.type = 'sine'; v1.frequency.value = 16; v1g.gain.value = 10;
+          v1.connect(v1g); v1g.connect(o.detune);
+          var v2 = ctx.createOscillator(), v2g = ctx.createGain();
+          v2.type = 'sine'; v2.frequency.value = 5.5; v2g.gain.value = 3;
+          v2.connect(v2g); v2g.connect(o.detune);
+          [o, v1, v2].forEach(function(n){ n.start(t0); n.stop(t0 + DUR + 0.05); });
+        });
+
+        // 아주 약한 공기/기계 숨소리 (참고음의 7~8kHz 텍스처)
+        var sr = ctx.sampleRate || 44100;
+        var nb = ctx.createBuffer(1, Math.floor(sr * DUR), sr);
+        var nd = nb.getChannelData(0);
+        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        var nsrc = ctx.createBufferSource(); nsrc.buffer = nb;
+        var nflt = ctx.createBiquadFilter(); nflt.type = 'bandpass'; nflt.frequency.value = 7600; nflt.Q.value = 2.2;
+        var ng = ctx.createGain(); ng.gain.value = 0.004;
+        nsrc.connect(nflt); nflt.connect(ng); ng.connect(trem);
+        nsrc.start(t0); nsrc.stop(t0 + DUR);
+
       } catch(e){}
     });
   }
