@@ -1,4 +1,4 @@
-const CACHE = 'bangul-decision-v6';
+const CACHE = 'bangul-decision-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,12 @@ const ASSETS = [
   './chilseong-bell.mp3',
   './tile-stack.png',
   './tile-broken.png',
+  './brick-whole.png',
+  './brick-broken.png',
+  './rock-whole.png',
+  './rock-broken.png',
+  './bell-whole.png',
+  './bell-ring.png',
   './bangul-icon.png',
   './lotto-data.js'
 ];

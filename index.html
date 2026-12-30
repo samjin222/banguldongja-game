@@ -744,8 +744,6 @@
   .tl-controls{display:flex;flex-direction:column;gap:8px}
   .tl-tap-btn{width:100%;min-height:84px;border-radius:18px;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe083,#e2b34f 55%,#c89632);color:#1a1305;font:inherit;font-size:21px;font-weight:900;letter-spacing:-.01em;box-shadow:0 10px 26px rgba(232,193,104,.32), inset 0 1px 0 rgba(255,255,255,.55);touch-action:manipulation;user-select:none;-webkit-user-select:none}
   .tl-tap-btn:active{transform:scale(.965);filter:brightness(1.08)}
-  .tl-smash{min-height:54px;font-weight:800;font-size:17px;border-color:rgba(255,138,107,.6);color:#ffd9cc;background:rgba(255,138,107,.14)}
-  .tl-smash:disabled{opacity:.4}
   .tl-sensor-note{margin:10px 0 0;font-size:12.5px;color:#9fb0d2;text-align:center;line-height:1.45}
   .tl-res{margin-top:12px;text-align:center}
   .tl-res-big{font-family:Hahmlet,serif;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px;background:linear-gradient(180deg,#fff3c9,#e8c168 60%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -754,6 +752,64 @@
   .tl-res .share-box{margin:0 0 10px}
   .tl-res-actions{display:flex;flex-direction:column;gap:8px}
   .tl-pop{animation:pop .24s ease-out}
+
+  /* ===== v2.7 신규: 방울 도장 격파 · 별승단 4단계 (tl-) ===== */
+  .tl-star{width:100%;height:100%;display:block;overflow:visible}
+  .pick-card .ico-star{display:flex;align-items:center;justify-content:center;width:40px;height:36px;margin:0 auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+
+  /* 승단 현황 배너 (게임 중 상단 + 결과 화면 공용) */
+  .tl-promo{position:relative;overflow:hidden;border:1.6px solid rgba(232,193,104,.78);border-radius:18px;padding:13px 14px 11px;margin:0 0 12px;background:linear-gradient(160deg,rgba(232,193,104,.20),rgba(17,26,48,.94) 56%,rgba(11,19,39,.96));box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 22px rgba(232,193,104,.14)}
+  .tl-promo.grad,.tl-res-promo.grad{border-color:#ffe9a8;background:linear-gradient(160deg,rgba(255,214,110,.34),rgba(24,34,62,.96) 62%,rgba(11,19,39,.97));box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 28px rgba(255,214,110,.32)}
+  .tl-promo-top{display:flex;align-items:center;gap:11px}
+  .tl-promo-star{flex:none;width:52px;height:52px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));animation:tlStarPulse 2.2s ease-in-out infinite}
+  @keyframes tlStarPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-2deg)}}
+  .tl-promo-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tl-promo-name{font-family:Hahmlet,serif;font-size:14px;color:var(--gold-l);letter-spacing:-.01em;line-height:1.25}
+  .tl-promo-cheer{font-size:16.5px;font-weight:800;color:#fff6d8;line-height:1.32;letter-spacing:-.02em;word-break:keep-all;text-shadow:0 1px 8px rgba(255,200,80,.28)}
+  .tl-promo-bar{position:relative;height:16px;border-radius:999px;margin-top:11px;background:rgba(255,255,255,.08);border:1px solid var(--line-soft);overflow:hidden}
+  .tl-promo-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c9962f,#ffd76a 55%,#fff3c4);box-shadow:0 0 14px rgba(255,214,110,.65);transition:width .45s cubic-bezier(.22,1.2,.36,1)}
+  .tl-promo-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;font-variant-numeric:tabular-nums;gap:8px}
+  .tl-promo-count{font-family:Hahmlet,serif;font-size:20px;font-weight:800;color:var(--gold-l);line-height:1.1}
+  .tl-promo-left{font-size:12.5px;font-weight:700;color:#c8d3ea;text-align:right}
+
+  /* 별승단 4단계 스트립 */
+  .tl-tierstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .tl-step{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;border-radius:12px;background:rgba(11,19,39,.85);border:1px solid var(--line-soft);opacity:.5}
+  .tl-step-star{display:block;width:27px;height:27px;filter:grayscale(.75)}
+  .tl-step-name{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+  .tl-step-tag{font-size:10px;color:#6f7ea0;white-space:nowrap}
+  .tl-step.done{opacity:.92;border-color:rgba(232,193,104,.45)}
+  .tl-step.done .tl-step-star{filter:none}
+  .tl-step.done .tl-step-tag{color:var(--gold-l)}
+  .tl-step.on{opacity:1;border-color:var(--gold);background:linear-gradient(160deg,rgba(232,193,104,.22),rgba(17,26,48,.9));box-shadow:0 0 14px rgba(232,193,104,.3)}
+  .tl-step.on .tl-step-star{filter:none}
+  .tl-step.on .tl-step-name{color:var(--gold-l)}
+  .tl-step.on .tl-step-tag{color:#ffe9a8}
+  .tl-goal{margin:0 0 8px;text-align:center;font-size:12.5px;font-weight:700;color:#c8d3ea;letter-spacing:-.01em;line-height:1.4}
+  .tl-reward-line{margin:0 0 11px;text-align:center;font-size:11.5px;color:#9fb0d2;line-height:1.4;letter-spacing:-.01em}
+
+  /* 단계별 파편 색 (STAR_TIERS 순서: 0 기왓장 · 1 벽돌 · 2 바위 · 3 범종) */
+  .tl-stage[data-tier="1"] .tl-shard{background:linear-gradient(155deg,#d98a6a,#8a3a22 70%);border-top-color:#f0c0a8}
+  .tl-stage[data-tier="2"] .tl-shard{background:linear-gradient(155deg,#d5d9de,#6d727c 70%);border-top-color:#f0f2f5}
+  .tl-stage[data-tier="3"] .tl-shard{background:linear-gradient(155deg,#ffe19a,#8a5a1a 70%);border-top-color:#fff0b8}
+
+  /* 결과 화면 */
+  .tl-res-promo{border:1.6px solid rgba(232,193,104,.72);border-radius:16px;padding:12px 12px 10px;margin:0 0 12px;background:linear-gradient(160deg,rgba(232,193,104,.18),rgba(11,19,39,.92) 62%);text-align:left}
+  .tl-res-celebrate{display:none;margin:0 0 11px;padding:11px 12px;border-radius:14px;font-size:14.5px;font-weight:900;line-height:1.4;color:#1a1305;background:linear-gradient(180deg,#ffe89a,#e8b84c);box-shadow:0 8px 20px rgba(232,193,104,.35);letter-spacing:-.02em;word-break:keep-all}
+  .tl-res-celebrate.show{display:block;animation:pop .3s ease-out}
+  .tl-res-tier{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+  .tl-res-tierstar{width:20px;height:20px;flex:none;display:inline-block}
+  .tl-res-score{font-family:Hahmlet,serif;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:4px 0 9px;color:var(--gold-l);text-shadow:0 2px 12px rgba(232,193,104,.25);font-variant-numeric:tabular-nums}
+  .tl-res-score b{font-size:38px;font-weight:800;color:#fff3c9;line-height:1}
+  .tl-res-score small{font-family:inherit;font-size:14px;color:var(--muted)}
+  .tl-res-break{display:flex;flex-direction:column;gap:6px;margin:0 0 11px;text-align:left}
+  .tl-brk{display:flex;align-items:center;gap:8px;font-size:12px;color:#c8d3ea}
+  .tl-brk-l{flex:none;width:64px;font-weight:700;letter-spacing:-.02em}
+  .tl-brk-bar{flex:1;height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line-soft)}
+  .tl-brk-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b07f2a,#e8c168)}
+  .tl-brk.t-time .tl-brk-bar i{background:linear-gradient(90deg,#2f8fb8,#6fd0f0)}
+  .tl-brk.t-tap .tl-brk-bar i{background:linear-gradient(90deg,#7a5bc9,#b79cff)}
+  .tl-brk-v{flex:none;width:72px;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold-l);font-weight:800}
 </style>
   <meta name="color-scheme" content="only dark">
   <meta name="theme-color" content="#0b1327">
@@ -801,8 +857,8 @@
     </button>
 
     <button class="pick-card" data-go="tile">
-      <span class="ico"><img class="ico-img" src="tile-stack.png" alt=""></span>
-      <span><b>기왓장 깨기</b><small>10초 안에 폰 흔들어 100장 도전!</small></span>
+      <span class="ico"><span class="ico-star" id="tl-home-star" aria-hidden="true"></span></span>
+      <span><b>방울 도장 격파 · 별승단 4단계</b><small>흰별→파란별→빨간별→검은별 승단 도전!</small></span>
       <span class="arrow">›</span>
     </button>
 
@@ -1348,22 +1404,43 @@
       </div>
       <div class="rk-tabs">
         <button type="button" class="rk-tab on" data-rk="points" id="rk-tab-pts">방울 포인트 TOP 10</button>
-        <button type="button" class="rk-tab" data-rk="tile" id="rk-tab-tile">기왓장 100장 TOP 10</button>
+        <button type="button" class="rk-tab" data-rk="tile" id="rk-tab-tile">격파 점수 TOP 10</button>
       </div>
       <div class="rk-list" id="rk-list"></div>
       <div class="rk-msg hide" id="rk-msg"></div>
     </div>
   </section>
 
-  <!-- 기왓장 깨기 -->
+  <!-- 방울 도장 격파 · 별승단 4단계 -->
   <section id="scr-tile" class="screen hide">
     <div class="head-row">
       <button class="back" data-go="home" aria-label="뒤로">←</button>
-      <h2>기왓장 깨기 · 100장 도전</h2>
+      <h2>방울 도장 격파 · 별승단</h2>
+    </div>
+
+    <!-- 승단 현황 배너 (게임 중 상단) -->
+    <div class="tl-promo" id="tl-promo" aria-live="polite">
+      <div class="tl-promo-top">
+        <span class="tl-promo-star" id="tl-promo-star" aria-hidden="true"></span>
+        <div class="tl-promo-txt">
+          <b class="tl-promo-name" id="tl-promo-name"></b>
+          <span class="tl-promo-cheer" id="tl-promo-cheer"></span>
+        </div>
+      </div>
+      <div class="tl-promo-bar" id="tl-promo-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+        <div class="tl-promo-fill" id="tl-promo-fill"></div>
+      </div>
+      <div class="tl-promo-meta">
+        <span class="tl-promo-count" id="tl-promo-count"></span>
+        <span class="tl-promo-left" id="tl-promo-left"></span>
+      </div>
     </div>
 
     <div class="panel">
-      <div class="tl-stage" id="tl-stage">
+      <div class="tl-tierstrip" id="tl-tierstrip" aria-label="별승단 4단계"></div>
+      <div class="tl-goal" id="tl-goal"></div>
+      <div class="tl-reward-line" id="tl-reward-line"></div>
+      <div class="tl-stage" id="tl-stage" data-tier="0">
         <div class="tl-glow" id="tl-glow" aria-hidden="true"></div>
         <div class="tl-stack" id="tl-stack" aria-hidden="true"></div>
         <div class="tl-flash" id="tl-flash" aria-hidden="true"></div>
@@ -1372,24 +1449,40 @@
         <div class="tl-gbar"><div class="tl-gfill" id="tl-gfill"></div></div>
         <div class="tl-gmeta"><span id="tl-pct">0%</span><span id="tl-timer">10.0초</span></div>
       </div>
-      <div class="tl-status" id="tl-status">버튼을 누르고 10초 안에 폰을 흔들어 기를 모아 보세요!</div>
+      <div class="tl-status" id="tl-status">도전할 별을 확인하고 시작해 보세요!</div>
       <div class="tl-count" id="tl-count">흔들기 0회 · 연타 0회</div>
     </div>
 
     <div class="tl-controls">
-      <button class="btn-gold" id="tl-start" type="button">기 모으기 시작! (10초)</button>
+      <button class="btn-gold" id="tl-start" type="button">도전 시작! (10초)</button>
       <button class="tl-tap-btn hide" id="tl-tap" type="button">손으로 연타! (기 모으기)</button>
-      <button class="btn-ghost tl-smash hide" id="tl-smash" type="button" disabled>지금 격파!</button>
     </div>
     <p class="tl-sensor-note hide" id="tl-sensor-note">흔들기 센서를 못 쓰는 기기예요. 아래 버튼 연타로 기를 모아 보세요!</p>
 
     <div class="panel tl-res hide" id="tl-res">
-      <div class="tl-res-big" id="tl-res-tiles">0장 격파!</div>
+      <div class="tl-res-promo" id="tl-res-promo">
+        <div class="tl-promo-top">
+          <span class="tl-promo-star" id="tl-res-star" aria-hidden="true"></span>
+          <div class="tl-promo-txt">
+            <b class="tl-promo-name" id="tl-res-name"></b>
+            <span class="tl-promo-cheer" id="tl-res-cheer"></span>
+          </div>
+        </div>
+        <div class="tl-promo-bar"><div class="tl-promo-fill" id="tl-res-fill"></div></div>
+        <div class="tl-promo-meta">
+          <span class="tl-promo-count" id="tl-res-count"></span>
+          <span class="tl-promo-left" id="tl-res-left"></span>
+        </div>
+      </div>
+      <div class="tl-res-celebrate" id="tl-res-celebrate"></div>
+      <div class="tl-res-big" id="tl-res-tiles"></div>
       <div class="tl-res-tier" id="tl-res-tier"></div>
+      <div class="tl-res-score" id="tl-res-score"></div>
+      <div class="tl-res-break" id="tl-res-break"></div>
       <div class="tl-res-rec" id="tl-res-run" style="color:#ffe9a8;font-weight:700;margin-top:4px"></div>
       <div class="tl-res-rec" id="tl-res-rec"></div>
       <div class="tl-res-actions">
-        <button class="btn-gold small" id="tl-again" type="button">다시 깨기!</button>
+        <button class="btn-gold small" id="tl-again" type="button">다시 도전!</button>
         <button class="btn-small" id="tl-share-btn" type="button" style="width:100%">공유 문구 보기</button>
         <button class="btn-small" id="tl-go-rk" type="button" style="width:100%">🏆 내 기록 랭킹에 올리기</button>
       </div>
@@ -5058,103 +5151,183 @@
     });
   }
 
-  // ================= v2.6 신규: 기왓장 깨기 (tl-) =================
+  // ================= v2.7 신규: 방울 도장 격파 · 별승단 4단계 (tl-) =================
+  // ★ 모든 난이도·승단·보상·문구·별 아이콘은 아래 STAR_TIERS 설정 하나에서만 나옵니다.
 
-  var TL_DUR = 10000;
-  var TL_TILES = 12;
-  var tileState = { inited:false, phase:'idle', power:0, shakes:0, taps:0, endAt:0, raf:0, noteTimer:0, resTimer:0, prev:null, lastShakeAt:0, lastTapAt:0, motionBound:false, motionSeen:false };
+  /* ─── 🎛️ 방울 도장 난이도·승단·보상 설정 (여기 숫자만 고치면 바로 적용!) ───
+     · shakeGoal    : 10초 안에 완파하려면 필요한 '흔들기' 횟수
+     · tapGoal      : 10초 안에 완파하려면 필요한 '연타(버튼 누르기)' 횟수
+     · promoteWins  : 이 별에서 몇 번 완파해야 다음 별로 승단하는지
+     · promoteBonus : 승단(마지막 별은 졸업)할 때 지급되는 방울(포인트) 개수
+     · label        : 별 이름 (순서대로 1 → 2 → 3 → 4단계)
+     · targetName   : 격파 대상 이름
+     · wholeImg / brokenImg : 온전한 모습 / 격파된 모습 이미지 파일명
+     · starFill / starStroke: 별 아이콘 안쪽/테두리 색 (색 1개 또는 [위,중간,아래] 그라데이션)
+     · starSpark    : true면 별 가운데에 반짝임 (검은별 금테 장식)
+     ※ 마지막 별을 promoteWins번 완파하면 '졸업'이고, 그때 promoteBonus 방울이 지급됩니다. */
+  var STAR_TIERS = [
+    /* 1단계 */ { id:'white', label:'흰별',   targetName:'기왓장',      shakeGoal:50, tapGoal:40, promoteWins:5,  promoteBonus:2,  wholeImg:'tile-stack.png',  brokenImg:'tile-broken.png', starFill:['#ffffff','#e9eefb','#a7b6d6'], starStroke:'#ffffff' },
+    /* 2단계 */ { id:'blue',  label:'파란별', targetName:'붉은 벽돌',   shakeGoal:60, tapGoal:50, promoteWins:10, promoteBonus:3,  wholeImg:'brick-whole.png', brokenImg:'brick-broken.png', starFill:['#a8e0ff','#3d8cff','#1537a6'], starStroke:'#cfe8ff' },
+    /* 3단계 */ { id:'red',   label:'빨간별', targetName:'화강암 바위', shakeGoal:70, tapGoal:60, promoteWins:15, promoteBonus:5,  wholeImg:'rock-whole.png',  brokenImg:'rock-broken.png',  starFill:['#ffb3a0','#ff4136','#9c0f16'], starStroke:'#ffd9cf' },
+    /* 4단계 */ { id:'black', label:'검은별', targetName:'한국 범종',   shakeGoal:80, tapGoal:70, promoteWins:3,  promoteBonus:10, wholeImg:'bell-whole.png',  brokenImg:'bell-ring.png',   starFill:['#4d566c','#181c28','#04060b'], starStroke:['#fff7cc','#e8c168','#a06f1f'], starSpark:true }
+  ];
+
+  var TL_DUR = 10000;                    // 한 판 제한 시간(ms) = 10초
+  var TL_LAST = STAR_TIERS.length - 1;   // 마지막 단계(졸업 도장) 인덱스
+  var TL_W = { time:50, shake:30, tap:20 };  // 복합 점수 비중(시간 50% · 흔들기 30% · 연타 20%)
+  var TL_MAX_SCORE = TL_W.time + TL_W.shake + TL_W.tap;  // 종합 점수 만점 (100)
+  var TL_FAIL_CAP = 49;                  // 완파 실패(시간 초과) 시 종합 점수 상한 — 흔들기만으로 1위 방지
+  var TL_TOTAL_BONUS = 0;                // 승단·졸업 보너스 합계 (STAR_TIERS에서 자동 계산)
+  (function(){ for (var i = 0; i < STAR_TIERS.length; i++) TL_TOTAL_BONUS += (parseInt(STAR_TIERS[i].promoteBonus, 10) || 0); })();
+
+  var tileState = { inited:false, phase:'idle', power:0, shakes:0, taps:0, endAt:0, raf:0, noteTimer:0, resTimer:0, prev:null, lastShakeAt:0, lastTapAt:0, motionBound:false, motionSeen:false, tierIdx:0, stackTier:'', lastResult:null };
 
   function tlNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
-  function tileTier(tiles){
-    if (tiles <= 15) return '입문자 · 손풀기 완료!';
-    if (tiles <= 34) return '동네 주먹 · 오, 기세 좋은데요?';
-    if (tiles <= 54) return '유단자 · 제법 매운 손맛!';
-    if (tiles <= 74) return '청기와 격파왕 · 벽 조심하세요!';
-    if (tiles <= 99) return '철권 고수 · 기왓장 공장 비상!';
-    return '전설의 신권 · 100장 올킬!!';
+  // ---------- 별 아이콘 (STAR_TIERS의 starFill·starStroke로 인라인 SVG 생성) ----------
+  var TL_STAR_PATH = 'M 24.0 3.5 L 29.2 17.9 L 44.4 18.4 L 32.4 27.7 L 36.6 42.4 L 24.0 33.8 L 11.4 42.4 L 15.6 27.7 L 3.6 18.4 L 18.8 17.9 L 24.0 3.5 Z';
+  var TL_STAR_HALF = 'M 24.0 25.0 L 24.0 3.5 L 29.2 17.9 L 44.4 18.4 L 32.4 27.7 L 36.6 42.4 Z';
+  var TL_STAR_SPARK = 'M 24 18.6 L 25.7 23.3 L 30.4 25 L 25.7 26.7 L 24 31.4 L 22.3 26.7 L 17.6 25 L 22.3 23.3 Z';
+  var tlStarUid = 0;
+  function tlStarStops(c){
+    var arr = (c && typeof c !== 'string') ? c : [c];
+    var out = '';
+    for (var i = 0; i < arr.length; i++) {
+      var off = arr.length === 1 ? '0' : (i / (arr.length - 1)).toFixed(2);
+      out += '<stop offset="' + off + '" stop-color="' + arr[i] + '"/>';
+    }
+    return out;
+  }
+  function tlStarSvg(idx, extraCls){
+    var t = STAR_TIERS[idx]; if (!t) return '';
+    var uid = 'tlg' + (tlStarUid++);
+    return '<svg class="tl-star' + (extraCls ? ' ' + extraCls : '') + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
+      + '<defs>'
+      + '<linearGradient id="' + uid + 'f" x1="0" y1="0" x2=".25" y2="1">' + tlStarStops(t.starFill) + '</linearGradient>'
+      + '<linearGradient id="' + uid + 's" x1="0" y1="0" x2=".25" y2="1">' + tlStarStops(t.starStroke) + '</linearGradient>'
+      + '</defs>'
+      + '<path d="' + TL_STAR_PATH + '" fill="url(#' + uid + 'f)" stroke="url(#' + uid + 's)" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<path d="' + TL_STAR_HALF + '" fill="rgba(0,0,0,.20)"/>'
+      + '<path d="' + TL_STAR_PATH + '" fill="none" stroke="url(#' + uid + 's)" stroke-width="1.05" stroke-linejoin="round" opacity=".62" transform="translate(24 25) scale(.62) translate(-24 -25)"/>'
+      + (t.starSpark ? '<path d="' + TL_STAR_SPARK + '" fill="url(#' + uid + 's)"/>' : '')
+      + '</svg>';
   }
 
-  function tileShareText(tiles, tier, sec, shakes, taps, best, bestShakes, bestTaps, total){
-    return [
-      '기왓장 깨기(100장 도전) — 방울 결정소',
-      '콰광! 기왓장 ' + tiles + '장 격파! (' + sec + '초)',
-      '흔들기 ' + shakes + '회 · 연타 ' + taps + '회',
-      tier,
-      '최고: ' + best + '장 · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장',
-      '— 방울 결정소'
-    ].join('\n');
+  // ---------- 별승단 진행 상태 (localStorage · 기존 열쇠는 건드리지 않고 새 열쇠만 사용) ----------
+  function tlCurIdx(){
+    var i = rewNum('bd_tl_tier');
+    return (i >= 0 && i <= TL_LAST) ? i : 0;
+  }
+  function tlGraduated(){ return load('bd_tl_grad', '') === '1'; }
+  function tlWinsMap(){ return rewObj('bd_tl_wins'); }
+  function tlWinsOf(idx){
+    var w = tlWinsMap(); var n = parseInt(w[STAR_TIERS[idx].id] || 0, 10);
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function tlBonusMap(){ return rewObj('bd_tl_bonus'); }
+  function tlGrantBonus(key, amount){
+    // 첫 승단/졸업 때 딱 한 번만 지급 (bd_tl_bonus 플래그로 중복 지급 방지)
+    var b = tlBonusMap();
+    if (b[key]) return 0;
+    b[key] = 1;
+    save('bd_tl_bonus', JSON.stringify(b));
+    rewAddPts(amount);
+    return amount;
+  }
+  function tlScoreBest(){ return rewNum('bd_tl_score_best'); }
+
+  // ---------- 승단 카운터 · 응원 문구 (모두 STAR_TIERS에서 자동 생성) ----------
+  function tlPromoInfo(){
+    var idx = tlCurIdx(), t = STAR_TIERS[idx];
+    var wins = tlWinsOf(idx);
+    var grad = (idx === TL_LAST) && tlGraduated();
+    var have = Math.min(wins, t.promoteWins);
+    var left = Math.max(0, t.promoteWins - wins);
+    var isLast = (idx === TL_LAST);
+    var inf = {
+      idx: idx, tier: t, wins: wins, have: have, need: t.promoteWins, left: left, grad: grad,
+      name: '🎯 ' + t.label + ' · ' + t.targetName + (grad ? ' · 졸업!' : ' 도전'),
+      count: (grad ? t.promoteWins : wins) + ' / ' + t.promoteWins + '회 완파'
+    };
+    if (grad) {
+      inf.cheer = '🏆 ' + t.label + ' 졸업! 방울 +' + t.promoteBonus + '개 획득!';
+      inf.leftText = '졸업 완료 · 더 높은 점수에 도전!';
+      inf.fillPct = 100;
+    } else if (isLast) {
+      inf.cheer = '졸업까지 ' + left + '회 남았어요! 힘내세요!';
+      inf.leftText = left + '회 남음';
+      inf.fillPct = have / t.promoteWins * 100;
+    } else {
+      inf.cheer = STAR_TIERS[idx + 1].label + ' 승단까지 ' + left + '회 남았어요! 화이팅!';
+      inf.leftText = left + '회 남음';
+      inf.fillPct = have / t.promoteWins * 100;
+    }
+    return inf;
   }
 
-  // 기 모으는 중 은은하게 올라가는 틱/휘슬
-  function tileChargeTick(power){
-    withAudio(function(ctx){
-      try {
-        var t = ctx.currentTime;
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'triangle';
-        var f = 240 + power * 5.2;
-        o.frequency.setValueAtTime(f, t);
-        o.frequency.exponentialRampToValueAtTime(f * 1.25, t + 0.06);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.045 + power * 0.0004, t + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.09);
-      } catch(e){}
-    });
+  function tlRewardText(){
+    var parts = [];
+    for (var i = 0; i < STAR_TIERS.length; i++) {
+      var to = (i < TL_LAST) ? (STAR_TIERS[i + 1].label + ' 승단') : '졸업';
+      parts.push(STAR_TIERS[i].label + '→' + to + ' +' + STAR_TIERS[i].promoteBonus);
+    }
+    return '🎁 승단 보상: ' + parts.join(' · ') + ' (총 ' + TL_TOTAL_BONUS + '방울)';
   }
 
-  // 콰광! 기왓장 격파음 — 노이즈 파열 + 낮은 묵직한 펀치 + (많이 깰수록) 상승 차임
-  function tileSmashSound(tiles){
-    withAudio(function(ctx){
-      var strength = Math.max(0, Math.min(1, tiles / 20));
-      var n = 3 + Math.round(strength * 5);
-      for (var i = 0; i < n; i++) {
-        noiseBurst(ctx, {
-          dur: 0.10 + Math.random() * 0.12,
-          vol: 0.13 + 0.15 * strength,
-          freq: 1200 + Math.random() * 3000,
-          q: 0.75,
-          decay: 1.5,
-          delay: i * 0.06 + Math.random() * 0.025
-        });
-      }
-      try {
-        var t = ctx.currentTime;
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine';
-        o.frequency.setValueAtTime(165 - 35 * strength, t);
-        o.frequency.exponentialRampToValueAtTime(40, t + 0.24);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.26 + 0.2 * strength, t + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.34);
-      } catch(e){}
-      if (tiles >= 10) {
-        var notes = tiles >= 20 ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach(function(f, idx){
-          try {
-            var o2 = ctx.createOscillator(), g2 = ctx.createGain();
-            o2.type = 'triangle';
-            o2.frequency.value = f;
-            var t0 = ctx.currentTime + 0.18 + idx * 0.085;
-            g2.gain.setValueAtTime(0.0001, t0);
-            g2.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02);
-            g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
-            o2.connect(g2); g2.connect(ctx.destination);
-            o2.start(t0); o2.stop(t0 + 0.56);
-          } catch(e){}
-        });
-      }
-    });
+  function tlRenderPromo(){
+    var inf = tlPromoInfo();
+    var fill = Math.max(0, Math.min(100, inf.fillPct)).toFixed(1) + '%';
+    // 게임 중 상단 배너
+    $('tl-promo-star').innerHTML = tlStarSvg(inf.idx);
+    $('tl-promo-name').textContent = inf.name;
+    $('tl-promo-cheer').textContent = inf.cheer;
+    $('tl-promo-fill').style.width = fill;
+    $('tl-promo-count').textContent = inf.count;
+    $('tl-promo-left').textContent = inf.leftText;
+    $('tl-promo').classList.toggle('grad', inf.grad);
+    $('tl-promo-bar').setAttribute('aria-valuemax', String(inf.need));
+    $('tl-promo-bar').setAttribute('aria-valuenow', String(inf.have));
+    // 결과 화면 배너
+    $('tl-res-star').innerHTML = tlStarSvg(inf.idx);
+    $('tl-res-name').textContent = inf.name;
+    $('tl-res-cheer').textContent = inf.cheer;
+    $('tl-res-fill').style.width = fill;
+    $('tl-res-count').textContent = inf.count;
+    $('tl-res-left').textContent = inf.leftText;
+    $('tl-res-promo').classList.toggle('grad', inf.grad);
+    // 홈 카드 별 아이콘 + 보상 안내
+    var hs = $('tl-home-star'); if (hs) hs.innerHTML = tlStarSvg(inf.idx);
+    var rl = $('tl-reward-line'); if (rl) rl.textContent = tlRewardText();
   }
 
-  function tileBuildStack(){
+  function tlRenderStrip(){
+    var box = $('tl-tierstrip'); if (!box) return;
+    var cur = tlCurIdx(), grad = tlGraduated();
+    var html = '';
+    for (var i = 0; i < STAR_TIERS.length; i++) {
+      var t = STAR_TIERS[i];
+      var done = i < cur || (i === cur && grad);
+      var on = i === cur && !grad;
+      html += '<div class="tl-step' + (on ? ' on' : '') + (done ? ' done' : '') + '">'
+        + '<span class="tl-step-star">' + tlStarSvg(i) + '</span>'
+        + '<span class="tl-step-name">' + t.label + '</span>'
+        + '<span class="tl-step-tag">' + (done ? '✓ 완료' : (on ? '도전 중' : '🔒')) + '</span>'
+        + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function tlGoalText(t){
+    return '⏱ ' + (TL_DUR / 1000) + '초 완파 목표 · 흔들기 ' + t.shakeGoal + '회 / 누르기 ' + t.tapGoal + '회';
+  }
+
+  // ---------- 무대(이미지) ----------
+  function tileBuildStack(tier, idx){
     var stack = $('tl-stack');
-    stack.innerHTML = '<img class="tl-img tl-img-ok" id="tl-img-ok" src="tile-stack.png" alt="기왓장">'
-      + '<img class="tl-img tl-img-brk hide-img" id="tl-img-brk" src="tile-broken.png" alt="격파된 기왓장">';
+    stack.innerHTML = '<img class="tl-img tl-img-ok" id="tl-img-ok" src="' + tier.wholeImg + '" alt="' + tier.targetName + '">'
+      + '<img class="tl-img tl-img-brk hide-img" id="tl-img-brk" src="' + tier.brokenImg + '" alt="격파된 ' + tier.targetName + '">';
+    var st = $('tl-stage'); if (st) st.setAttribute('data-tier', String(idx));
+    tileState.stackTier = tier.id;
   }
 
   function tileResetStage(){
@@ -5179,8 +5352,6 @@
     $('tl-stack').style.filter = p > 0
       ? 'drop-shadow(0 0 ' + (1.5 + 13 * g).toFixed(1) + 'px rgba(255,214,110,' + (0.12 + 0.68 * g).toFixed(2) + '))'
       : '';
-    var sb = $('tl-smash');
-    if (sb) sb.disabled = !(p > 0);
   }
 
   function stopTileCharging(){
@@ -5199,7 +5370,6 @@
     tileState.phase = 'idle';
     tileState.power = 0; tileState.shakes = 0; tileState.taps = 0;
     $('tl-tap').classList.add('hide');
-    $('tl-smash').classList.add('hide');
     $('tl-start').classList.remove('hide');
     $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
     $('tl-status').textContent = msg;
@@ -5216,6 +5386,10 @@
 
   function tileBegin(sensorOk){
     if (tileState.resTimer) { clearTimeout(tileState.resTimer); tileState.resTimer = 0; }
+    var idx = tlCurIdx(), tier = STAR_TIERS[idx];
+    tileState.tierIdx = idx;
+    if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
+    $('tl-goal').textContent = tlGoalText(tier);
     tileResetStage();
     tileState.phase = 'charging';
     tileState.power = 0; tileState.shakes = 0; tileState.taps = 0;
@@ -5228,10 +5402,10 @@
     }
     $('tl-sensor-note').classList.toggle('hide', !!sensorOk);
     $('tl-res').classList.add('hide');
+    $('tl-res-celebrate').classList.remove('show');
     $('tl-start').classList.add('hide');
     $('tl-tap').classList.remove('hide');
-    $('tl-smash').classList.remove('hide');
-    $('tl-status').textContent = '기 모으는 중… 흔들어라!';
+    $('tl-status').textContent = tier.label + ' ' + tier.targetName + ' 기 모으는 중… 흔들어라!';
     $('tl-stage').classList.add('charging');
     $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
     updateTileUI();
@@ -5268,7 +5442,7 @@
       if (tileState.power <= 0) {
         tileIdle('시간이 다 됐어요! 기가 하나도 안 모였어요. 다시 시작해 보세요.');
       } else {
-        tileFinish();
+        tileFinish(false);
       }
       return;
     }
@@ -5278,17 +5452,23 @@
 
   function tileAddPower(add, isShake){
     if (tileState.phase !== 'charging') return;
-    tileState.power = Math.min(100, tileState.power + add);
     if (isShake) tileState.shakes++; else tileState.taps++;
+    tileState.power = Math.min(100, tileState.power + add);
     tileChargeTick(tileState.power);
     updateTileUI();
     var stack = $('tl-stack');
     stack.classList.remove('jit');
     void stack.offsetWidth;
     stack.classList.add('jit');
-    if (tileState.power >= 100) {
-      $('tl-status').textContent = '기 100% MAX! 이제 지금 격파!!';
-    } else if (tileState.power >= 60) {
+    if (tileState.power >= 99.999) {
+      // 100% 도달 = 자동 완파!
+      tileState.power = 100;
+      updateTileUI();
+      $('tl-status').textContent = '기 100% MAX! 완파!!';
+      tileFinish(true);
+      return;
+    }
+    if (tileState.power >= 60) {
       $('tl-status').textContent = '기가 확확 차오른다! 한 번 더!!';
     } else if (tileState.power >= 25) {
       $('tl-status').textContent = '기 모으는 중… 흔들어라!';
@@ -5310,12 +5490,12 @@
     if (!prev) return;
     var dx = x - prev.x, dy = y - prev.y, dz = z - prev.z;
     var mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    if (mag < 4) return;
+    if (mag < 3.4) return;
     var now = tlNow();
-    if (now - tileState.lastShakeAt < 110) return;
+    if (now - tileState.lastShakeAt < 80) return;
     tileState.lastShakeAt = now;
-    var add = Math.min(4.2, 0.9 + (mag - 4) * 0.28);
-    tileAddPower(add, true);
+    var tier = STAR_TIERS[tileState.tierIdx] || STAR_TIERS[0];
+    tileAddPower(100 / tier.shakeGoal, true);   // shakeGoal 회면 100% 완파
   }
 
   function tileTap(){
@@ -5323,10 +5503,100 @@
     var now = tlNow();
     if (now - tileState.lastTapAt < 45) return;
     tileState.lastTapAt = now;
-    tileAddPower(2.0, false);
+    var tier = STAR_TIERS[tileState.tierIdx] || STAR_TIERS[0];
+    tileAddPower(100 / tier.tapGoal, false);    // tapGoal 회면 100% 완파
   }
 
-  function tileSmashVisual(tiles){
+  // 기 모으는 중 은은하게 올라가는 틱/휘슬
+  function tileChargeTick(power){
+    withAudio(function(ctx){
+      try {
+        var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        var f = 240 + power * 5.2;
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.exponentialRampToValueAtTime(f * 1.25, t + 0.06);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.045 + power * 0.0004, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.09);
+      } catch(e){}
+    });
+  }
+
+  // 쾅! 격파음 — 노이즈 파열 + 낮은 묵직한 펀치 + (완파) 상승 차임
+  function tileSmashSound(tier, cleared, pct){
+    var tierIdx = 0;
+    for (var k = 0; k < STAR_TIERS.length; k++) if (STAR_TIERS[k] === tier) tierIdx = k;
+    withAudio(function(ctx){
+      var strength = cleared ? 1 : Math.max(0.25, pct / 100);
+      var n = 3 + Math.round(strength * 5);
+      for (var i = 0; i < n; i++) {
+        noiseBurst(ctx, {
+          dur: 0.10 + Math.random() * 0.12,
+          vol: 0.13 + 0.15 * strength,
+          freq: 1200 + Math.random() * 3000,
+          q: 0.75,
+          decay: 1.5,
+          delay: i * 0.06 + Math.random() * 0.025
+        });
+      }
+      try {
+        var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        var lowF = Math.max(70, 165 - 35 * strength - tierIdx * 12);
+        o.frequency.setValueAtTime(lowF, t);
+        o.frequency.exponentialRampToValueAtTime(40, t + 0.24);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.26 + 0.2 * strength, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.34);
+      } catch(e){}
+      if (cleared) {
+        var notes = tierIdx >= 2 ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function(f, idx){
+          try {
+            var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+            o2.type = 'triangle';
+            o2.frequency.value = f;
+            var t0 = ctx.currentTime + 0.18 + idx * 0.085;
+            g2.gain.setValueAtTime(0.0001, t0);
+            g2.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02);
+            g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
+            o2.connect(g2); g2.connect(ctx.destination);
+            o2.start(t0); o2.stop(t0 + 0.56);
+          } catch(e){}
+        });
+      }
+    });
+  }
+
+  // 범종(마지막 별) 완파 전용: 깊고 긴 한국 범종 울림
+  function tileBellSound(){
+    withAudio(function(ctx){
+      try {
+        var t = ctx.currentTime;
+        var parts = [[98, .34, 2.8], [196, .20, 2.0], [261.6, .12, 1.6], [329.6, .09, 1.2], [415.3, .06, .95], [587.3, .05, .75], [784, .035, .55]];
+        parts.forEach(function(p, i){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = i === 0 ? 'sine' : 'triangle';
+          o.frequency.setValueAtTime(p[0], t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(p[1], t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + p[2] + 0.05);
+        });
+        noiseBurst(ctx, { dur: 0.18, vol: 0.25, freq: 900, q: 0.6, decay: 2.2 });
+      } catch(e){}
+    });
+  }
+
+  function tileSmashVisual(pct, cleared){
     var stage = $('tl-stage');
     var stack = $('tl-stack');
     stage.classList.remove('smash'); void stage.offsetWidth; stage.classList.add('smash');
@@ -5334,8 +5604,10 @@
     flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
     setTimeout(function(){ stage.classList.remove('smash'); }, 480);
     var ok = $('tl-img-ok'), br = $('tl-img-brk');
-    if (ok) ok.classList.add('hide-img');
-    if (br) { br.classList.remove('hide-img'); void br.offsetWidth; br.classList.add('pop'); }
+    if (cleared) {
+      if (ok) ok.classList.add('hide-img');
+      if (br) { br.classList.remove('hide-img'); void br.offsetWidth; br.classList.add('pop'); }
+    }
     var sr = stage.getBoundingClientRect();
     function spawnShard(cx, cy, scale){
       var sh = document.createElement('span');
@@ -5355,90 +5627,225 @@
       setTimeout(function(){ if (sh.parentNode) sh.parentNode.removeChild(sh); }, 1250);
     }
     var er = stack.getBoundingClientRect();
-    var count = Math.min(34, 8 + Math.round(tiles / 4));
+    var count = Math.min(34, 6 + Math.round(pct / 4));
     for (var e = 0; e < count; e++) {
       var ex = er.left - sr.left + er.width * (0.30 + Math.random() * 0.40);
       var ey = er.top - sr.top + er.height * (0.22 + Math.random() * 0.45);
-      spawnShard(ex, ey, 0.9 + Math.min(0.6, tiles / 120));
+      spawnShard(ex, ey, 0.9 + Math.min(0.6, pct / 120));
     }
   }
 
-  function tileFinish(){
+  // ---------- 한 판 종료 (cleared=true: 100% 완파 / false: 10초 시간 초과) ----------
+  function tileFinish(cleared){
     if (tileState.phase !== 'charging') return;
     tileState.phase = 'smash';
     stopTileCharging();
-    var remainMs = Math.max(0, tileState.endAt - tlNow());
-    var elapsedSec = Math.max(0.1, Math.min(TL_DUR / 1000, (TL_DUR - remainMs) / 1000));
+    var idx = tileState.tierIdx;
+    var tier = STAR_TIERS[idx];
+    var now = tlNow();
+    var remainMs = cleared ? Math.max(0, tileState.endAt - now) : 0;
+    var elapsedSec = cleared ? Math.max(0.1, Math.min(TL_DUR / 1000, (TL_DUR - remainMs) / 1000)) : TL_DUR / 1000;
     var secStr = elapsedSec.toFixed(1);
     var shakes = tileState.shakes || 0;
     var taps = tileState.taps || 0;
     var power = Math.max(0, Math.min(100, tileState.power));
-    var tiles = Math.max(1, Math.min(100, Math.round(power)));
-    var prevBest = rewNum('bd_tile_best');
+    var pct = cleared ? 100 : Math.max(0, Math.min(99, Math.round(power)));
+
+    // ── 복합 점수: 시간 50% + 흔들기 30% + 연타 20% (각 항목은 목표치에서 상한!) ──
+    var timePts = cleared ? TL_W.time * Math.max(0, Math.min(1, remainMs / TL_DUR)) : 0;
+    var shakePts = TL_W.shake * Math.max(0, Math.min(1, shakes / tier.shakeGoal));
+    var tapPts = TL_W.tap * Math.max(0, Math.min(1, taps / tier.tapGoal));
+    var sumTime, sumShake, sumTap, score;
+    if (cleared) {
+      sumTime = timePts; sumShake = shakePts; sumTap = tapPts;
+      score = Math.round(timePts + shakePts + tapPts);
+    } else {
+      // 완파 실패: 시간 점수 0 + 기술 점수 절반, 총점 최대 49 (흔들기만으로 1위 방지)
+      sumTime = 0; sumShake = shakePts * 0.5; sumTap = tapPts * 0.5;
+      score = Math.min(TL_FAIL_CAP, Math.round(sumShake + sumTap));
+    }
+    score = Math.max(0, Math.min(TL_MAX_SCORE, score));
+
+    var prevScore = tlScoreBest();
+    if (score > prevScore) save('bd_tl_score_best', String(score));
     if (shakes > rewNum('bd_tile_best_shakes')) save('bd_tile_best_shakes', String(shakes));
     if (taps > rewNum('bd_tile_best_taps')) save('bd_tile_best_taps', String(taps));
-    if (tiles > prevBest) save('bd_tile_best_sec', secStr);
+    if (cleared && (score > prevScore || !load('bd_tile_best_sec', ''))) save('bd_tile_best_sec', secStr);
+
+    // ── 완파 카운트 & 승단/졸업 보너스 (STAR_TIERS의 promoteWins·promoteBonus 사용) ──
+    var promo = null;
+    if (cleared) {
+      var w = tlWinsMap();
+      var before = parseInt(w[tier.id] || 0, 10) || 0;
+      var isLast = (idx === TL_LAST);
+      var alreadyDone = isLast && tlGraduated();
+      if (!alreadyDone) {
+        var after = before + 1;
+        w[tier.id] = after;
+        save('bd_tl_wins', JSON.stringify(w));
+        if (after >= tier.promoteWins) {
+          if (!isLast) {
+            save('bd_tl_tier', String(Math.min(TL_LAST, idx + 1)));
+            var got = tlGrantBonus('tier_' + STAR_TIERS[idx + 1].id, tier.promoteBonus);
+            promo = { type:'promote', fromIdx: idx, toIdx: idx + 1, bonus: tier.promoteBonus, awarded: got };
+          } else {
+            save('bd_tl_grad', '1');
+            var got2 = tlGrantBonus('grad_' + tier.id, tier.promoteBonus);
+            promo = { type:'grad', fromIdx: idx, toIdx: idx, bonus: tier.promoteBonus, awarded: got2 };
+          }
+        }
+      }
+    }
+
     $('tl-tap').classList.add('hide');
-    $('tl-smash').classList.add('hide');
-    $('tl-status').textContent = '콰광!!';
-    rewTrack('tile', { tiles: tiles });
-    tileSmashSound(tiles);
-    if (tiles >= 100) { try { fanfare(); } catch(e){} }
-    tileSmashVisual(tiles);
+    $('tl-status').textContent = cleared ? '쾅!! 완파!!' : (pct >= 1 ? '아쉽다! ' + pct + '%…' : '시간 초과!');
+
+    // 기존 방울함(출석·누적·칭호) 적립 + 승단 보너스
+    rewTrack('tile', { tiles: cleared ? 100 : Math.max(1, pct) });
+    if (promo && promo.awarded) rewRenderBar();
+
+    tileSmashSound(tier, cleared, pct);
+    if (cleared) {
+      try { if (idx === TL_LAST) tileBellSound(); else fanfare(); } catch(e){}
+    }
+    tileSmashVisual(pct, cleared);
+
+    tileState.lastResult = {
+      cleared: cleared, tierIdx: idx, pct: pct, secStr: secStr, shakes: shakes, taps: taps,
+      score: score, sumTime: sumTime, sumShake: sumShake, sumTap: sumTap, promo: promo
+    };
+
+    // 승단/졸업 축하 토스트 (기존 적립 토스트가 끝난 뒤에 띄움)
+    if (promo) {
+      var bonusTxt = promo.awarded ? ' 방울 +' + promo.bonus + '개 획득!' : '';
+      var pmsg = promo.type === 'promote'
+        ? '🎉 ' + tier.label + ' ' + tier.promoteWins + '회 완파! ' + STAR_TIERS[promo.toIdx].label + ' 승단!' + bonusTxt
+        : '🏆 ' + tier.label + ' 졸업!' + bonusTxt;
+      setTimeout(function(){ toast(pmsg); }, 1900);
+    }
+
     if (tileState.resTimer) clearTimeout(tileState.resTimer);
     tileState.resTimer = setTimeout(function(){
       tileState.resTimer = 0;
       if (tileState.phase !== 'smash') return;
       tileState.phase = 'result';
-      tileShowResult(tiles, secStr, shakes, taps);
+      tileShowResult(tileState.lastResult);
     }, 560);
   }
 
-  function tileShowResult(tiles, secStr, shakes, taps){
-    var tier = tileTier(tiles);
-    var best = rewNum('bd_tile_best');
-    var bestSec = load('bd_tile_best_sec', '') || secStr;
+  function tlBrk(label, val, max, cls){
+    var p = Math.max(0, Math.min(100, val / max * 100));
+    return '<div class="tl-brk t-' + cls + '"><span class="tl-brk-l">' + label + '</span>'
+      + '<span class="tl-brk-bar"><i style="width:' + p.toFixed(1) + '%"></i></span>'
+      + '<b class="tl-brk-v">' + val.toFixed(1) + ' / ' + max + '</b></div>';
+  }
+
+  function tileShareText(r){
+    var tier = STAR_TIERS[r.tierIdx];
+    var lines = [
+      '방울 도장 격파(별승단 4단계) — 방울 결정소',
+      (r.cleared ? '쾅! ' : '아쉽! ') + tier.label + ' ' + tier.targetName + (r.cleared ? ' 10초 안에 완파!' : ' ' + r.pct + '%에서 멈춤'),
+      '종합 ' + r.score + '점 (시간 ' + r.sumTime.toFixed(1) + ' · 흔들기 ' + r.sumShake.toFixed(1) + ' · 연타 ' + r.sumTap.toFixed(1) + ')',
+      '흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회 · ' + r.secStr + '초'
+    ];
+    if (r.promo) {
+      lines.push(r.promo.type === 'promote'
+        ? '🎉 ' + tier.label + ' ' + tier.promoteWins + '회 완파 → ' + STAR_TIERS[r.promo.toIdx].label + ' 승단! (방울 +' + r.promo.bonus + ')'
+        : '🏆 ' + tier.label + ' 졸업! (방울 +' + r.promo.bonus + ')');
+    } else {
+      var inf = tlPromoInfo();
+      lines.push(inf.cheer);
+    }
+    lines.push('— 방울 결정소');
+    return lines.join('\n');
+  }
+
+  function tileShowResult(r){
+    var tier = STAR_TIERS[r.tierIdx];
+    var best = tlScoreBest();
+    var bestSec = load('bd_tile_best_sec', '') || r.secStr;
     var bestShakes = rewNum('bd_tile_best_shakes');
     var bestTaps = rewNum('bd_tile_best_taps');
     var total = rewNum('bd_tile_total');
-    $('tl-res-tiles').textContent = tiles + ' / 100장 격파!';
-    $('tl-res-tier').textContent = tier;
-    $('tl-res-run').textContent = secStr + '초 동안 · 흔들기 ' + shakes + '회 · 연타 ' + taps + '회';
-    $('tl-res-rec').textContent = '최고: ' + best + '장(' + bestSec + '초) · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장';
-    $('tl-share-text').textContent = tileShareText(tiles, tier, secStr, shakes, taps, best, bestShakes, bestTaps, total);
+
+    // 결과 배너를 먼저 새 상태(승단 후 단계)로 갱신
+    tlRenderPromo();
+    tlRenderStrip();
+    $('tl-goal').textContent = tlGoalText(STAR_TIERS[tlCurIdx()]);
+
+    $('tl-res-tiles').textContent = r.cleared ? '완파! ' + tier.targetName + ' 격파!' : '아쉬워요… ' + r.pct + '%';
+    $('tl-res-tier').innerHTML = '<span class="tl-res-tierstar">' + tlStarSvg(r.tierIdx) + '</span>'
+      + tier.label + ' · ' + tier.targetName + ' · ' + (TL_DUR / 1000) + '초 목표 (흔들기 ' + tier.shakeGoal + '회 / 연타 ' + tier.tapGoal + '회)';
+    $('tl-res-score').innerHTML = '종합 <b>' + r.score + '</b>점 <small>/ ' + TL_MAX_SCORE + '</small>';
+    $('tl-res-break').innerHTML = tlBrk('⏱ 시간', r.sumTime, TL_W.time, 'time')
+      + tlBrk('📳 흔들기', r.sumShake, TL_W.shake, 'shake')
+      + tlBrk('👆 연타', r.sumTap, TL_W.tap, 'tap');
+    $('tl-res-run').textContent = r.cleared
+      ? r.secStr + '초 만에 완파! · 흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회'
+      : (TL_DUR / 1000) + '초 시간 초과 · 흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회 (승단 카운트 없음)';
+    $('tl-res-rec').textContent = '최고 종합 ' + best + '점(' + bestSec + '초) · 최다 흔들기 ' + bestShakes + '회 · 최다 연타 ' + bestTaps + '회 · 누적 ' + total + '장';
+
+    var cel = $('tl-res-celebrate');
+    if (r.promo) {
+      cel.textContent = r.promo.type === 'promote'
+        ? '🎉 ' + tier.label + ' ' + tier.promoteWins + '회 완파 → ' + STAR_TIERS[r.promo.toIdx].label + ' 승단! ' + (r.promo.awarded ? '방울 +' + r.promo.bonus + '개 획득!' : '')
+        : '🏆 ' + tier.label + ' 졸업! ' + (r.promo.awarded ? '방울 +' + r.promo.bonus + '개 획득!' : '');
+      cel.classList.add('show');
+    } else {
+      cel.classList.remove('show');
+      cel.textContent = '';
+    }
+
+    $('tl-share-text').textContent = tileShareText(r);
     $('tl-share-box').classList.add('hide');
     $('tl-share-btn').textContent = '공유 문구 보기';
     var res = $('tl-res');
     res.classList.remove('hide');
     res.classList.remove('tl-pop'); void res.offsetWidth; res.classList.add('tl-pop');
     $('tl-start').classList.add('hide');
-    $('tl-status').textContent = tiles >= 100 ? '전설의 신권!! 기왓장 100장 올킬!' : '콰광! ' + tiles + '장 격파!';
+    $('tl-start').textContent = '도전 시작! (' + (TL_DUR / 1000) + '초)';
+    $('tl-status').textContent = r.cleared
+      ? '쾅! ' + tier.label + ' ' + tier.targetName + ' 완파!!'
+      : '아쉽다! ' + r.pct + '% — 다시 도전!';
   }
 
   function initTileUI(){
-    if (tileState.inited) return;
-    tileState.inited = true;
-    tileBuildStack();
-    $('tl-start').addEventListener('click', tileStart);
-    $('tl-tap').addEventListener('click', tileTap);
-    $('tl-smash').addEventListener('click', function(){ tileFinish(); });
-    $('tl-again').addEventListener('click', tileStart);
-    $('tl-share-btn').addEventListener('click', function(){
-      var bx = $('tl-share-box');
-      bx.classList.toggle('hide');
-      $('tl-share-btn').textContent = bx.classList.contains('hide') ? '공유 문구 보기' : '공유 문구를 열었어요';
-      if (!bx.classList.contains('hide')) selectText($('tl-share-text'));
-    });
-    $('tl-res').classList.add('hide');
-    $('tl-tap').classList.add('hide');
-    $('tl-smash').classList.add('hide');
-    $('tl-start').classList.remove('hide');
+    if (!tileState.inited) {
+      tileState.inited = true;
+      $('tl-start').addEventListener('click', tileStart);
+      $('tl-tap').addEventListener('click', tileTap);
+      $('tl-again').addEventListener('click', tileStart);
+      $('tl-share-btn').addEventListener('click', function(){
+        var bx = $('tl-share-box');
+        bx.classList.toggle('hide');
+        $('tl-share-btn').textContent = bx.classList.contains('hide') ? '공유 문구 보기' : '공유 문구를 열었어요';
+        if (!bx.classList.contains('hide')) selectText($('tl-share-text'));
+      });
+      // 모든 단계 이미지 미리 불러오기
+      for (var i = 0; i < STAR_TIERS.length; i++) {
+        var im1 = new Image(); im1.src = STAR_TIERS[i].wholeImg;
+        var im2 = new Image(); im2.src = STAR_TIERS[i].brokenImg;
+      }
+    }
+    var idx = tlCurIdx(), tier = STAR_TIERS[idx];
+    $('tl-goal').textContent = tlGoalText(tier);
+    $('tl-start').textContent = '도전 시작! (' + (TL_DUR / 1000) + '초)';
+    if (tileState.phase === 'idle' || !tileState.stackTier) {
+      if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
+      $('tl-res').classList.add('hide');
+      $('tl-tap').classList.add('hide');
+      $('tl-start').classList.remove('hide');
+      $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
+      $('tl-status').textContent = tier.label + ' ' + tier.targetName + '에 도전! 버튼을 누르고 ' + (TL_DUR / 1000) + '초 안에 흔들거나 연타하세요!';
+    }
+    tlRenderStrip();
+    tlRenderPromo();
     updateTileUI();
   }
-
   // 초기
   renderStrip();
   rewRenderBar();
+  tlRenderPromo();
   $('rw-checkin').addEventListener('click', rewCheckin);
   $('rw-newboard').addEventListener('click', rewNewBoard);
   $('roll-party').disabled = state.names.length < 2;
@@ -5466,7 +5873,7 @@
       nickname: (nick || load('bd_rk_nick', '') || '익명 동자').slice(0, 12),
       title: (typeof rewTitleName === 'function' ? rewTitleName() : '방울 입문자').slice(0, 24),
       points: Math.min(100000, Math.max(0, rewNum('bd_rew_pts'))),
-      tile_best: Math.min(100, Math.max(0, rewNum('bd_tile_best'))),
+      tile_best: Math.min(100, Math.max(0, rewNum('bd_tl_score_best'))),
       tile_sec: (isFinite(bestSec) && bestSec >= 0.1 && bestSec <= 60) ? Number(bestSec.toFixed(1)) : null,
       tile_shakes: Math.min(500, Math.max(0, rewNum('bd_tile_best_shakes'))),
       tile_taps: Math.min(500, Math.max(0, rewNum('bd_tile_best_taps'))),
@@ -5503,7 +5910,7 @@
       }
       main.appendChild(el('div', 'rk-sub', sub));
       row.appendChild(main);
-      var valText = (rkState.tab === 'tile') ? ((r.tile_best || 0) + '장') : ((r.points || 0) + '개');
+      var valText = (rkState.tab === 'tile') ? ((r.tile_best || 0) + '점') : ((r.points || 0) + '개');
       row.appendChild(el('div', 'rk-val', valText));
       list.appendChild(row);
     });
