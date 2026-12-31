@@ -885,7 +885,9 @@
   .slot-reel.is-spinning .slot-strip{filter:blur(1.3px)}
   .slot-cell{height:var(--slot-reel-h);flex:none;display:flex;align-items:center;justify-content:center;line-height:1}
   .slot-sym{font-size:clamp(42px,13vw,58px);line-height:1;display:block;filter:drop-shadow(0 4px 7px rgba(0,0,0,.5))}
-  .slot-sym-seven{filter:drop-shadow(0 0 10px rgba(255,214,110,.55)) drop-shadow(0 4px 7px rgba(0,0,0,.5))}
+  .slot-sym-seven{font-family:'Black Han Sans','Barlow Condensed',Impact,sans-serif;font-weight:900;font-size:clamp(54px,16vw,74px);line-height:.92;background:linear-gradient(115deg,#fff8d6 0%,#ffe07d 20%,#f4b828 42%,#fffbe6 52%,#d68c08 72%,#ffdf6b 88%,#fff8d6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,209,82,.85)) drop-shadow(0 3px 6px rgba(90,48,0,.75));animation:slotGoldShine 2.2s linear infinite;padding:0 2px}
+  .slot-gold7{display:inline-block;font-family:'Black Han Sans','Barlow Condensed',Impact,sans-serif;font-weight:900;line-height:1;background:linear-gradient(115deg,#fff8d6 0%,#ffe07d 22%,#f4b828 44%,#fffbe6 54%,#d68c08 74%,#ffdf6b 90%,#fff8d6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(255,209,82,.8)) drop-shadow(0 2px 3px rgba(90,48,0,.65));animation:slotGoldShine 2.2s linear infinite}
+  @keyframes slotGoldShine{0%{background-position:200% 50%}100%{background-position:-20% 50%}}
   .slot-reel.is-stopped{animation:slotReelStop .24s ease-out}
   @keyframes slotReelStop{0%{transform:translateY(-3px)}100%{transform:translateY(0)}}
   .slot-reel.is-win{box-shadow:inset 0 0 0 1.5px rgba(255,214,110,.75),0 0 14px rgba(255,214,110,.32)}
@@ -957,7 +959,7 @@
   .slot-jp-card{position:relative;z-index:2;width:100%;max-width:380px;text-align:center;padding:24px 18px 20px;border-radius:26px;background:linear-gradient(170deg,#2a2140 0%,#161a36 46%,#0b1024 100%);border:2px solid rgba(255,221,130,.8);box-shadow:0 0 44px rgba(255,214,110,.5),0 26px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28);animation:slotJpCard .55s cubic-bezier(.2,1.45,.35,1) both}
   @keyframes slotJpCard{0%{transform:scale(.7) rotate(-3deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
   .slot-jp-kicker{font-family:'Barlow Condensed','Black Han Sans',sans-serif;font-size:13px;font-weight:900;letter-spacing:.32em;color:#ffd76a;margin-bottom:4px}
-  .slot-jp-seven{font-size:clamp(42px,13vw,58px);line-height:1.05;letter-spacing:2px;filter:drop-shadow(0 0 16px rgba(255,214,110,.7));animation:slotJpSeven .75s ease-in-out infinite alternate}
+  .slot-jp-seven{font-size:clamp(56px,17vw,78px);line-height:1;letter-spacing:4px;filter:drop-shadow(0 0 22px rgba(255,214,110,.9));animation:slotJpSeven .75s ease-in-out infinite alternate}
   @keyframes slotJpSeven{from{transform:scale(1) translateY(0)}to{transform:scale(1.07) translateY(-3px)}}
   .slot-jp-title{font-family:Hahmlet,serif;font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:2px 0 8px;background:linear-gradient(90deg,#fff6d4,#ffd76a 30%,#ffffff 50%,#ffb6dc 72%,#ffe89a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(255,180,60,.35))}
   .slot-jp-pay{font-family:Hahmlet,serif;font-size:24px;font-weight:800;color:#fff3c9;font-variant-numeric:tabular-nums;margin-bottom:10px;text-shadow:0 0 18px rgba(255,214,110,.5)}
@@ -1735,7 +1737,7 @@
   <div class="slot-jp-parts" id="slot-jp-parts" aria-hidden="true"></div>
   <div class="slot-jp-card">
     <div class="slot-jp-kicker">JACKPOT</div>
-    <div class="slot-jp-seven" aria-hidden="true">7️⃣7️⃣7️⃣</div>
+    <div class="slot-jp-seven" aria-hidden="true"><span class="slot-gold7">7</span><span class="slot-gold7">7</span><span class="slot-gold7">7</span></div>
     <div class="slot-jp-title">럭키 777!</div>
     <div class="slot-jp-pay" id="slot-jp-pay">오락 코인 +0개</div>
     <div class="slot-jp-lines" id="slot-jp-lines"></div>
@@ -6907,7 +6909,7 @@
     var def = slotSym(id) || SLOT_CFG.symbols[0];
     var span = document.createElement('span');
     span.className = 'slot-sym slot-sym-' + def.id;
-    span.textContent = def.emoji;
+    span.textContent = def.id === 'seven' ? '7' : def.emoji;
     return span;
   }
   function slotMakeCell(id){
@@ -6962,7 +6964,8 @@
     var rows = slotPaytableEntries(), html = '';
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      html += '<div class="slot-pay-row"><span class="slot-pay-sym" aria-hidden="true">' + r.sym + '</span><span class="slot-pay-info"><b class="slot-pay-name">' + r.name + '</b><small class="slot-pay-odds">확률 ' + r.odds + '</small></span><span class="slot-pay-mult">' + r.mult + '×</span></div>';
+      var symHtml = r.id === 'seven' ? '<span class="slot-gold7">7</span><span class="slot-gold7">7</span><span class="slot-gold7">7</span>' : r.sym;
+      html += '<div class="slot-pay-row"><span class="slot-pay-sym" aria-hidden="true">' + symHtml + '</span><span class="slot-pay-info"><b class="slot-pay-name">' + r.name + '</b><small class="slot-pay-odds">확률 ' + r.odds + '</small></span><span class="slot-pay-mult">' + r.mult + '×</span></div>';
     }
     box.innerHTML = html;
     var rtpEl = slotDom('slot-pay-rtp');
@@ -6971,9 +6974,9 @@
     for (var j = 0; j < SLOT_CFG.symbols.length; j++) {
       var s = SLOT_CFG.symbols[j];
       var p = total > 0 ? (s.weight || 0) / total : 0;
-      singles.push(s.emoji + ' ' + (p * 100).toFixed(1) + '%');
+      singles.push((s.id === 'seven' ? '<span class="slot-gold7" style="font-size:1.1em">7</span>' : s.emoji) + ' ' + (p * 100).toFixed(1) + '%');
     }
-    if (note) note.textContent = '한 릴(1칸) 기준 기호 확률: ' + singles.join(' · ');
+    if (note) note.innerHTML = '한 릴(1칸) 기준 기호 확률: ' + singles.join(' · ');
   }
   function slotRenderBets(){
     var box = slotDom('slot-bets'); if (!box || !box.children) return;
