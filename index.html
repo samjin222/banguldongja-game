@@ -5797,8 +5797,9 @@
     tileResetStage();
     updateTileUI();
     tlRenderInfBtn();
-    tlInfIdlePreview();
     $('tl-status').textContent = msg;
+    tlInfIdlePreview();
+    if (msg && msg.indexOf('중단') >= 0) $('tl-status').textContent = msg;
   }
 
   function tileLeave(){
@@ -6650,19 +6651,33 @@
       }
     }
     var idx = tlCurIdx(), tier = STAR_TIERS[idx];
-    $('tl-goal').textContent = tlGoalText(tier);
+    var isGrad = tlGraduated();
     $('tl-start').textContent = '도전 시작! (' + (TL_DUR / 1000) + '초)';
-    if (tileState.phase === 'idle' || !tileState.stackTier) {
-      if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
-      $('tl-res').classList.add('hide');
-      $('tl-tap').classList.add('hide');
-      $('tl-start').classList.remove('hide');
-      $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
-      $('tl-status').textContent = tier.label + ' ' + tier.targetName + '에 도전! 버튼을 누르고 ' + (TL_DUR / 1000) + '초 안에 흔들거나 연타하세요!';
+    if (isGrad) {
+      if (tileState.phase !== 'charging') {
+        tileState.phase = 'idle';
+        tileState.mode = 'normal';
+        tileState.infPending = null; // 다시 들어올 때마다 새 랜덤 타겟!
+        $('tl-res').classList.add('hide');
+        $('tl-tap').classList.add('hide');
+        $('tl-start').classList.remove('hide');
+        $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
+      }
+    } else {
+      $('tl-goal').textContent = tlGoalText(tier);
+      if (tileState.phase === 'idle' || !tileState.stackTier) {
+        if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
+        $('tl-res').classList.add('hide');
+        $('tl-tap').classList.add('hide');
+        $('tl-start').classList.remove('hide');
+        $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
+        $('tl-status').textContent = tier.label + ' ' + tier.targetName + '에 도전! 버튼을 누르고 ' + (TL_DUR / 1000) + '초 안에 흔들거나 연타하세요!';
+      }
     }
     tlRenderStrip();
     tlRenderPromo();
     updateTileUI();
+    tlRenderInfBtn();
     tlInfIdlePreview();
   }
 

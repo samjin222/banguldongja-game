@@ -1,4 +1,4 @@
-const CACHE = 'bangul-decision-v12';
+const CACHE = 'bangul-decision-v13';
 const ASSETS = [
   './',
   './index.html',
