@@ -1,4 +1,4 @@
-const CACHE = 'bangul-decision-v10';
+const CACHE = 'bangul-decision-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,19 @@ const ASSETS = [
   './bell-whole.png',
   './bell-ring.png',
   './bangul-icon.png',
-  './lotto-data.js'
+  './lotto-data.js',
+  './inf-ice-whole.png',
+  './inf-ice-broken.png',
+  './inf-car-whole.png',
+  './inf-car-broken.png',
+  './inf-truck-whole.png',
+  './inf-truck-broken.png',
+  './inf-plane-whole.png',
+  './inf-plane-broken.png',
+  './inf-train-whole.png',
+  './inf-train-broken.png',
+  './inf-ship-whole.png',
+  './inf-ship-broken.png'
 ];
 
 self.addEventListener('install', (e) => {

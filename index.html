@@ -835,6 +835,17 @@
   .tl-inf-btn:active{transform:scale(.97);filter:brightness(1.08)}
   .tl-inf-btn.done{filter:grayscale(.55) brightness(.85);animation:none}
   @keyframes tlInfGlow{0%,100%{box-shadow:0 10px 26px rgba(255,120,40,.3), inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 10px 34px rgba(255,150,50,.6), inset 0 1px 0 rgba(255,255,255,.4)}}
+  /* 🔥 무한 격파 타겟 배지 카드 (졸업 후 대기·도전 중·결과에 표시) */
+  .tl-inf-card{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;padding:9px 12px 10px;border-radius:16px;border:1.4px solid rgba(255,154,42,.62);background:linear-gradient(160deg,rgba(255,120,40,.22),rgba(17,26,48,.92) 58%,rgba(11,19,39,.96));box-shadow:0 8px 20px rgba(0,0,0,.32), 0 0 18px rgba(255,140,60,.14);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .tl-inf-card.hide{display:none}
+  .tl-inf-cap{font-size:11px;font-weight:800;letter-spacing:.02em;color:#ffb27a;line-height:1.2}
+  .tl-inf-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tl-inf-badge{display:inline-flex;align-items:center;gap:5px;font-family:Hahmlet,serif;font-size:19px;font-weight:800;color:#fff3d6;letter-spacing:-.01em;line-height:1.2;text-shadow:0 1px 8px rgba(255,180,60,.3)}
+  .tl-inf-ico{font-size:19px;line-height:1}
+  .tl-inf-chip{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;line-height:1.25;font-variant-numeric:tabular-nums}
+  .tl-inf-chip-goal{background:rgba(255,255,255,.08);border:1px solid rgba(255,214,110,.42);color:#ffe9a8}
+  .tl-inf-chip-rew{margin-left:auto;background:linear-gradient(180deg,#ffe89a,#e8b84c);border:1px solid #ffe9a8;color:#1a1305;box-shadow:0 2px 10px rgba(232,193,104,.3)}
+  @media (max-width:360px){.tl-inf-chip-rew{margin-left:0}}
   /* 전체 화면 졸업 축하 오버레이 */
   .tl-grad-ov{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;background:radial-gradient(circle at 50% 46%, rgba(74,48,12,.78) 0%, rgba(14,10,26,.93) 56%, rgba(3,5,12,.97) 100%);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   .tl-grad-ov.hide{display:none}
@@ -1594,6 +1605,15 @@
       <div class="tl-goal" id="tl-goal"></div>
       <div class="tl-reward-line" id="tl-reward-line"></div>
       <div class="tl-grad-replay-wrap"><button class="tl-grad-replay hide" id="tl-grad-replay2" type="button">🎆 졸업 축하 다시 보기</button></div>
+      <!-- 🔥 무한 격파 타겟 배지: 다음/이번 도전 타겟 이름 · 목표 횟수 · 완파 보상 -->
+      <div class="tl-inf-card hide" id="tl-inf-card" aria-live="polite">
+        <div class="tl-inf-cap" id="tl-inf-cap">다음 도전 타겟</div>
+        <div class="tl-inf-row">
+          <span class="tl-inf-badge"><span class="tl-inf-ico" id="tl-inf-ico" aria-hidden="true">❄️</span><span id="tl-inf-name">만년빙</span></span>
+          <span class="tl-inf-chip tl-inf-chip-goal" id="tl-inf-goal-chip">목표 69회</span>
+          <span class="tl-inf-chip tl-inf-chip-rew" id="tl-inf-rew-chip">완파 보상: 방울 +1개</span>
+        </div>
+      </div>
       <div class="tl-stage" id="tl-stage" data-tier="0">
         <div class="tl-glow" id="tl-glow" aria-hidden="true"></div>
         <div class="tl-stack" id="tl-stack" aria-hidden="true"></div>
@@ -5443,19 +5463,34 @@
   (function(){ for (var i = 0; i < STAR_TIERS.length; i++) TL_TOTAL_BONUS += (parseInt(STAR_TIERS[i].promoteBonus, 10) || 0); })();
 
   /* ─── 🔥 무한 격파 (졸업 전용 랭커 챌린지) 설정 ───
-     · 10초 동안 흔들기/연타를 멈추지 않고 '격파 횟수(hits)'를 쌓는 기록 도전 (100%에서 멈추지 않음!)
-     · 하루 INF_DAILY_LIMIT회 (한국 날짜 YYYY-MM-DD 기준, 자정에 자동 초기화)
-     · 랭킹 점수 = INF_BASE(75) + min(INF_SCORE_WEIGHT(25), round(격파수 / INF_FULL_HITS(120) * 25))  → 0~100점 안전 범위
-       = 무한 격파를 끝내면 기본 75점, 120격파하면 가중치 만점(+25) → 최대 100점
-       (일반 완파 종합점수와 같은 decision_scores.tile_best(0~100) 칸에 저장되지만, 졸업자 가중치로 75점부터 시작!) */
+     · 도전할 때마다 아래 INF_TARGETS 6종 중 1종을 무작위로 뽑아, 그 타겟을 10초 안에 완파! (직전과 같은 타겟은 피해 뽑음)
+     · 10초 동안 흔들기·연타를 합쳐 '격파 횟수(hits)'를 쌓고 goal에 도달하면 즉시 완파!
+       - 완파 성공: 방울 reward개 지급 + 랭킹 점수 = 75 + 난이도 가중치(0~15) + 속도 보너스(0~10) → 75~100점
+       - 완파 실패: 방울 0개 + 랭킹 점수 = round(격파수 / goal * 74) → 0~74점 (어떤 완파 점수(75+)보다 항상 낮음!)
+     · 하루 INF_DAILY_LIMIT회 (한국 날짜 YYYY-MM-DD 기준, 자정에 자동 초기화) */
   var INF_DAILY_LIMIT = 20;              // 하루 도전 가능 횟수
   var INF_DUR = 10000;                   // 무한 격파 제한 시간 (ms) = 10초
-  var INF_BASE = 75;                     // 무한 격파 완료 기본 점수
-  var INF_SCORE_WEIGHT = 25;             // 가중치 상한 (기본 75 + 가중치 25 = 100)
-  var INF_FULL_HITS = 120;               // 이만큼 격파하면 가중치 만점
-  var INF_BURST_EVERY = 10;              // 몇 격파마다 쾅! 파편을 터뜨릴지
+  var INF_CLEAR_BASE = 75;               // 완파 성공 기본 점수
+  var INF_DIFF_BONUS = 15;               // 난이도 가중치 상한 (가장 쉬운 목표→0 · 가장 어려운 목표→15)
+  var INF_SPEED_BONUS = 10;              // 완파 속도 보너스 상한 (완파 시 남은 시간 비율 × 10, 반올림)
+  var INF_FAIL_CAP = 74;                 // 완파 실패 점수 상한 (완파 최저 75점보다 항상 낮음)
 
-  var tileState = { inited:false, phase:'idle', mode:'normal', power:0, shakes:0, taps:0, hits:0, endAt:0, raf:0, noteTimer:0, resTimer:0, gradTimer:0, burstSeq:0, bellTimers:[], prev:null, lastShakeAt:0, lastTapAt:0, motionBound:false, motionSeen:false, tierIdx:0, stackTier:'', lastResult:null, lastInf:null };
+  /* 🎯 무한 격파 타겟 6종 — 숫자·이름·이미지만 고치면 바로 반영!
+     · id / name : 타겟 구분자 · 화면에 보이는 이름
+     · icon      : 타겟 배지에 붙는 이모지
+     · goal      : 10초 안에 필요한 격파(흔들기+연타) 횟수
+     · reward    : 완파 시 지급할 방울 개수
+     · whole     : 온전한 타겟 이미지 · broken : 완파된 타겟 이미지 (420×420 PNG) */
+  var INF_TARGETS = [
+    { id:'ice',   name:'만년빙', icon:'❄️', goal:69, reward:1, whole:'inf-ice-whole.png',   broken:'inf-ice-broken.png' },
+    { id:'car',   name:'승용차', icon:'🚗', goal:75, reward:1, whole:'inf-car-whole.png',   broken:'inf-car-broken.png' },
+    { id:'truck', name:'트럭',   icon:'🚚', goal:78, reward:2, whole:'inf-truck-whole.png', broken:'inf-truck-broken.png' },
+    { id:'plane', name:'비행기', icon:'✈️', goal:80, reward:2, whole:'inf-plane-whole.png', broken:'inf-plane-broken.png' },
+    { id:'train', name:'기차',   icon:'🚄', goal:81, reward:3, whole:'inf-train-whole.png', broken:'inf-train-broken.png' },
+    { id:'ship',  name:'선박',   icon:'🚢', goal:83, reward:3, whole:'inf-ship-whole.png',  broken:'inf-ship-broken.png' }
+  ];
+
+  var tileState = { inited:false, phase:'idle', mode:'normal', power:0, shakes:0, taps:0, hits:0, endAt:0, raf:0, noteTimer:0, resTimer:0, gradTimer:0, burstSeq:0, bellTimers:[], prev:null, lastShakeAt:0, lastTapAt:0, motionBound:false, motionSeen:false, tierIdx:0, stackTier:'', lastResult:null, lastInf:null, infTarget:null, infPending:null, infCleared:false, infClearRemain:0 };
 
   function tlNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
@@ -5694,6 +5729,15 @@
     tileState.stackTier = tier.id;
   }
 
+  // 🔥 무한 격파 무대: INF_TARGETS 타겟의 온전한/깨진 이미지 한 쌍
+  function tileBuildInfStack(tgt){
+    var stack = $('tl-stack');
+    stack.innerHTML = '<img class="tl-img tl-img-ok" id="tl-img-ok" src="' + tgt.whole + '" alt="' + tgt.name + '">'
+      + '<img class="tl-img tl-img-brk hide-img" id="tl-img-brk" src="' + tgt.broken + '" alt="격파된 ' + tgt.name + '">';
+    var st = $('tl-stage'); if (st) st.setAttribute('data-tier', '3');
+    tileState.stackTier = 'inf:' + tgt.id;
+  }
+
   function tileResetStage(){
     var st = $('tl-stage');
     st.classList.remove('smash');
@@ -5707,17 +5751,24 @@
   }
 
   function updateTileUI(){
-    var inf = tileState.mode === 'infinite';
+    var inf = (tileState.mode === 'infinite') && tileState.infTarget;
     var p = Math.max(0, Math.min(100, tileState.power));
-    $('tl-gfill').style.width = p.toFixed(1) + '%';
-    $('tl-pct').textContent = Math.round(p) + '%';
-    $('tl-count').textContent = inf
-      ? '🔥 격파 ' + (tileState.hits || 0) + '회 · 흔들기 ' + tileState.shakes + '회 · 연타 ' + tileState.taps + '회'
-      : '흔들기 ' + tileState.shakes + '회 · 연타 ' + tileState.taps + '회';
-    var g = p / 100;
-    $('tl-glow').style.opacity = (0.12 + 0.78 * g).toFixed(2);
+    if (inf) {
+      var tgt = tileState.infTarget, h = tileState.hits || 0;
+      var g = Math.max(0, Math.min(100, h / Math.max(1, tgt.goal) * 100));
+      $('tl-gfill').style.width = g.toFixed(1) + '%';
+      $('tl-pct').textContent = h + ' / ' + tgt.goal + '회';
+      $('tl-count').textContent = '📳 흔들기 ' + (tileState.shakes || 0) + '회 · 👆 연타 ' + (tileState.taps || 0) + '회';
+      p = g;
+    } else {
+      $('tl-gfill').style.width = p.toFixed(1) + '%';
+      $('tl-pct').textContent = Math.round(p) + '%';
+      $('tl-count').textContent = '흔들기 ' + (tileState.shakes || 0) + '회 · 연타 ' + (tileState.taps || 0) + '회';
+    }
+    var gg = p / 100;
+    $('tl-glow').style.opacity = (0.12 + 0.78 * gg).toFixed(2);
     $('tl-stack').style.filter = p > 0
-      ? 'drop-shadow(0 0 ' + (1.5 + 13 * g).toFixed(1) + 'px rgba(255,214,110,' + (0.12 + 0.68 * g).toFixed(2) + '))'
+      ? 'drop-shadow(0 0 ' + (1.5 + 13 * gg).toFixed(1) + 'px rgba(255,214,110,' + (0.12 + 0.68 * gg).toFixed(2) + '))'
       : '';
   }
 
@@ -5736,14 +5787,16 @@
     stopTileCharging();
     tileState.phase = 'idle';
     tileState.mode = 'normal';
+    tileState.infTarget = null; tileState.infCleared = false; tileState.infClearRemain = 0;
     tileState.power = 0; tileState.shakes = 0; tileState.taps = 0; tileState.hits = 0;
     $('tl-tap').classList.add('hide');
     $('tl-start').classList.remove('hide');
     $('tl-timer').textContent = (TL_DUR / 1000).toFixed(1) + '초';
-    $('tl-status').textContent = msg;
     tileResetStage();
     updateTileUI();
     tlRenderInfBtn();
+    tlInfIdlePreview();
+    $('tl-status').textContent = msg;
   }
 
   function tileLeave(){
@@ -5761,11 +5814,20 @@
     var inf = (mode === 'infinite');
     var idx = inf ? 0 : tlCurIdx(), tier = STAR_TIERS[idx];
     var dur = inf ? INF_DUR : TL_DUR;
+    var infTgt = inf ? (tileState.infTarget || tlInfPendingTarget()) : null;
+    if (inf) tileState.infTarget = infTgt;
     tileState.mode = inf ? 'infinite' : 'normal';
     tileState.tierIdx = idx;
-    if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
+    tileState.infCleared = false; tileState.infClearRemain = 0;
+    if (inf) {
+      tileBuildInfStack(infTgt);
+      tlInfRenderCard(infTgt, '이번 도전 타겟');
+    } else {
+      tlInfHideCard();
+      if (tileState.stackTier !== tier.id) tileBuildStack(tier, idx);
+    }
     $('tl-goal').textContent = inf
-      ? '🔥 무한 격파 · ' + (INF_DUR / 1000) + '초 동안 쉬지 말고! ' + INF_BURST_EVERY + '격파마다 쾅! · 가중치 만점 ' + INF_FULL_HITS + '회'
+      ? '🔥 무한 격파 · ' + infTgt.name + ' · 목표 ' + infTgt.goal + '회 · 완파 보상: 방울 +' + infTgt.reward + '개'
       : tlGoalText(tier);
     tileResetStage();
     tileState.phase = 'charging';
@@ -5783,7 +5845,7 @@
     $('tl-start').classList.add('hide');
     $('tl-tap').classList.remove('hide');
     $('tl-status').textContent = inf
-      ? '🔥 무한 격파 시작! ' + (INF_DUR / 1000) + '초 내내 흔들거나 연타하라!'
+      ? '🔥 ' + infTgt.name + ' 완파 도전! ' + (INF_DUR / 1000) + '초 안에 ' + infTgt.goal + '회 흔들거나 연타하세요!'
       : tier.label + ' ' + tier.targetName + ' 기 모으는 중… 흔들어라!';
     $('tl-stage').classList.add('charging');
     $('tl-timer').textContent = (dur / 1000).toFixed(1) + '초';
@@ -5889,7 +5951,7 @@
     tileAddPower(100 / tier.tapGoal, false);    // tapGoal 회면 100% 완파
   }
 
-  // ---------- 🔥 무한 격파 (졸업 전용 · 하루 INF_DAILY_LIMIT회 · 가중치 랭킹 점수) ----------
+  // ---------- 🔥 무한 격파 (졸업 전용 · 하루 INF_DAILY_LIMIT회 · 6종 타겟 완파) ----------
   function tlInfToday(){ return todayKeyKST(); }
   function tlInfUsed(){
     if (load('bd_tl_inf_day', '') !== tlInfToday()) return 0;
@@ -5904,14 +5966,44 @@
     save('bd_tl_inf_used', String(u + 1));
     return true;
   }
-  function tlInfWeight(hits){
-    // 가중치 = round(격파수 / 120 * 25), 최대 25
-    var h = Math.max(0, parseInt(hits, 10) || 0);
-    return Math.max(0, Math.min(INF_SCORE_WEIGHT, Math.round(h / INF_FULL_HITS * INF_SCORE_WEIGHT)));
+  function tlInfLastId(){ return load('bd_tl_inf_last', ''); }
+  function tlInfPickTarget(){
+    // 직전 도전 타겟(id)은 피해서 INF_TARGETS에서 무작위 선택 (타겟이 1종뿐이면 그대로)
+    var ex = tlInfLastId(), pool = [];
+    for (var i = 0; i < INF_TARGETS.length; i++) if (INF_TARGETS[i].id !== ex) pool.push(INF_TARGETS[i]);
+    if (!pool.length) pool = INF_TARGETS;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
-  function tlInfScore(hits){
-    // 랭킹 점수 = 기본 75 + 가중치(최대 25) → 항상 0~100
-    return Math.max(0, Math.min(100, INF_BASE + tlInfWeight(hits)));
+  function tlInfFindTarget(id){
+    for (var i = 0; i < INF_TARGETS.length; i++) if (INF_TARGETS[i].id === id) return INF_TARGETS[i];
+    return null;
+  }
+  function tlInfGoalRange(){
+    var mn = 99999, mx = -99999;
+    for (var i = 0; i < INF_TARGETS.length; i++) {
+      var g = INF_TARGETS[i].goal;
+      if (g < mn) mn = g;
+      if (g > mx) mx = g;
+    }
+    if (mx <= mn) mx = mn + 1;
+    return { min: mn, max: mx };
+  }
+  function tlInfClearBase(tgt){
+    // 난이도 가중치 = round((goal - 최소목표) / (최대목표 - 최소목표) * 15) → 69회 +0 · 75회 +6 · 78회 +10 · 80회 +12 · 81회 +13 · 83회 +15
+    var r = tlInfGoalRange();
+    var k = Math.max(0, Math.min(1, (tgt.goal - r.min) / (r.max - r.min)));
+    return INF_CLEAR_BASE + Math.round(k * INF_DIFF_BONUS);
+  }
+  function tlInfScore(tgt, cleared, hits, remainMs){
+    if (cleared) {
+      // 완파 점수 = 75 + 난이도 가중치(0~15) + 속도 보너스(min(10, round(남은 시간 / 10초 * 10))) → 75~100
+      var speed = Math.max(0, Math.min(1, (remainMs || 0) / INF_DUR));
+      var bonus = Math.min(INF_SPEED_BONUS, Math.round(speed * INF_SPEED_BONUS));
+      return Math.max(0, Math.min(100, tlInfClearBase(tgt) + bonus));
+    }
+    // 실패 점수 = min(74, round(격파수 / goal * 74)) → 0~74 (항상 완파 75+ 보다 낮음)
+    var p = Math.max(0, Math.min(1, (hits || 0) / Math.max(1, tgt.goal)));
+    return Math.max(0, Math.min(INF_FAIL_CAP, Math.round(p * INF_FAIL_CAP)));
   }
   function tlInfBest(){ return rewNum('bd_tl_inf_best'); }
   function tlInfBestHits(){ return rewNum('bd_tl_inf_best_hits'); }
@@ -5929,65 +6021,134 @@
       b.disabled = false;   // 오늘 횟수를 다 썼어도 누르면 안내 토스트가 뜨도록 막지 않음
     }
   }
+  // 타겟 배지 카드: 이름·아이콘 · 목표 XX회 · 완파 보상: 방울 +N개
+  function tlInfRenderCard(tgt, cap){
+    var card = $('tl-inf-card'); if (!card) return;
+    if (!tgt) { card.classList.add('hide'); return; }
+    $('tl-inf-cap').textContent = cap || '이번 도전 타겟';
+    $('tl-inf-ico').textContent = tgt.icon || '🎯';
+    $('tl-inf-name').textContent = tgt.name;
+    $('tl-inf-goal-chip').textContent = '목표 ' + tgt.goal + '회';
+    $('tl-inf-rew-chip').textContent = '완파 보상: 방울 +' + tgt.reward + '개';
+    card.classList.remove('hide');
+  }
+  function tlInfHideCard(){ var c = $('tl-inf-card'); if (c) c.classList.add('hide'); }
+  function tlInfPendingTarget(){
+    if (!tileState.infPending) tileState.infPending = tlInfPickTarget();
+    return tileState.infPending;
+  }
+  // 졸업 후 대기 화면: '다음 도전 타겟'을 미리 보여 준다 (이미지·목표·보상)
+  function tlInfIdlePreview(){
+    if (!tlGraduated() || tileState.phase !== 'idle') { tlInfHideCard(); return; }
+    var tgt = tlInfPendingTarget();
+    tileBuildInfStack(tgt);
+    tlInfRenderCard(tgt, '다음 도전 타겟');
+    $('tl-goal').textContent = '🔥 무한 격파 · ' + tgt.name + ' · 목표 ' + tgt.goal + '회 · 완파 보상: 방울 +' + tgt.reward + '개';
+    $('tl-status').textContent = '🔥 다음 무한 격파 타겟은 ' + tgt.name + '! 아래 🔥 무한 격파 버튼으로 ' + (INF_DUR / 1000) + '초 안에 ' + tgt.goal + '회를 채워 완파하세요!';
+  }
   function tileStartInfinite(){
     if (!tlGraduated()) { toast('🎓 졸업하면 무한 격파가 열려요!'); return; }
     if (tileState.phase === 'charging' || tileState.phase === 'smash') return;
     if (tlInfRemain() <= 0) { toast('오늘 ' + INF_DAILY_LIMIT + '회 도전 완료! 내일 다시 열려요'); return; }
     if (!tlInfUse()) { toast('오늘 ' + INF_DAILY_LIMIT + '회 도전 완료! 내일 다시 열려요'); return; }
+    // 타겟 확정: 대기 화면에서 미리 보여 준 타겟을 쓰되, 직전 도전 타겟과 겹치면 다시 뽑는다
+    var tgt = tileState.infPending || tlInfPickTarget();
+    if (tgt.id === tlInfLastId() && INF_TARGETS.length > 1) tgt = tlInfPickTarget();
+    tileState.infPending = null;
+    tileState.infTarget = tgt;
+    tileState.infCleared = false; tileState.infClearRemain = 0;
+    save('bd_tl_inf_last', tgt.id);
     tlRenderInfBtn();
     tileStart('infinite');
   }
   function tileInfHit(isShake){
     if (tileState.phase !== 'charging' || tileState.mode !== 'infinite') return;
+    var tgt = tileState.infTarget; if (!tgt) return;
     if (isShake) tileState.shakes++; else tileState.taps++;
     tileState.hits = (tileState.hits || 0) + 1;
     var h = tileState.hits;
-    // 게이지 = 가중치 만점(120격파)까지의 진행률 (100%가 돼도 멈추지 않고 계속!)
-    tileState.power = Math.min(100, h / INF_FULL_HITS * 100);
+    // 게이지 = 목표(goal)까지의 진행률
+    tileState.power = Math.min(100, h / Math.max(1, tgt.goal) * 100);
     tileChargeTick(tileState.power);
     updateTileUI();
     var stack = $('tl-stack');
     stack.classList.remove('jit'); void stack.offsetWidth; stack.classList.add('jit');
-    if (h % INF_BURST_EVERY === 0) {
-      tileInfBurst(h);
-    } else if (h === 1) {
-      $('tl-status').textContent = '🔥 무한 격파 시작! 계속 흔들어라!';
-    }
-    if (h === INF_FULL_HITS) $('tl-status').textContent = '⚡ 가중치 MAX! 그래도 멈추지 마라!';
+    if (h >= tgt.goal) { tileInfClear(); return; }   // 🎯 목표 도달 = 즉시 완파!
+    if (h === 1) $('tl-status').textContent = '🔥 ' + tgt.name + ' 공격 시작! ' + tgt.goal + '회를 채워라!';
+    else if (h === tgt.goal - 10) $('tl-status').textContent = '💪 ' + tgt.name + ' 완파까지 ' + (tgt.goal - h) + '회 남았다!';
+    else if (h % 20 === 0) $('tl-status').textContent = '💥 ' + h + ' / ' + tgt.goal + '회! ' + (tgt.goal - h) + '회 남았다!';
   }
-  function tileInfBurst(hits){
+  // 🎯 목표 달성 = 즉시 완파: 깨진 이미지로 교체 + 파편 폭발 + 격파음 + 방울 지급
+  function tileInfClear(){
+    if (tileState.phase !== 'charging' || tileState.mode !== 'infinite') return;
+    var tgt = tileState.infTarget; if (!tgt) return;
+    tileState.infCleared = true;
+    tileState.phase = 'smash';
+    stopTileCharging();
+    var hits = tileState.hits || 0, shakes = tileState.shakes || 0, taps = tileState.taps || 0;
+    var remainMs = Math.max(0, tileState.endAt - tlNow());
+    tileState.infClearRemain = remainMs;
+    var score = tlInfScore(tgt, true, hits, remainMs);
+    var reward = Math.max(0, Math.round(tgt.reward || 0));
+    var prevBest = tlInfBest(), prevHits = tlInfBestHits();
+    var isNew = (score > prevBest) || (hits > prevHits);
+    if (hits > prevHits) save('bd_tl_inf_best_hits', String(hits));
+    if (score > prevBest) save('bd_tl_inf_best', String(score));
+    // 🎁 완파 보상 방울 지급
+    if (reward > 0) { rewAddPts(reward); }
+    $('tl-tap').classList.add('hide');
+    $('tl-timer').textContent = (remainMs / 1000).toFixed(1) + '초';
+    $('tl-status').textContent = '💥 완파!! ' + tgt.name + ' 격파! 방울 +' + reward + '개 획득!';
+    // 무대: 즉시 깨진 이미지로 교체 + 파편·섬광·진동
     var stage = $('tl-stage');
     stage.classList.remove('smash'); void stage.offsetWidth; stage.classList.add('smash');
     var flash = $('tl-flash');
     flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
-    tileState.burstSeq = (tileState.burstSeq || 0) + 1;
-    var seq = tileState.burstSeq;
-    setTimeout(function(){
-      if (tileState.burstSeq === seq) stage.classList.remove('smash');
-    }, 480);
-    var pct = Math.min(100, 30 + hits * 0.6);
-    tlShardBurst(stage, pct, 0.55 + Math.min(0.85, hits / 140));
-    tileSmashSound(STAR_TIERS[0], false, pct);
-    $('tl-status').textContent = (hits % 50 === 0 ? '💥 연속 대격파 ' : '쾅! ') + hits + '회 격파!!';
+    var ok = $('tl-img-ok'), br = $('tl-img-brk');
+    if (ok) ok.classList.add('hide-img');
+    if (br) { br.classList.remove('hide-img'); void br.offsetWidth; br.classList.add('pop'); }
+    tlShardBurst(stage, 100, 1.35);
+    tileSmashSound(STAR_TIERS[STAR_TIERS.length - 1], true, 100);
+    try { fanfare(); } catch(e){}
+    tlInfRenderCard(tgt, '완파한 타겟');
+    tlRenderInfBtn();
+    tileState.lastInf = {
+      mode:'infinite', targetId: tgt.id, name: tgt.name, icon: tgt.icon, goal: tgt.goal, reward: reward,
+      cleared: true, hits: hits, shakes: shakes, taps: taps,
+      remainMs: remainMs, remainStr: (remainMs / 1000).toFixed(1),
+      score: score, isNew: isNew
+    };
+    if (tileState.resTimer) clearTimeout(tileState.resTimer);
+    tileState.resTimer = setTimeout(function(){
+      tileState.resTimer = 0;
+      if (tileState.phase !== 'smash') return;
+      tileState.phase = 'result';
+      tileShowInfResult(tileState.lastInf);
+    }, 620);
   }
+  // ⏰ 10초 종료 시점에 아직 목표를 못 채웠으면 실패 (방울 0개 · 랭킹 점수 ≤ 74)
   function tileInfFinish(){
     if (tileState.phase !== 'charging' || tileState.mode !== 'infinite') return;
+    if (tileState.infCleared) return;
+    var tgt = tileState.infTarget; if (!tgt) return;
     tileState.phase = 'smash';
     stopTileCharging();
     var hits = tileState.hits || 0, shakes = tileState.shakes || 0, taps = tileState.taps || 0;
-    var weight = tlInfWeight(hits);
-    var score = tlInfScore(hits);
-    var prevBest = tlInfBest(), prevHits = tlInfBestHits();
-    var isNew = (hits > prevHits) || (score > prevBest);
-    if (hits > prevHits) save('bd_tl_inf_best_hits', String(hits));
-    if (score > prevBest) save('bd_tl_inf_best', String(score));
+    var score = tlInfScore(tgt, false, hits, 0);
+    var reward = Math.max(0, Math.round(tgt.reward || 0));
     $('tl-tap').classList.add('hide');
-    $('tl-status').textContent = hits > 0 ? '🔥 무한 격파 ' + hits + '회! 랭킹 점수 ' + score + '점!' : '아쉽다! 한 번도 격파하지 못했어요!';
-    tileSmashSound(STAR_TIERS[0], true, 100);
-    if (isNew) { try { fanfare(); } catch(e){} }
-    tileSmashVisual(100, true);
-    tileState.lastInf = { mode:'infinite', hits: hits, shakes: shakes, taps: taps, weight: weight, score: score, isNew: isNew };
+    $('tl-timer').textContent = '0.0초';
+    $('tl-status').textContent = '⏰ 시간 종료! ' + hits + ' / ' + tgt.goal + '회 · 아쉬워요!';
+    var pct = Math.max(0, Math.min(99, Math.round(hits / Math.max(1, tgt.goal) * 100)));
+    tileSmashSound(STAR_TIERS[0], false, Math.max(20, pct));
+    tlInfRenderCard(tgt, '도전한 타겟');
     tlRenderInfBtn();
+    tileState.lastInf = {
+      mode:'infinite', targetId: tgt.id, name: tgt.name, icon: tgt.icon, goal: tgt.goal, reward: reward,
+      cleared: false, hits: hits, shakes: shakes, taps: taps,
+      remainMs: 0, remainStr: '0.0',
+      score: score, isNew: false
+    };
     if (tileState.resTimer) clearTimeout(tileState.resTimer);
     tileState.resTimer = setTimeout(function(){
       tileState.resTimer = 0;
@@ -6278,17 +6439,24 @@
 
   function tlBrk(label, val, max, cls){
     var p = Math.max(0, Math.min(100, val / max * 100));
+    var vt = (Math.abs(val - Math.round(val)) < 0.05) ? String(Math.round(val)) : val.toFixed(1);
     return '<div class="tl-brk t-' + cls + '"><span class="tl-brk-l">' + label + '</span>'
       + '<span class="tl-brk-bar"><i style="width:' + p.toFixed(1) + '%"></i></span>'
-      + '<b class="tl-brk-v">' + val.toFixed(1) + ' / ' + max + '</b></div>';
+      + '<b class="tl-brk-v">' + vt + ' / ' + max + '</b></div>';
   }
 
   function tileShareText(r){
     if (r.mode === 'infinite') {
+      var baseTgt = tlInfFindTarget(r.targetId) || INF_TARGETS[0];
+      var baseSc = tlInfClearBase(baseTgt);
       return [
-        '방울 도장 격파 — 🔥 무한 격파 (졸업 전용)',
-        '10초 동안 ' + r.hits + '회 격파! (흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회)',
-        '랭킹 점수 ' + r.score + '점 (기본 ' + INF_BASE + ' + 가중치 ' + r.weight + '/' + INF_SCORE_WEIGHT + ')',
+        '방울 도장 격파 — 🔥 무한 격파 · ' + r.name + ' (목표 ' + r.goal + '회 · 완파 보상 방울 +' + r.reward + '개)',
+        r.cleared
+          ? '💥 ' + r.name + ' 완파! ' + r.hits + ' / ' + r.goal + '회 · ' + r.remainStr + '초 남기고 격파 (흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회)'
+          : '⏰ ' + r.hits + ' / ' + r.goal + '회 · 아쉬워요! (흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회)',
+        '랭킹 점수 ' + r.score + '점' + (r.cleared
+          ? ' (기본 ' + baseSc + ' + 속도 보너스 ' + (r.score - baseSc) + '/' + INF_SPEED_BONUS + ')'
+          : ' (실패 최대 ' + INF_FAIL_CAP + '점)'),
         r.isNew ? '🔥 신기록 달성!' : '무한 최고 ' + tlInfBest() + '점',
         '— 방울 결정소'
       ].join('\n');
@@ -6416,18 +6584,22 @@
     var left = Math.max(0, INF_DAILY_LIMIT - used);
     tlRenderPromo();
     tlRenderStrip();
-    $('tl-goal').textContent = tlGoalText(STAR_TIERS[tlCurIdx()]);
-    $('tl-res-tiles').textContent = '🔥 무한 격파 ' + r.hits + '회!';
-    $('tl-res-tier').innerHTML = '<span class="tl-res-tierstar">' + tlStarSvg('rainbow') + '</span>무한 기왓장 격파 · ' + (INF_DUR / 1000) + '초 · 오늘 ' + used + ' / ' + INF_DAILY_LIMIT + '회 사용';
+    $('tl-goal').textContent = '🔥 무한 격파 · ' + r.name + ' · 목표 ' + r.goal + '회 · 완파 보상: 방울 +' + r.reward + '개';
+    $('tl-res-tiles').textContent = r.cleared ? '💥 완파! ' + r.name + ' 격파!' : r.hits + ' / ' + r.goal + '회 · 아쉬워요!';
+    $('tl-res-tier').innerHTML = '<span class="tl-res-tierstar">' + tlStarSvg('rainbow') + '</span>'
+      + '무한 격파 · ' + r.name + ' · 목표 ' + r.goal + '회 · ' + (INF_DUR / 1000) + '초 · 오늘 ' + used + ' / ' + INF_DAILY_LIMIT + '회 사용';
     $('tl-res-score').innerHTML = '랭킹 점수 <b>' + r.score + '</b>점 <small>/ 100</small>';
-    $('tl-res-break').innerHTML = tlBrk('🔥 격파', r.hits, INF_FULL_HITS, 'shake')
+    $('tl-res-break').innerHTML = tlBrk('💥 격파', r.hits, r.goal, 'shake')
       + tlBrk('📳 흔들기', r.shakes, Math.max(1, r.hits), 'shake')
       + tlBrk('👆 연타', r.taps, Math.max(1, r.hits), 'tap');
-    $('tl-res-run').textContent = r.hits + '회 격파! (흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회) · ' + (INF_DUR / 1000) + '초';
+    $('tl-res-run').textContent = r.cleared
+      ? r.remainStr + '초 남기고 완파! · 흔들기 ' + r.shakes + '회 · 연타 ' + r.taps + '회 · 방울 +' + r.reward + '개 획득!'
+      : (INF_DUR / 1000) + '초 시간 종료 · ' + r.hits + ' / ' + r.goal + '회 · 방울 보상 없음 (다시 도전: 오늘 남은 ' + left + '회)';
     $('tl-res-rec').textContent = '무한 최고 ' + tlInfBest() + '점(' + tlInfBestHits() + '회) · 일반 최고 ' + tlScoreBest() + '점 · 오늘 남은 도전 ' + left + '회';
     var cel = $('tl-res-celebrate');
-    if (r.isNew) {
-      cel.textContent = '🔥 무한 격파 신기록! 랭킹 점수 ' + r.score + '점 (' + r.hits + '회 격파)';
+    if (r.cleared) {
+      var cb = tlInfClearBase(tlInfFindTarget(r.targetId) || INF_TARGETS[0]);
+      cel.textContent = (r.isNew ? '🔥 신기록! ' : '') + '💥 ' + r.name + ' 완파! 방울 +' + r.reward + '개 획득 · 랭킹 ' + r.score + '점 (기본 ' + cb + ' + 속도 ' + (r.score - cb) + ')';
       cel.classList.add('show');
     } else {
       cel.classList.remove('show');
@@ -6441,7 +6613,10 @@
     res.classList.remove('tl-pop'); void res.offsetWidth; res.classList.add('tl-pop');
     $('tl-start').classList.add('hide');
     $('tl-start').textContent = '도전 시작! (' + (TL_DUR / 1000) + '초)';
-    $('tl-status').textContent = r.hits > 0 ? '🔥 무한 격파 ' + r.hits + '회! 랭킹 점수 ' + r.score + '점!' : '아쉽다! 한 번도 격파하지 못했어요!';
+    $('tl-status').textContent = r.cleared
+      ? '💥 완파!! ' + r.name + ' 격파! 방울 +' + r.reward + '개 획득!'
+      : '⏰ 시간 종료! ' + r.hits + ' / ' + r.goal + '회 · 아쉬워요!';
+    if (typeof rewRenderBar === 'function') rewRenderBar();
   }
 
   function initTileUI(){
@@ -6466,6 +6641,11 @@
         var im1 = new Image(); im1.src = STAR_TIERS[i].wholeImg;
         var im2 = new Image(); im2.src = STAR_TIERS[i].brokenImg;
       }
+      // 🔥 무한 격파 6종 타겟 이미지 쌍 미리 불러오기
+      for (var j = 0; j < INF_TARGETS.length; j++) {
+        var im3 = new Image(); im3.src = INF_TARGETS[j].whole;
+        var im4 = new Image(); im4.src = INF_TARGETS[j].broken;
+      }
     }
     var idx = tlCurIdx(), tier = STAR_TIERS[idx];
     $('tl-goal').textContent = tlGoalText(tier);
@@ -6481,6 +6661,7 @@
     tlRenderStrip();
     tlRenderPromo();
     updateTileUI();
+    tlInfIdlePreview();
   }
 
   // ================= v2.8 신규: 🎰 방울 777 슬롯 (slot-) =================
