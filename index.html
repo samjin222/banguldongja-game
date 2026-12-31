@@ -704,6 +704,7 @@
   .rw-badge.locked{opacity:.72;cursor:default}
   .rw-badge.owned{background:linear-gradient(150deg,rgba(232,193,104,.22),rgba(17,26,48,.9));border-color:rgba(232,193,104,.6);box-shadow:0 0 14px rgba(232,193,104,.14)}
   .rw-badge.owned .rw-badge-emoji{filter:none;opacity:1}
+  .rw-gold7{font-size:24px;letter-spacing:1px}
   .rw-badge.owned .rw-badge-title{color:var(--gold-l)}
   .rw-badge.owned .rw-badge-cond{color:#d8c48c}
   .rw-badge.equipped{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,193,104,.35), 0 0 18px rgba(232,193,104,.3)}
@@ -1024,7 +1025,7 @@
 
     <button class="pick-card" data-go="slot">
       <span class="ico">🎰</span>
-      <span><b>방울 777 슬롯</b><small>방울을 코인으로 바꿔 돌리는 오락 전용 3릴 슬롯!</small></span>
+      <span><b>방울 <span class="slot-gold7">777</span> 슬롯</b><small>방울을 코인으로 바꿔 돌리는 오락 전용 3릴 슬롯!</small></span>
       <span class="arrow">›</span>
     </button>
 
@@ -1676,13 +1677,13 @@
   <section id="scr-slot" class="screen hide">
     <div class="head-row">
       <button class="back" data-go="home" aria-label="뒤로">←</button>
-      <h2>🎰 방울 777 슬롯</h2>
+      <h2>🎰 방울 <span class="slot-gold7">777</span> 슬롯</h2>
     </div>
 
     <div class="slot-cabinet" id="slot-cabinet">
       <div class="slot-marquee" aria-hidden="true"></div>
       <div class="slot-cab-top">
-        <span class="slot-cab-title">BANGUL 777</span>
+        <span class="slot-cab-title">BANGUL <span class="slot-gold7">777</span></span>
         <span class="slot-cab-sub">오락 전용 · 방울로 바꾼 코인으로만 즐겨요</span>
       </div>
       <div class="slot-stats-main">
@@ -1738,7 +1739,7 @@
   <div class="slot-jp-card">
     <div class="slot-jp-kicker">JACKPOT</div>
     <div class="slot-jp-seven" aria-hidden="true"><span class="slot-gold7">7</span><span class="slot-gold7">7</span><span class="slot-gold7">7</span></div>
-    <div class="slot-jp-title">럭키 777!</div>
+    <div class="slot-jp-title">럭키 <span class="slot-gold7">777</span>!</div>
     <div class="slot-jp-pay" id="slot-jp-pay">오락 코인 +0개</div>
     <div class="slot-jp-lines" id="slot-jp-lines"></div>
     <button class="slot-jp-close" id="slot-jp-close" type="button">신난다! 계속 놀기</button>
@@ -5180,7 +5181,7 @@
     { id:'tile10',        emoji:'👊', title:'파워 손목', cond:'한 방에 기왓장 10장 이상 격파' },
     { id:'tile50',        img:'tile-stack.png', title:'기왓장 장인', cond:'기왓장 누적 50장 격파' },
     { id:'slot_first',    emoji:'🎰', title:'슬롯 첫걸음', cond:'슬롯 10회 스핀 또는 첫 777 잭팟' },
-    { id:'slot_777',      emoji:'7️⃣', title:'777 대박왕', cond:'777 잭팟 1회 달성' },
+    { id:'slot_777',      gold7:true, emoji:'7️⃣', title:'777 대박왕', cond:'777 잭팟 1회 달성' },
     { id:'rich50',        emoji:'💰', title:'방울 부자', cond:'방울 누적 50개 이상 모으기' }
   ];
 
@@ -5195,12 +5196,14 @@
     // 글자만 들어가는 곳(랭킹 제목·공유 문구 등)용 — 이미지 아이콘 칭호는 이모지 없이 이름만
     var b = rewBadgeDef(load('bd_rew_title', ''));
     if (!b) return '방울 입문자';
+    if (b.gold7) return '777 ' + b.title;
     return b.img ? b.title : (b.emoji + ' ' + b.title);
   }
   function rewTitleHtml(){
     // 화면 표시용 — 칭호 이름 앞 작은 아이콘도 뱃지 카드와 같은 이미지(tile-stack.png 등)로 통일
     var b = rewBadgeDef(load('bd_rew_title', ''));
     if (!b) return '방울 입문자';
+    if (b.gold7) return '<span class="slot-gold7 rw-gold7">777</span> ' + b.title;
     return (b.img ? '<img class="rw-title-ico" src="' + b.img + '" alt=""> ' : (b.emoji + ' ')) + b.title;
   }
   function rewUnlock(id, out){
@@ -5346,7 +5349,7 @@
     rewRenderScreen();
     rewRenderBar();
     var b = rewBadgeDef(id);
-    toast('🏅 칭호 장착: ' + (b ? (b.img ? b.title : b.emoji + ' ' + b.title) : id));
+    toast('🏅 칭호 장착: ' + (b ? (b.gold7 ? '777 ' + b.title : (b.img ? b.title : b.emoji + ' ' + b.title)) : id));
   }
 
   function rewRenderBar(){
@@ -5409,7 +5412,9 @@
       card.type = 'button';
       if (!owned) card.disabled = true;
       var emWrap = el('span', 'rw-badge-emoji');
-      if (b.img) {
+      if (b.gold7) {
+        emWrap.innerHTML = '<span class="slot-gold7 rw-gold7">777</span>';
+      } else if (b.img) {
         var bImg = document.createElement('img');
         bImg.className = 'rw-badge-img';
         bImg.src = b.img;
@@ -6899,6 +6904,12 @@
     el.textContent = text;
     el.className = 'slot-msg' + (tone ? ' ' + tone : '');
   }
+  function slotMsgHtml(html, tone){
+    var el = slotDom('slot-msg');
+    if (!el) return;
+    el.innerHTML = html;
+    el.className = 'slot-msg' + (tone ? ' ' + tone : '');
+  }
   function slotClearTick(){
     if (slotState.tickTimer) { try { clearInterval(slotState.tickTimer); } catch(e){} slotState.tickTimer = null; }
   }
@@ -7141,7 +7152,7 @@
   }
   function slotWinText(res){
     if (!res || !res.win) return '아쉬워요! 다음 판엔 될지도 몰라요 🍀';
-    if (res.isJackpot) return '7️⃣7️⃣7️⃣ 럭키 잭팟!! ' + res.mult + '배 · +' + slotComma(res.payout) + ' 코인';
+    if (res.isJackpot) return '<span class="slot-gold7" style="font-size:1.1em">777</span> 럭키 잭팟!! ' + res.mult + '배 · +' + slotComma(res.payout) + ' 코인';
     return slotRep(res.emoji, res.kind === 'cherry2' ? 2 : 3) + ' ' + res.mult + '배! +' + slotComma(res.payout) + ' 코인';
   }
   function slotShowJackpot(outcome, bet){
@@ -7164,7 +7175,10 @@
       for (var i = 0; i < 36; i++) {
         var p = document.createElement('span');
         p.className = 'slot-jp-part' + (i % 3 === 0 ? ' is-emoji' : '');
-        if (i % 3 === 0) p.textContent = emojis[i % emojis.length];
+        if (i % 3 === 0) {
+          if (emojis[i % emojis.length] === '7️⃣') p.innerHTML = '<span class="slot-gold7">7</span>';
+          else p.textContent = emojis[i % emojis.length];
+        }
         p.style.left = Math.round(Math.random() * 100) + '%';
         p.style.setProperty('--drift', Math.round((Math.random() * 160) - 80) + 'px');
         p.style.setProperty('--dur', (2.2 + Math.random() * 2.2).toFixed(2) + 's');
@@ -7198,7 +7212,7 @@
     slotRender();
     if (res.win) {
       slotSetWindowState(res.isJackpot ? 'jackpot' : (res.tier === 'big' ? 'big' : 'winning'), res);
-      slotMsg(slotWinText(res), res.isJackpot ? 'jackpot' : 'win');
+      slotMsgHtml(slotWinText(res), res.isJackpot ? 'jackpot' : 'win');
       if (res.isJackpot) slotSfx('jackpot');
       else if (res.tier === 'big') slotSfx('bigwin');
       else slotSfx('win');
