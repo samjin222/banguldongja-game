@@ -1530,7 +1530,7 @@
     </div>
 
     <div class="panel">
-      <div class="label">칠성방울 7칸 스탬프 <span class="hint">하루 1칸씩!</span></div>
+      <div class="label">칠성방울 7칸 스탬프 <span class="hint">하루 1칸씩 · 하루 놓치면 처음부터!</span></div>
       <div class="rw-stamps" id="rw-stamps"></div>
       <div class="rw-stat-row">
         <span class="rw-stat" id="rw-streak">연속 0일 출석</span>
@@ -1554,6 +1554,7 @@
         <li><span>연속 3일 · 7일 출석</span><b>+3 · +7</b></li>
       </ul>
       <p class="note">나중에 방울동자 유료 오픈 시 할인 쿠폰 교환 기능과 연결될 예정이에요.</p>
+      <p class="note">하루라도 연속 출석을 놓치면 칠성방울 스탬프판이 0부터 다시 시작돼요.</p>
     </div>
 
     <div class="panel">
@@ -5294,6 +5295,8 @@
     var todayJ = jdn(t.y, t.m, t.d);
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(load('bd_rew_last_date', ''));
     var cont = !!m && jdn(+m[1], +m[2], +m[3]) === todayJ - 1;
+    var broke = !!m && !cont && stamps > 0;   // 연속이 끊기면 스탬프판을 0부터 다시
+    if (broke) stamps = 0;
     var streak = cont ? rewNum('bd_rew_streak') + 1 : 1;
     save('bd_rew_streak', String(streak));
     save('bd_rew_last_date', today);
@@ -5329,6 +5332,8 @@
     if (cycleDone) {
       toast('🎉 칠성방울 7칸 완성! 보너스 +10 방울 (총 ' + rewNum('bd_rew_pts') + '개)');
       if (out.badges.length) setTimeout(function(){ toast('🏅 새 칭호: ' + rewBadgeNames(out.badges)); }, 1900);
+    } else if (broke) {
+      rewToastRewards(out, '✅ 출석 도장! 연속이 끊겨 1일차부터 다시 시작해요');
     } else {
       rewToastRewards(out, '✅ 오늘 출석 도장!');
     }
