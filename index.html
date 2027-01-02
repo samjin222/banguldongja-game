@@ -920,6 +920,11 @@
   .slot-auto-btn.on{background:linear-gradient(180deg,rgba(232,193,104,.32),rgba(232,193,104,.1));border-color:var(--gold);color:#fff3c9;box-shadow:0 0 18px rgba(232,193,104,.34)}
   .slot-auto-btn:active{transform:scale(.97)}
   .slot-bet-hint{margin:8px 2px 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.35}
+  .snd-bar{display:flex;justify-content:flex-end;margin:0 0 8px}
+  .snd-toggle{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(17,26,48,.88);color:var(--gold-l);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .snd-toggle.is-off{color:var(--muted);border-color:rgba(167,184,224,.22);background:rgba(11,19,39,.7)}
+  .snd-toggle:active{transform:scale(.95)}
+  .head-row .snd-toggle{margin-left:auto}
 
   .slot-char-panel{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:12px;overflow:hidden}
   .slot-mascot{position:relative;width:78px;height:78px;flex:none;--m1:#e8eefb;--m2:#8fa0c2;--m3:#ffe9b0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .2s ease}
@@ -1073,6 +1078,7 @@
 
   <!-- 홈 -->
   <section id="scr-home" class="screen">
+    <div class="snd-bar"><button class="snd-toggle" type="button" data-sound-toggle aria-pressed="true">🔊 소리 켜짐</button></div>
     <div class="strip" id="today-strip"></div>
 
     <!-- 내 방울함 요약 바 -->
@@ -1758,6 +1764,7 @@
     <div class="head-row">
       <button class="back" data-go="home" aria-label="뒤로">←</button>
       <h2>🎰 방울 <span class="slot-gold7">777</span> 슬롯</h2>
+      <button class="snd-toggle" type="button" data-sound-toggle aria-pressed="true">🔊 소리</button>
     </div>
 
     <div class="slot-cabinet" id="slot-cabinet">
@@ -2146,6 +2153,7 @@
   // ---------- 소리 ----------
   var actx = null;
   function chime(){
+    if (!bdSoundOn()) return;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -4017,7 +4025,32 @@
       return actx;
     } catch(e){ return null; }
   }
+  var BD_SOUND_KEY = 'bd_global_sound';
+  function bdSoundOn(){ return load(BD_SOUND_KEY, '1') !== '0'; }
+  function bdSyncSoundBtns(){
+    var on = bdSoundOn();
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var btns = document.querySelectorAll('[data-sound-toggle]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.classList.toggle('is-off', !on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? (b.closest && b.closest('.head-row') ? '🔊 소리' : '🔊 소리 켜짐') : (b.closest && b.closest('.head-row') ? '🔇 음소거' : '🔇 소리 꺼짐');
+    }
+  }
+  function bdToggleSound(){
+    var next = !bdSoundOn();
+    save(BD_SOUND_KEY, next ? '1' : '0');
+    bdSyncSoundBtns();
+    toast(next ? '🔊 소리가 켜졌어요!' : '🔇 소리가 꺼졌어요 (전체 음소거)');
+  }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-sound-toggle]') : null;
+    if (btn) bdToggleSound();
+  });
+  bdSyncSoundBtns();
   function withAudio(fn){
+    if (!bdSoundOn()) return;
     var ctx = audioCtx(); if (!ctx) return;
     if (ctx.state === 'suspended' && ctx.resume) {
       ctx.resume().then(function(){ try { fn(ctx); } catch(e){} }, function(){});
