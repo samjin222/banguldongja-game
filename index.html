@@ -920,6 +920,85 @@
   .slot-auto-btn.on{background:linear-gradient(180deg,rgba(232,193,104,.32),rgba(232,193,104,.1));border-color:var(--gold);color:#fff3c9;box-shadow:0 0 18px rgba(232,193,104,.34)}
   .slot-auto-btn:active{transform:scale(.97)}
   .slot-bet-hint{margin:8px 2px 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.35}
+
+  .slot-char-panel{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:12px;overflow:hidden}
+  .slot-mascot{position:relative;width:78px;height:78px;flex:none;--m1:#e8eefb;--m2:#8fa0c2;--m3:#ffe9b0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .2s ease}
+  .slot-mascot:active{transform:scale(.96)}
+  .slot-mascot.lv1{--m1:#eef3ff;--m2:#8ea0c4;--m3:#ffe9b0}
+  .slot-mascot.lv2{--m1:#fff1c2;--m2:#e2a232;--m3:#ff9ad0}
+  .slot-mascot.lv3{--m1:#fff9de;--m2:#efb01c;--m3:#fff3c4}
+  .slot-mascot.lv4{--m1:#e2d7ff;--m2:#5b3fc4;--m3:#8fd6ff}
+  .slot-mascot.lv5{--m1:#ffffff;--m2:#ff9ad0;--m3:#ffe89a}
+  .slot-mascot-aura{position:absolute;inset:-22%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease}
+  .slot-mascot.lv3 .slot-mascot-aura{opacity:1;background:radial-gradient(circle,rgba(255,214,110,.55),rgba(255,214,110,0) 68%);animation:slotAuraPulse 1.8s ease-in-out infinite alternate}
+  .slot-mascot.lv4 .slot-mascot-aura{opacity:1;background:radial-gradient(circle,rgba(140,120,255,.62),rgba(120,170,255,0) 68%);animation:slotAuraPulse 1.6s ease-in-out infinite alternate}
+  .slot-mascot.lv5 .slot-mascot-aura{opacity:1;background:conic-gradient(from 0deg,rgba(255,214,110,.62),rgba(255,150,220,.62),rgba(130,200,255,.62),rgba(130,255,200,.62),rgba(255,214,110,.62));filter:blur(7px);animation:slotAuraSpin 4s linear infinite}
+  @keyframes slotAuraPulse{from{transform:scale(.9);opacity:.65}to{transform:scale(1.08);opacity:1}}
+  @keyframes slotAuraSpin{to{transform:rotate(360deg)}}
+  .slot-mascot-svg{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));animation:slotMascotIdle 2.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes slotMascotIdle{from{transform:translateY(0) rotate(-1.5deg) scale(1)}to{transform:translateY(-2.5px) rotate(1.5deg) scale(1.015)}}
+  .slot-mascot .m-stop1{stop-color:var(--m1)}
+  .slot-mascot .m-stop2{stop-color:var(--m2)}
+  .slot-mascot .m-stop3{stop-color:var(--m3)}
+  /* 기본은 숨김 → 단계별로 켜지는 장식 */
+  .slot-mascot .m-crown,.slot-mascot .m-ribbon,.slot-mascot .m-wings,.slot-mascot .m-halo,.slot-mascot .m-sparkles,.slot-mascot .m-starry,.slot-mascot .m-collar,.slot-mascot .slot-mascot-stars{display:none}
+  .slot-mascot .m-eyes-happy,.slot-mascot .m-mouth-open{display:none}
+  .slot-mascot.lv2 .m-ribbon{display:block}
+  .slot-mascot.lv3 .m-crown,.slot-mascot.lv3 .m-sparkles{display:block}
+  .slot-mascot.lv4 .m-crown,.slot-mascot.lv4 .m-sparkles,.slot-mascot.lv4 .m-wings,.slot-mascot.lv4 .slot-mascot-stars,.slot-mascot.lv4 .m-starry{display:block}
+  .slot-mascot.lv5 .m-crown,.slot-mascot.lv5 .m-sparkles,.slot-mascot.lv5 .m-wings,.slot-mascot.lv5 .m-halo,.slot-mascot.lv5 .slot-mascot-stars,.slot-mascot.lv5 .m-starry,.slot-mascot.lv5 .m-collar{display:block}
+  .slot-mascot.lv5{--wscale:1.14}
+  .slot-mascot.lv4{--wscale:1}
+  .slot-mascot.lv5 .m-wings{filter:drop-shadow(0 0 6px rgba(255,230,150,.85))}
+  .slot-mascot.lv5 .m-crown{transform:scale(1.12);transform-origin:60px 26px;filter:drop-shadow(0 0 5px rgba(255,220,130,.8))}
+  .slot-mascot.lv4 .m-wings{filter:drop-shadow(0 0 5px rgba(140,200,255,.7))}
+  .slot-mascot.lv4 .m-crown{filter:drop-shadow(0 0 4px rgba(160,210,255,.7))}
+  /* 숨쉬기·깜빡임·반짝임·날갯짓·후광 회전 */
+  .slot-mascot .m-eyes{transform-box:fill-box;transform-origin:center;animation:slotBlink 4.4s ease-in-out infinite}
+  @keyframes slotBlink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+  .slot-mascot .m-sp1{transform-box:fill-box;transform-origin:center;animation:slotTwinkle 1.2s ease-in-out infinite alternate}
+  .slot-mascot .m-sp2{transform-box:fill-box;transform-origin:center;animation:slotTwinkle 1.0s ease-in-out .35s infinite alternate}
+  .slot-mascot .m-sp3{transform-box:fill-box;transform-origin:center;animation:slotTwinkle 1.4s ease-in-out .7s infinite alternate}
+  @keyframes slotTwinkle{from{transform:scale(.55) rotate(0deg);opacity:.45}to{transform:scale(1.15) rotate(22deg);opacity:1}}
+  .slot-mascot .m-star-dot{transform-box:fill-box;transform-origin:center;animation:slotTwinkle 1.8s ease-in-out infinite alternate}
+  .slot-mascot .m-star-dot:nth-of-type(2n){animation-delay:.5s}
+  .slot-mascot .m-star-dot:nth-of-type(3n){animation-delay:.9s}
+  .slot-mascot.lv4 .m-wings,.slot-mascot.lv5 .m-wings{transform-box:view-box;transform-origin:60px 70px;animation:slotWingFlap 1.9s ease-in-out infinite alternate}
+  @keyframes slotWingFlap{from{transform:rotate(-3deg) scale(calc(var(--wscale,1) * .98))}to{transform:rotate(3deg) scale(calc(var(--wscale,1) * 1.06))}}
+  .slot-mascot.lv5 .m-halo{transform-box:view-box;transform-origin:60px 60px;animation:slotStarsOrbit 14s linear infinite}
+  .slot-mascot-stars{position:absolute;inset:-12%;z-index:2;pointer-events:none;animation:slotStarsOrbit 5.5s linear infinite}
+  .slot-mascot.lv5 .slot-mascot-stars{animation-duration:4s}
+  .slot-mascot-stars i{position:absolute;font-style:normal;font-size:11px;line-height:1;color:#fff6c9;text-shadow:0 0 8px rgba(255,220,120,.9)}
+  .slot-mascot.lv4 .slot-mascot-stars i{color:#d7ecff;text-shadow:0 0 8px rgba(140,200,255,.95)}
+  .slot-mascot.lv5 .slot-mascot-stars i{font-size:12.5px;color:#fff;text-shadow:0 0 9px rgba(255,200,240,.95)}
+  .slot-mascot-stars i:nth-child(1){top:0;left:50%}
+  .slot-mascot-stars i:nth-child(2){bottom:5%;left:1%}
+  .slot-mascot-stars i:nth-child(3){bottom:5%;right:1%}
+  @keyframes slotStarsOrbit{to{transform:rotate(360deg)}}
+  /* 기쁨 표정 & 리액션 */
+  .slot-mascot.is-happy .m-eyes,.slot-mascot.is-jackpot .m-eyes,.slot-mascot.is-free .m-eyes{display:none}
+  .slot-mascot.is-happy .m-eyes-happy,.slot-mascot.is-jackpot .m-eyes-happy,.slot-mascot.is-free .m-eyes-happy{display:block}
+  .slot-mascot.is-happy .m-mouth,.slot-mascot.is-jackpot .m-mouth,.slot-mascot.is-free .m-mouth{display:none}
+  .slot-mascot.is-happy .m-mouth-open,.slot-mascot.is-jackpot .m-mouth-open,.slot-mascot.is-free .m-mouth-open{display:block}
+  .slot-mascot.is-happy{animation:slotMascotJump .55s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes slotMascotJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.08) rotate(-5deg)}70%{transform:translateY(0) scale(.96)}100%{transform:translateY(0) scale(1)}}
+  .slot-mascot.is-free{animation:slotMascotJump .6s ease 2}
+  .slot-mascot.is-jackpot{animation:slotMascotParty .42s ease-in-out 5 alternate}
+  @keyframes slotMascotParty{from{transform:translateY(0) rotate(-8deg) scale(1)}to{transform:translateY(-13px) rotate(8deg) scale(1.12)}}
+  .slot-mascot.is-up{animation:slotMascotUp .8s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes slotMascotUp{0%{transform:scale(.66) rotate(-14deg);filter:brightness(2.4)}55%{transform:scale(1.24) rotate(8deg);filter:brightness(1.6)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+  .slot-char-info{flex:1;min-width:0}
+  .slot-char-name{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--gold-l);line-height:1.25}
+  .slot-char-name b{font-size:12px;font-weight:900;color:#1a1305;background:linear-gradient(180deg,#ffe083,#dbaa45);border-radius:999px;padding:1px 7px;letter-spacing:.02em}
+  .slot-char-sub{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px;word-break:keep-all}
+  .slot-char-dots{display:flex;gap:3px;margin-top:4px}
+  .slot-char-dots i{width:14px;height:4px;border-radius:999px;background:rgba(167,184,224,.22);transition:background .25s ease}
+  .slot-char-dots i.on{background:linear-gradient(90deg,#e8b23a,#ffe89a);box-shadow:0 0 6px rgba(255,214,110,.7)}
+  .slot-char-btn{flex:none;min-width:88px;min-height:52px;padding:4px 8px;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(232,193,104,.3),rgba(232,193,104,.08));color:#fff3c9;font:inherit;font-size:13px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 16px rgba(232,193,104,.25);transition:transform .1s ease,opacity .15s ease}
+  .slot-char-btn small{font-size:10.5px;font-weight:700;color:#ffe6b0;white-space:nowrap}
+  .slot-char-btn:active{transform:scale(.96)}
+  .slot-char-btn[disabled]{opacity:.55;cursor:default;box-shadow:none;border-color:var(--line-soft);background:rgba(11,19,39,.8);color:var(--muted)}
+  .slot-char-btn[disabled] small{color:var(--muted)}
   .slot-paytable{background:rgba(17,26,48,.76);border:1px solid var(--line-soft);border-radius:16px;margin-bottom:12px;overflow:hidden}
   .slot-paytable summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;font-size:14px;font-weight:700;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   .slot-paytable summary::-webkit-details-marker{display:none}
@@ -1702,6 +1781,122 @@
         <div class="slot-stat-mini"><span>최고 당첨</span><b id="slot-best">0</b></div>
         <div class="slot-stat-mini"><span>잭팟 횟수</span><b id="slot-jackpots">0</b></div>
       </div>
+    </div>
+
+    <!-- 🛎 방울 동자(마스코트) — 관상용 업글 패널 (Lv1~Lv5) -->
+    <div class="panel slot-char-panel" id="slot-char-panel">
+      <div class="slot-mascot lv1" id="slot-mascot" role="img" aria-label="방울 동자 Lv.1 아기 방울 — 누르면 기뻐해요">
+        <div class="slot-mascot-aura" aria-hidden="true"></div>
+        <div class="slot-mascot-stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
+        <svg viewBox="0 0 120 126" class="slot-mascot-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="slotScBody" cx="38%" cy="28%" r="82%">
+              <stop offset="0%" class="m-stop1"></stop>
+              <stop offset="62%" class="m-stop1"></stop>
+              <stop offset="100%" class="m-stop2"></stop>
+            </radialGradient>
+            <linearGradient id="slotScAccent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffbe8"></stop>
+              <stop offset="100%" class="m-stop3"></stop>
+            </linearGradient>
+            <linearGradient id="slotScWing" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".96"></stop>
+              <stop offset="100%" class="m-stop3" stop-opacity=".6"></stop>
+            </linearGradient>
+            <linearGradient id="slotScClapper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffbe8"></stop>
+              <stop offset="100%" class="m-stop2"></stop>
+            </linearGradient>
+          </defs>
+          <!-- 후광(Lv5) -->
+          <g class="m-halo">
+            <circle cx="60" cy="60" r="49" fill="none" stroke="url(#slotScAccent)" stroke-width="2.6" stroke-dasharray="6 7" stroke-linecap="round"></circle>
+            <circle cx="60" cy="60" r="55" fill="none" stroke="url(#slotScAccent)" stroke-width="1.1" stroke-opacity=".55"></circle>
+          </g>
+          <!-- 날개(Lv4+) -->
+          <g class="m-wings">
+            <path d="M36 60 C15 38 6 60 19 71 C11 85 29 90 41 79 Z" fill="url(#slotScWing)" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"></path>
+            <path d="M84 60 C105 38 114 60 101 71 C109 85 91 90 79 79 Z" fill="url(#slotScWing)" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"></path>
+            <path d="M30 66 C20 58 14 64 20 71" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M90 66 C100 58 106 64 100 71" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"></path>
+          </g>
+          <!-- 몸통(방울) -->
+          <circle cx="60" cy="62" r="37" fill="url(#slotScBody)" stroke="#1a1305" stroke-opacity=".3" stroke-width="2"></circle>
+          <path d="M25 66 Q60 78 95 66" fill="none" stroke="#1a1305" stroke-opacity=".28" stroke-width="2.2"></path>
+          <path d="M25 70 Q60 82 95 70" fill="none" stroke="#1a1305" stroke-opacity=".16" stroke-width="1.4"></path>
+          <ellipse cx="43" cy="43" rx="13" ry="8" fill="#ffffff" fill-opacity=".30" transform="rotate(-28 43 43)"></ellipse>
+          <ellipse cx="60" cy="93" rx="12" ry="5" fill="#1b1430" fill-opacity=".62"></ellipse>
+          <ellipse cx="70" cy="84" rx="15" ry="6" fill="#000000" fill-opacity=".12"></ellipse>
+          <!-- 별무늬(Lv4+) -->
+          <g class="m-starry" fill="#ffffff" fill-opacity=".85">
+            <path class="m-star-dot" d="M40 47 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4-3.2 -3.2-1.4 3.2-1.4z"></path>
+            <path class="m-star-dot" d="M82 44 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2-2.8 -2.8-1.2 2.8-1.2z"></path>
+            <circle class="m-star-dot" cx="52" cy="84" r="1.5"></circle>
+            <circle class="m-star-dot" cx="72" cy="82" r="1.2"></circle>
+            <circle class="m-star-dot" cx="37" cy="79" r="1.1"></circle>
+            <circle class="m-star-dot" cx="86" cy="80" r="1.3"></circle>
+            <circle class="m-star-dot" cx="60" cy="40" r="1.3"></circle>
+          </g>
+          <!-- 깃(천사 옷깃, Lv5) -->
+          <g class="m-collar">
+            <path d="M42 87 Q60 97 78 87" fill="none" stroke="url(#slotScAccent)" stroke-width="3.4" stroke-linecap="round"></path>
+            <circle cx="60" cy="93" r="3.4" fill="#ff7aa8" stroke="#fff6c9" stroke-width="1.2"></circle>
+          </g>
+          <!-- 꼭지 고리 -->
+          <circle cx="60" cy="17.5" r="6.2" fill="none" stroke="url(#slotScAccent)" stroke-width="3.8"></circle>
+          <circle cx="60" cy="17.5" r="2.6" fill="#fffbe8" fill-opacity=".55"></circle>
+          <!-- 볼터치 -->
+          <ellipse cx="37.5" cy="70.5" rx="5.2" ry="3" fill="#ff8fb8" fill-opacity=".55"></ellipse>
+          <ellipse cx="82.5" cy="70.5" rx="5.2" ry="3" fill="#ff8fb8" fill-opacity=".55"></ellipse>
+          <!-- 눈(깜빡임) / 웃는 눈 -->
+          <g class="m-eyes">
+            <ellipse cx="47" cy="61" rx="4.8" ry="5.9" fill="#1b1430"></ellipse>
+            <ellipse cx="73" cy="61" rx="4.8" ry="5.9" fill="#1b1430"></ellipse>
+            <circle cx="48.7" cy="58.6" r="1.8" fill="#ffffff"></circle>
+            <circle cx="74.7" cy="58.6" r="1.8" fill="#ffffff"></circle>
+            <circle cx="45.4" cy="63.4" r="0.9" fill="#ffffff" fill-opacity=".7"></circle>
+            <circle cx="71.4" cy="63.4" r="0.9" fill="#ffffff" fill-opacity=".7"></circle>
+          </g>
+          <g class="m-eyes-happy" fill="none" stroke="#1b1430" stroke-width="3" stroke-linecap="round">
+            <path d="M41.5 63 Q47 55.5 52.5 63"></path>
+            <path d="M67.5 63 Q73 55.5 78.5 63"></path>
+          </g>
+          <!-- 입 -->
+          <path class="m-mouth" d="M54 71.5 Q60 77 66 71.5" fill="none" stroke="#1b1430" stroke-width="2.6" stroke-linecap="round"></path>
+          <path class="m-mouth-open" d="M52.5 70 Q60 83 67.5 70 Z" fill="#3a1830" stroke="#1b1430" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path class="m-mouth-open" d="M55.5 74.5 Q60 78 64.5 74.5 Q60 76.5 55.5 74.5 Z" fill="#ff8fb8"></path>
+          <!-- 방울 추 -->
+          <circle cx="60" cy="95" r="5.4" fill="url(#slotScClapper)" stroke="#1a1305" stroke-opacity=".24" stroke-width="1.5"></circle>
+          <circle cx="58.2" cy="93.4" r="1.6" fill="#ffffff" fill-opacity=".7"></circle>
+          <!-- 왕관(Lv3+) -->
+          <g class="m-crown">
+            <path d="M40 27 L48.5 10.5 L60 21.5 L71.5 10.5 L80 27 Z" fill="url(#slotScAccent)" stroke="#8a5a12" stroke-width="1.7" stroke-linejoin="round"></path>
+            <circle cx="60" cy="20.5" r="3" fill="#ff7aa8" stroke="#fff6c9" stroke-width="0.9"></circle>
+            <circle cx="43" cy="23.5" r="1.9" fill="#fff6c9"></circle>
+            <circle cx="77" cy="23.5" r="1.9" fill="#fff6c9"></circle>
+          </g>
+          <!-- 리본(Lv2 전용) -->
+          <g class="m-ribbon">
+            <path d="M60 32 L43.5 24.5 L49 38.5 Z" fill="#ff8ec8" stroke="#c43f86" stroke-width="0.9" stroke-linejoin="round"></path>
+            <path d="M60 32 L76.5 24.5 L71 38.5 Z" fill="#ff8ec8" stroke="#c43f86" stroke-width="0.9" stroke-linejoin="round"></path>
+            <path d="M56 33 L51 44 M64 33 L69 44" stroke="#ff8ec8" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="60" cy="32" r="4" fill="#ffd76a" stroke="#8a5a12" stroke-width="1"></circle>
+            <circle cx="58.8" cy="30.8" r="1.2" fill="#fffbe8"></circle>
+          </g>
+          <!-- 반짝이(Lv3+) -->
+          <g class="m-sparkles" fill="#fff6c9">
+            <path class="m-sp1" d="M21 34 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2-5.4 -5.4-2.2 5.4-2.2z"></path>
+            <path class="m-sp2" d="M100 26 l1.7 4.2 4.2 1.7 -4.2 1.7 -1.7 4.2 -1.7-4.2 -4.2-1.7 4.2-1.7z"></path>
+            <path class="m-sp3" d="M98 86 l1.5 3.7 3.7 1.5 -3.7 1.5 -1.5 3.7 -1.5-3.7 -3.7-1.5 3.7-1.5z"></path>
+          </g>
+        </svg>
+      </div>
+      <div class="slot-char-info">
+        <div class="slot-char-name"><span id="slot-char-title">아기 방울</span><b id="slot-char-lv">Lv.1</b></div>
+        <div class="slot-char-sub" id="slot-char-sub">관상용 친구 · 코인으로 업글하면 모습이 바뀌어요!</div>
+        <div class="slot-char-dots" id="slot-char-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button class="slot-char-btn" id="slot-char-up" type="button"><span>업글</span><small>500 코인</small></button>
     </div>
 
     <div class="panel slot-control-panel">
@@ -6696,6 +6891,16 @@
   // 확률·배당·환전·베팅 설정은 아래 SLOT_CFG 하나만 고치면 전체에 반영됩니다.
   // 기대 환수율(RTP) = Σ(3개 일치 확률 × 배당) + (체리 정확히 2개 확률 × 2) ≈ 94.1%
   var SLOT_CFG = {
+    // 관상용 미니 캐릭터(방울 동자) — 기존 3릴 코인으로 업글, 성능 효과 없음
+    char: {
+      levels: [
+        { lv:1, title:'아기 방울',   cost:0 },
+        { lv:2, title:'반짝 방울',   cost:500 },
+        { lv:3, title:'황금 방울',   cost:2000 },
+        { lv:4, title:'별빛 방울',   cost:10000 },
+        { lv:5, title:'천상의 방울', cost:100000 }
+      ]
+    },
     keys: {
       coins: 'bd_slot_coins',
       welcome: 'bd_slot_welcome',
@@ -6703,6 +6908,7 @@
       spins: 'bd_slot_spins',
       best: 'bd_slot_best',
       jackpots: 'bd_slot_jackpots',
+      charLv: 'bd_slot_char_lv',
       jackpotBonus: 'bd_slot_jackpot_bonus'
     },
     welcomeCoins: 10,
@@ -7020,6 +7226,54 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
+  // ────────── 미니 캐릭터(방울 동자) — 관상용 업글 ──────────
+  function slotCharLevels(){ return SLOT_CFG.char.levels; }
+  function slotCharLv(){
+    var n = parseInt(load(SLOT_CFG.keys.charLv, '1'), 10);
+    var max = slotCharLevels().length;
+    if (!(n >= 1)) n = 1;
+    return Math.min(max, n);
+  }
+  function slotCharInfo(lv){
+    var arr = slotCharLevels();
+    lv = Math.max(1, Math.min(arr.length, parseInt(lv, 10) || 1));
+    return arr[lv - 1];
+  }
+  function slotCharNext(lv){
+    var arr = slotCharLevels();
+    return lv < arr.length ? arr[lv] : null;
+  }
+  function slotCharUpgrade(){
+    var lv = slotCharLv(), next = slotCharNext(lv);
+    if (!next) { toast('방울 동자는 이미 최고 단계예요! 👑'); return { ok:false, reason:'max' }; }
+    var cost = Math.max(0, next.cost || 0), coins = slotCoins();
+    if (coins < cost) {
+      toast('코인이 부족해요! (필요 ' + slotComma(cost) + '코인 · 지금 ' + slotComma(coins) + '코인)');
+      slotMsg('캐릭터 업글에는 ' + slotComma(cost) + '코인이 필요해요!', 'lose');
+      return { ok:false, reason:'insufficient', need:cost, have:coins };
+    }
+    slotSetCoins(coins - cost);
+    save(SLOT_CFG.keys.charLv, String(next.lv));
+    slotRender();
+    slotCharReact('up');
+    slotSfx('bigwin');
+    toast('✨ 방울 동자 Lv.' + next.lv + ' ' + next.title + '로 업글! (' + slotComma(cost) + '코인 사용)');
+    slotMsg('✨ 방울 동자가 Lv.' + next.lv + ' ' + next.title + '(으)로 변신!', 'win');
+    return { ok:true, lv:next.lv, title:next.title, spent:cost, coins:slotCoins() };
+  }
+  var slotCharReactTimer = null;
+  function slotCharReact(kind){
+    var el = slotDom('slot-mascot'); if (!el) return;
+    el.classList.remove('is-happy', 'is-free', 'is-jackpot', 'is-up');
+    void el.offsetWidth;
+    el.classList.add('is-' + kind);
+    if (slotCharReactTimer) { try { clearTimeout(slotCharReactTimer); } catch(e){} }
+    var ms = kind === 'jackpot' ? 2600 : (kind === 'up' ? 1100 : (kind === 'free' ? 1500 : 800));
+    slotCharReactTimer = setTimeout(function(){
+      var e2 = slotDom('slot-mascot'); if (e2) e2.classList.remove('is-happy', 'is-free', 'is-jackpot', 'is-up');
+      slotCharReactTimer = null;
+    }, ms);
+  }
   function slotRender(){
     if (!slotDom('scr-slot')) return;
     var coins = slotCoins(), pts = rewNum('bd_rew_pts'), bet = slotBet();
@@ -7046,6 +7300,32 @@
       autoBtn.classList.toggle('on', !!slotState.auto);
       autoBtn.setAttribute('aria-pressed', slotState.auto ? 'true' : 'false');
       autoBtn.textContent = slotState.auto ? '⏹ 자동 멈추기' : '🔄 자동 돌리기';
+    }
+    var clv = slotCharLv(), cinfo = slotCharInfo(clv), cnext = slotCharNext(clv);
+    var mascotEl = slotDom('slot-mascot');
+    if (mascotEl && mascotEl.classList) {
+      var keepR = mascotEl.classList.contains('is-jackpot') ? ' is-jackpot' : (mascotEl.classList.contains('is-up') ? ' is-up' : (mascotEl.classList.contains('is-free') ? ' is-free' : (mascotEl.classList.contains('is-happy') ? ' is-happy' : '')));
+      var newMcls = 'slot-mascot lv' + clv + keepR;
+      if (mascotEl.className !== newMcls) mascotEl.className = newMcls;
+      mascotEl.setAttribute('aria-label', '방울 동자 Lv.' + clv + ' ' + cinfo.title + ' — 누르면 기뻐해요');
+    }
+    setTxt('slot-char-title', cinfo.title);
+    setTxt('slot-char-lv', 'Lv.' + clv);
+    var csub = slotDom('slot-char-sub');
+    if (csub) csub.textContent = cnext ? ('관상용 친구 · 다음: Lv.' + cnext.lv + ' ' + cnext.title + ' (' + slotComma(cnext.cost) + '코인)') : '관상용 친구 · 최고 단계 완성! 👑';
+    var cdots = slotDom('slot-char-dots');
+    if (cdots && cdots.children) for (var ci = 0; ci < cdots.children.length; ci++) cdots.children[ci].classList.toggle('on', ci < clv);
+    var cupBtn = slotDom('slot-char-up');
+    if (cupBtn) {
+      if (cnext) {
+        cupBtn.disabled = false;
+        cupBtn.innerHTML = '<span>업글</span><small>' + slotComma(cnext.cost) + ' 코인</small>';
+        cupBtn.setAttribute('aria-label', '방울 동자 Lv.' + cnext.lv + ' ' + cnext.title + '로 업글 (' + cnext.cost + '코인)');
+      } else {
+        cupBtn.disabled = true;
+        cupBtn.innerHTML = '<span>최고 단계</span><small>Lv.' + clv + ' 완성 👑</small>';
+        cupBtn.setAttribute('aria-label', '방울 동자 최고 단계');
+      }
     }
     var hint = slotDom('slot-bet-hint');
     if (hint) hint.textContent = '한 판에 ' + bet + '코인 · 코인이 부족하면 방울을 코인으로 바꿔요.';
@@ -7218,9 +7498,9 @@
     if (res.win) {
       slotSetWindowState(res.isJackpot ? 'jackpot' : (res.tier === 'big' ? 'big' : 'winning'), res);
       slotMsgHtml(slotWinText(res), res.isJackpot ? 'jackpot' : 'win');
-      if (res.isJackpot) slotSfx('jackpot');
-      else if (res.tier === 'big') slotSfx('bigwin');
-      else slotSfx('win');
+      if (res.isJackpot) { slotSfx('jackpot'); slotCharReact('jackpot'); }
+      else if (res.tier === 'big') { slotSfx('bigwin'); slotCharReact('happy'); }
+      else { slotSfx('win'); slotCharReact('happy'); }
     } else {
       slotSetWindowState('lose', res);
       slotMsg(slotWinText(res), 'lose');
@@ -7319,6 +7599,10 @@
       if (spinBtn) spinBtn.addEventListener('click', slotOnSpinClick);
       var autoBtn = slotDom('slot-auto');
       if (autoBtn) autoBtn.addEventListener('click', slotToggleAuto);
+      var charBtn = slotDom('slot-char-up');
+      if (charBtn) charBtn.addEventListener('click', slotCharUpgrade);
+      var mascotTap = slotDom('slot-mascot');
+      if (mascotTap) mascotTap.addEventListener('click', function(){ slotCharReact('happy'); slotSfx('tick'); });
       var betsBox = slotDom('slot-bets');
       if (betsBox) betsBox.addEventListener('click', function(ev){
         var btn = ev.target.closest ? ev.target.closest('[data-slot-bet]') : null;
